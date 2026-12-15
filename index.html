@@ -157,7 +157,7 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
 .rail .rp{font-size:14px;line-height:1.3;font-weight:600;color:var(--ink);letter-spacing:0}
 .rail .rs{margin-top:2px;padding-right:8px;font-size:14px;line-height:1.35;color:var(--ink-2);letter-spacing:0}
 .rail .grp + .grp{margin-top:24px}
-@media (max-height:820px){.rail .rs{display:none}}
+@media (max-height:1000px){.rail .rs{display:none}}
 .rail ol{position:relative;margin-top:8px;border-left:1px solid var(--line)}
 /* how far you've read: the spine darkens continuously down to your reading position */
 .rail ol::after{content:"";position:absolute;left:-1px;top:0;width:1px;height:var(--f,0px);background:var(--dot);pointer-events:none}
@@ -273,6 +273,7 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
 .shot img{width:100%}
 .ba2 figcaption,.phb figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .tag{flex:none;align-self:flex-start;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--bg-2);font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.an > .tag{display:inline-flex}
 .tag.g{background:var(--c);color:#fff}
 @media (max-width:860px){.ba2{grid-template-columns:1fr;row-gap:24px}}
 /* the iPhone pair: before, after, and the after's three color notes pinned on its rows */
@@ -638,7 +639,7 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
 /* phones under 390px: pinned phones a little narrower, so every note keeps to two lines */
 @media (max-width:389px){.pf.lg{--pw:min(170px,40vw)}}
 /* the Why tab on phones under 414px, where its notes wrap: notes 2 and 3 keep a line's room between them */
-@media (max-width:413px){#pins-learn li:nth-child(2) .lab > span{position:relative;top:-6px}#pins-learn li:nth-child(3) .lab > span{position:relative;top:5px}}
+@media (max-width:413px){#pins-why li:nth-child(2) .lab > span{position:relative;top:-6px}#pins-why li:nth-child(3) .lab > span{position:relative;top:5px}}
 /* the numbers start at the phone's top edge, not in the middle of its height */
 @media (min-width:861px){.ship .tl{align-self:start}}
 /* Try it, Loading… and Start over: the pointer goes while it loads, and Start over takes the app's own restart arrow */
@@ -649,6 +650,54 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
 @media (max-width:734px){
   .pf.left{--lw:calc(100vw - 2 * var(--gut) - var(--pw) - 16px)}
   .tabs .pf.plate{background:var(--bg-2);padding:16px;--pw:min(152px,40vw);--lw:calc(100vw - 2 * var(--gut) - 32px - var(--pw) - 16px)}
+}
+/* ===== the presentation's structure (2026-12-15): the film, then the product, then how it came together ===== */
+/* hero: the film, 16:9. The poster until a tap; then it plays in place with its own controls (no sound, preload none) */
+.film{display:flex;flex-direction:column;align-items:flex-start;gap:28px;width:100%;scroll-margin-top:96px}
+.film .fv{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#e9eef2;box-shadow:0 0 0 1px var(--line),var(--lift)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.04)}
+.film .play svg{width:30px;height:30px;margin-left:4px;fill:var(--ink)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.film .play{transition:transform .25s var(--ease)}.film .play:hover{transform:scale(1.06)}}
+.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.film.on .play,.film.live .poster{display:none}
+.film video:focus-visible{outline:2px solid var(--violet-ink);outline-offset:-4px;border-radius:18px}
+@media (min-width:861px){.hero .visual{align-self:center}}
+@media (max-width:734px){.film{gap:24px}.film .fv{border-radius:14px}.film .play{width:60px;height:60px;margin:-30px 0 0 -30px}.film .play svg{width:24px;height:24px}.film video:focus-visible{border-radius:14px}}
+/* a wide still (from the film or the presentation's process slides), whole, on a white card */
+.still{display:flex;flex-direction:column;gap:28px}
+.still .shot{border-radius:18px}
+.still figcaption{max-width:60ch}
+@media (max-width:734px){.still{gap:24px}.still .shot{border-radius:12px}}
+/* one button: the off/on pair in its own chapter, at the left */
+.ch .pair{--hw:clamp(140px,min(calc((100svh - 280px) * .489),22vw),260px)}
+.pair figcaption.an{flex-direction:column;align-items:flex-start;gap:8px}
+@media (max-width:860px){.ch .pair{--hw:min(40vw,210px)}}
+/* why it's trending: three steps under the diagram */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);border-top:1px solid var(--line-2)}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding-top:16px}
+@media (max-width:860px){.steps{grid-template-columns:1fr}.steps li{padding:16px 0;border-bottom:1px solid var(--line)}.steps li:last-child{border-bottom:0;padding-bottom:0}}
+/* places: four phones in a row, two by two on phones */
+.stp.four{grid-template-columns:repeat(4,minmax(0,1fr));max-width:880px;column-gap:40px}
+.stp.four .iphone{max-width:172px}
+@media (max-width:734px){.stp.four{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:16px}.stp.four li:nth-child(n+3){margin-top:16px}}
+/* self-critique: four rounds, before and after, two by two */
+.rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px var(--gap);max-width:960px}
+.rd{display:flex;flex-direction:column;gap:28px}
+.rd .shot{border-radius:18px}
+.rd .an{flex-direction:column;align-items:flex-start;gap:8px}
+.rd-note + .rounds{margin-top:24px}
+/* the close: the film's last line */
+.close{margin-top:72px}
+@media (max-width:734px){.close{margin-top:56px}}
+@media (max-width:734px){.rounds{grid-template-columns:1fr;gap:40px}.rd{gap:24px}.rd .shot{border-radius:12px}}
+/* the result: the flow's three verbs over the numbers */
+.tl > .l + .nums{margin-top:16px}
+/* phones: the wide process slides keep a readable width and swipe sideways inside their card */
+@media (max-width:734px){
+  .still.sw-x .shot{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .still.sw-x .shot::-webkit-scrollbar{display:none}
+  .still.sw-x .shot img{width:var(--mw);max-width:none}
 }
 </style>
 <script>
@@ -673,7 +722,7 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
 <div class="where-bar" aria-hidden="true"><svg class="prog" viewBox="0 0 16 16"><circle class="o" cx="8" cy="8" r="7"/><circle class="f" cx="8" cy="8" r="2.75" pathLength="100"/></svg><span class="pp"></span><span class="pc"></span></div>
 
 <main>
-<!-- HERO -->
+<!-- HERO: the film -->
 <header id="top" class="hero">
   <div class="wrap g12">
     <div class="intro">
@@ -682,19 +731,17 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
       <h1 class="p-title rv">Turnside</h1>
       <p class="p-line rv">What’s trending nearby, inside Apple&nbsp;Maps.</p>
       <p class="outcome l rv">An independent concept for Apple Maps, with a working iPhone&nbsp;prototype.</p>
-      <div class="acts rv"><a class="btn" href="#try">Try the prototype</a></div>
+      <div class="acts rv"><a class="btn" href="film/turnside-film.mp4" data-play data-film>Watch the film</a><a class="link ink" href="#try">Try the prototype</a></div>
     </div>
     <div class="visual" data-focal>
-      <div class="pair rv" role="group" aria-label="The same map of Manhattan with Turnside off, then on">
-        <figure class="off">
-          <div class="iphone"><img src="cs/ts-maps-off.jpg" srcset="cs/ts-maps-off-1000.jpg 460w, cs/ts-maps-off.jpg 1206w" sizes="(min-width:861px) 270px, 36vw" width="1206" height="2622" fetchpriority="high" decoding="async" alt="Apple Maps over Manhattan with Turnside off: the regular map, with the Turnside toggle off in the map controls."></div>
-          <figcaption><span class="tag">Turnside off</span></figcaption>
-        </figure>
-        <figure class="on">
-          <div class="iphone"><img src="cs/ts-maps-on.jpg" srcset="cs/ts-maps-on-1000.jpg 460w, cs/ts-maps-on.jpg 1206w" sizes="(min-width:861px) 290px, 39vw" width="1206" height="2622" decoding="async" alt="The same map with Turnside on: blue neighborhoods marked with this week’s change, Midtown up 38%, Tribeca up 80%, the Lower East Side down 12%, and category chips."></div>
-          <figcaption><span class="tag g">Turnside on</span></figcaption>
-        </figure>
-      </div>
+      <figure class="film rv" id="film">
+        <div class="fv">
+          <video src="film/turnside-film.mp4" preload="none" playsinline width="1920" height="1080" aria-label="Turnside, the film: a four-minute tour of the concept in Apple Maps, from the clouds over New York to Tribeca at night. No sound."></video>
+          <img class="poster" src="film/turnside-film-poster-1000.jpg" srcset="film/turnside-film-poster-1000.jpg 1000w, film/turnside-film-poster.jpg 1920w" sizes="(min-width:1069px) 860px, (min-width:861px) 50vw, 92vw" width="1920" height="1080" fetchpriority="high" alt="">
+          <button class="play" type="button" data-play data-film aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+        </div>
+        <figcaption><span class="tag">The film · 4 min</span></figcaption>
+      </figure>
     </div>
   </div>
 </header>
@@ -704,29 +751,33 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
     <nav class="toc" aria-label="Chapters">
       <ol class="ov"><li><a href="#overview"><span class="no">00</span>Overview</a></li></ol>
       <div class="grp">
-        <p class="rp">Why</p>
-        <p class="rs">Trending places live in For&nbsp;You&nbsp;feeds.</p>
+        <p class="rp">The product</p>
+        <p class="rs">Every city has another&nbsp;side.</p>
         <ol>
           <li><a href="#problem"><span class="no">01</span>Problem</a></li>
-          <li><a href="#method"><span class="no">02</span>Method</a></li>
+          <li><a href="#one-button"><span class="no">02</span>One button</a></li>
+          <li><a href="#reading"><span class="no">03</span>Reading the map</a></li>
+          <li><a href="#why"><span class="no">04</span>Why it’s trending</a></li>
+          <li><a href="#places"><span class="no">05</span>Places</a></li>
         </ol>
       </div>
       <div class="grp">
-        <p class="rp">The work</p>
-        <p class="rs">A layer for Apple&nbsp;Maps, not a second&nbsp;app.</p>
+        <p class="rp">How it came together</p>
+        <p class="rs">Four rounds, a turning point, five&nbsp;versions.</p>
         <ol>
-          <li><a class="tp" href="#turning-point"><span class="no">03</span>Turning point</a></li>
-          <li><a href="#decisions"><span class="no">04</span>Decisions</a></li>
-          <li><a href="#how-it-works"><span class="no">05</span>How it works</a></li>
-          <li><a href="#accessibility"><span class="no">06</span>Accessibility</a></li>
+          <li><a href="#method"><span class="no">06</span>Method</a></li>
+          <li><a href="#rounds"><span class="no">07</span>Self-critique</a></li>
+          <li><a class="tp" href="#turning-point"><span class="no">08</span>Turning point</a></li>
+          <li><a href="#number"><span class="no">09</span>The number</a></li>
+          <li><a href="#built-in"><span class="no">10</span>Built into Maps</a></li>
         </ol>
       </div>
       <div class="grp">
         <p class="rp">The result</p>
-        <p class="rs">A working prototype on real New&nbsp;York places.</p>
+        <p class="rs">Find it. See why. Choose what’s&nbsp;next.</p>
         <ol>
-          <li><a href="#prototype"><span class="no">07</span>Result</a></li>
-          <li><a href="#learned"><span class="no">08</span>Learned</a></li>
+          <li><a href="#prototype"><span class="no">11</span>Result</a></li>
+          <li><a href="#learned"><span class="no">12</span>Learned</a></li>
         </ol>
       </div>
       <i class="ind" aria-hidden="true"></i>
@@ -739,7 +790,7 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
   <section id="overview" class="ch" data-part="Overview">
     <h2 class="vh">Overview</h2>
     <div class="unit rv">
-      <p class="h hd" data-focal>New places trend in New&nbsp;York every week. Finding them takes hours of For&nbsp;You&nbsp;feeds, and&nbsp;luck.</p>
+      <p class="h hd" data-focal>New places show up in your feed first, not on the map you use to get&nbsp;there.</p>
       <div class="glance">
         <p class="ey">At a glance</p>
         <p class="big"><b>65</b><span>real places in three Manhattan neighborhoods</span></p>
@@ -755,7 +806,7 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
         <ol class="origin" aria-labelledby="ov-grew">
           <li><b><time datetime="2026-10-10">Oct 10</time></b><em>Hackathon, team of&nbsp;3: <span class="nb">pitched the idea,</span> UI/UX&nbsp;design</em></li>
           <li><b><time datetime="2026-10-19">Oct 19</time></b><em>Solo redesign as its own iPhone Duo&nbsp;app</em></li>
-          <li><b><time datetime="2026-11-02">Nov 2</time></b><em>Self-critique: the hot map moves to the&nbsp;center</em></li>
+          <li><b><time datetime="2026-11-02">Nov 2</time></b><em>Four rounds of self-critique&nbsp;begin</em></li>
           <li class="tp"><b><time datetime="2026-11-09">Nov 9</time></b><em>Turning point: a layer inside Apple&nbsp;Maps</em></li>
           <li><b><time datetime="2026-12-10">Dec 10</time></b><em>Final screens and a working&nbsp;prototype</em></li>
         </ol>
@@ -764,22 +815,102 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
   </section>
 
   <!-- 01 PROBLEM -->
-  <section id="problem" class="ch" data-part="Why">
+  <section id="problem" class="ch" data-part="The product">
     <div class="unit rv">
-      <div class="hd"><p class="ey">01 · Problem</p><h2 class="h">Apple Maps shows the famous places. What’s new and trending lives in For You&nbsp;feeds.</h2></div>
+      <div class="hd"><p class="ey">01 · Problem</p><h2 class="h">A good feed takes months to build. Until then, you miss what’s new in your own&nbsp;city.</h2></div>
       <figure class="pf left lg w" data-focal aria-describedby="pins-problem">
         <div class="ax"><div class="iphone"><img src="cs/ts-places-maps.jpg" srcset="cs/ts-places-maps-1000.jpg 460w, cs/ts-places-maps.jpg 1206w" sizes="(min-width:735px) 224px, 46vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Apple Maps today, Turnside off: Places in Tribeca lists Bubby’s, Locanda Verde, The Odeon and Frenchette, each with its star rating."></div>
         <ol id="pins-problem">
-          <li class="mk fr jog" style="--x:28.6%;--y:83.4%;--s:calc(var(--pw) * .0696 + 10px);--sh:calc(var(--pw) * .0207 + 7px);--sy:.5px;--j:calc(var(--pw) * .047)"><span class="lab"><i class="pin" aria-hidden="true">1</i><span>Famous places, with their&nbsp;stars</span></span></li>
+          <li class="mk fr jog" style="--x:28.6%;--y:83.4%;--s:calc(var(--pw) * .0696 + 10px);--sh:calc(var(--pw) * .0207 + 7px);--sy:.5px;--j:calc(var(--pw) * .047)"><span class="lab"><i class="pin" aria-hidden="true">1</i><span>Maps today: the famous places, with their&nbsp;stars</span></span></li>
         </ol></div>
       </figure>
     </div>
   </section>
 
-  <!-- 02 METHOD -->
-  <section id="method" class="ch" data-part="Why">
+  <!-- 02 ONE BUTTON -->
+  <section id="one-button" class="ch" data-part="The product">
     <div class="unit rv">
-      <div class="hd"><p class="ey">02 · Method</p><h2 class="h">Eight Figma stages, with feedback at each&nbsp;turn.</h2></div>
+      <div class="hd"><p class="ey">02 · One button</p><h2 class="h">The map you know, now showing what’s trending. Everything else is still Apple&nbsp;Maps.</h2></div>
+      <div class="pair w" data-focal role="group" aria-label="The same map of Manhattan in Apple Maps, then with Turnside on">
+        <figure class="off">
+          <div class="iphone"><img src="cs/ts-maps-off.jpg" srcset="cs/ts-maps-off-1000.jpg 460w, cs/ts-maps-off.jpg 1206w" sizes="(min-width:861px) 270px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Apple Maps over Manhattan with Turnside off: the regular map, with the Turnside button off in the map controls."></div>
+          <figcaption class="an"><span class="tag">Apple Maps</span><span><b>Turnside&nbsp;off</b></span></figcaption>
+        </figure>
+        <figure class="on">
+          <div class="iphone"><img src="cs/ts-maps-on.jpg" srcset="cs/ts-maps-on-1000.jpg 460w, cs/ts-maps-on.jpg 1206w" sizes="(min-width:861px) 290px, 43vw" width="1206" height="2622" loading="lazy" decoding="async" alt="The same map with Turnside on: blue neighborhoods marked with this week’s change, Midtown up 38%, Tribeca up 80%, the Lower East Side down 12%, and category chips."><i class="ring" style="left:79.3%;top:18.8%;width:11%;height:5.4%" aria-hidden="true"></i></div>
+          <figcaption class="an"><span class="tag g">With Turnside</span><span><b>One button turns it&nbsp;on</b><em>Feed or no feed, see your city’s other&nbsp;side.</em></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 READING THE MAP -->
+  <section id="reading" class="ch" data-part="The product">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">03 · Reading the map</p><h2 class="h">Blue means it’s trending. The deeper the blue, the faster activity is&nbsp;growing.</h2></div>
+      <figure class="still w" data-focal>
+        <div class="shot"><img src="cs/ts-reading.jpg" srcset="cs/ts-reading-1000.jpg 1000w, cs/ts-reading.jpg 1920w" sizes="(min-width:1069px) 1000px, 92vw" width="1920" height="1080" loading="lazy" decoding="async" alt="A still from the film: Manhattan in 3D with Turnside on. Tribeca’s blue zone rises above the city, with a note that height shows how fast it’s rising, and a panel of this week’s change: Tribeca up 80%, Midtown up 38%, the Lower East Side down 12%."></div>
+        <figcaption class="d">From the film. In 3D, height shows how fast a neighborhood is&nbsp;rising.</figcaption>
+      </figure>
+    </div>
+    <div class="unit rv">
+      <figure class="plate w" data-focal>
+        <figcaption class="l lead">It tracks online buzz, not foot traffic. One tap on a category changes the whole&nbsp;map.</figcaption>
+        <ol class="stp three" aria-label="Every category, one category, and a quiet neighborhood">
+          <li><p class="an"><i class="pin" aria-hidden="true">1</i><b>Every category</b></p><div class="iphone"><img src="cs/ts-maps-on.jpg" srcset="cs/ts-maps-on-1000.jpg 460w, cs/ts-maps-on.jpg 1206w" sizes="(min-width:735px) 200px, 28vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Every category: Midtown up 38%, Tribeca up 80% and the Lower East Side down 12%, with All selected."></div></li>
+          <li><p class="an"><i class="pin" aria-hidden="true">2</i><b>Food only</b></p><div class="iphone"><img src="cs/ts-food.jpg" srcset="cs/ts-food-1000.jpg 460w, cs/ts-food.jpg 1206w" sizes="(min-width:735px) 200px, 28vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Food only: Midtown up 31%, Tribeca up 72% and the Lower East Side down 18%, with the Food chip on."></div></li>
+          <li><p class="an"><i class="pin" aria-hidden="true">3</i><b>Too quiet, no&nbsp;%</b></p><div class="iphone"><img src="cs/ts-not-enough-activity.jpg" srcset="cs/ts-not-enough-activity-1000.jpg 460w, cs/ts-not-enough-activity.jpg 1206w" sizes="(min-width:735px) 200px, 28vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Inwood’s card: Limited activity. Too few recent public interactions to show a reliable weekly comparison, and a button to explore other neighborhoods."></div></li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 04 WHY IT'S TRENDING -->
+  <section id="why" class="ch" data-part="The product">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">04 · Why it’s trending</p><h2 class="h">One number from three sources. Every number shows where it came&nbsp;from.</h2></div>
+      <figure class="still sw-x w" data-focal>
+        <div class="shot" style="--mw:680px"><img src="cs/ts-signal.jpg" srcset="cs/ts-signal-1200.jpg 1200w, cs/ts-signal.jpg 2400w" sizes="(min-width:1069px) 1000px, (min-width:735px) 92vw, 680px" width="2400" height="1021" loading="lazy" decoding="async" alt="How Tribeca’s number is made: interactions from TikTok, Instagram and Google Trends add up to this week’s total, which is compared with last week’s and becomes one percentage on the map."></div>
+      </figure>
+      <ol class="steps w">
+        <li><i class="pin" aria-hidden="true">1</i><span class="an"><span><b>Every view, like, share and save&nbsp;counts</b><em>On public posts, plus every search for a&nbsp;place.</em></span></span></li>
+        <li><i class="pin" aria-hidden="true">2</i><span class="an"><span><b>Added up for each neighborhood, every&nbsp;week</b><em>From TikTok, Instagram and Google&nbsp;Trends.</em></span></span></li>
+        <li><i class="pin g" aria-hidden="true">3</i><span class="an"><span><b>One number on the&nbsp;map</b><em>The % change since last&nbsp;week.</em></span></span></li>
+      </ol>
+    </div>
+    <div class="unit rv">
+      <div class="hd"><h3 class="h">Tap a place’s trend to see the posts behind&nbsp;it.</h3></div>
+      <figure class="pf left lg w" data-focal aria-describedby="pins-why">
+        <div class="ax"><div class="iphone"><img src="cs/ts-why-locanda-verde.jpg" srcset="cs/ts-why-locanda-verde-1000.jpg 460w, cs/ts-why-locanda-verde.jpg 1206w" sizes="(min-width:735px) 224px, 46vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Why Locanda Verde? Up 92% against last week: Instagram 760 posts, TikTok 400 videos, Google Trends up 60% in searches, each with its logo, and a link to the posts on Instagram."></div>
+        <ol id="pins-why">
+          <li class="mk" style="--x:85%;--y:50%"><span class="lab"><i class="pin" aria-hidden="true">1</i><span>Against last week</span></span></li>
+          <li class="mk" style="--x:41.9%;--y:67.8%"><span class="lab"><i class="pin" aria-hidden="true">2</i><span>One bar and logo per&nbsp;platform</span></span></li>
+          <li class="mk" style="--x:77.5%;--y:81%"><span class="lab"><i class="pin" aria-hidden="true">3</i><span>Straight to the posts</span></span></li>
+        </ol></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 05 PLACES -->
+  <section id="places" class="ch" data-part="The product">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">05 · Places</p><h2 class="h">Not just the famous places. The ones about to&nbsp;be.</h2></div>
+      <figure class="plate w" data-focal>
+        <figcaption class="l lead">Found one? Directions are one tap away, and one link gets everyone to the same&nbsp;door.</figcaption>
+        <ol class="stp four" aria-label="From a place on the map to the walk there">
+          <li><p class="an"><i class="pin" aria-hidden="true">1</i><b>On the map</b></p><div class="iphone"><img src="cs/ts-tribeca-pins.jpg" srcset="cs/ts-tribeca-pins-1000.jpg 460w, cs/ts-tribeca-pins.jpg 1206w" sizes="(min-width:735px) 172px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Tribeca with Turnside on: each place’s pin carries its name and growth, such as Locanda Verde up 92%, over a Places in Tribeca sheet."></div></li>
+          <li><p class="an"><i class="pin" aria-hidden="true">2</i><b>Its card</b></p><div class="iphone"><img src="cs/ts-bubbys.jpg" srcset="cs/ts-bubbys-1000.jpg 460w, cs/ts-bubbys.jpg 1206w" sizes="(min-width:735px) 172px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Bubby’s place card: 4.3 stars from 1,770 reviews, open until 11 PM, Directions and Website, and a Trending tile, up 150% this week, with its source logos."></div></li>
+          <li><p class="an"><i class="pin" aria-hidden="true">3</i><b>Directions</b></p><div class="iphone"><img src="cs/ts-walk.jpg" srcset="cs/ts-walk-1000.jpg 460w, cs/ts-walk.jpg 1206w" sizes="(min-width:735px) 172px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Walking directions from N Moore Street to Bubby’s: 3 minutes, 0.15 miles, mostly flat, with a dotted route on the map and a Go button."></div></li>
+          <li><p class="an"><i class="pin" aria-hidden="true">4</i><b>One link</b></p><div class="iphone"><img src="cs/ts-share.jpg" srcset="cs/ts-share-1000.jpg 460w, cs/ts-share.jpg 1206w" sizes="(min-width:735px) 172px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Bubby’s place actions: saved places, Share with Send a link, reviews on Tripadvisor, the website, and Back to place."></div></li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 06 METHOD -->
+  <section id="method" class="ch" data-part="How it came together">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">06 · Method</p><h2 class="h">The goal: find Turnside inside Maps, see why a place shows up, choose what to do&nbsp;next.</h2></div>
       <ul class="mlist w" data-focal>
         <li><svg aria-hidden="true"><use href="#i-chat"/></svg><span class="an"><span><b>Informal conversations</b><em>Alongside the work, from first sketch to final&nbsp;screens.</em></span></span></li>
         <li><svg aria-hidden="true"><use href="#i-eye"/></svg><span class="an"><span><b>Two project reviews and a feedback&nbsp;session</b><em>Plus a hackathon tip: show areas, not single&nbsp;pins.</em></span></span></li>
@@ -814,10 +945,36 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
     </div>
   </section>
 
-  <!-- 03 TURNING POINT -->
-  <section id="turning-point" class="ch" data-part="The work">
+  <!-- 07 SELF-CRITIQUE: four rounds -->
+  <section id="rounds" class="ch" data-part="How it came together">
     <div class="unit rv">
-      <div class="hd"><p class="ey tp">03 · Turning point</p><h2 class="h">A review asked: a feature inside Apple&nbsp;Maps, or its own&nbsp;app? <span class="nb">It became</span> a layer in&nbsp;Maps.</h2></div>
+      <div class="hd"><p class="ey">07 · Self-critique</p><h2 class="h">Four rounds of self-critique, Nov 2–3. Each one carried into the final&nbsp;design.</h2></div>
+      <p class="d rd-note">Each pair shows the lesson in Turnside’s own screens, before and&nbsp;after.</p>
+      <ol class="rounds w" data-focal>
+        <li class="rd">
+          <div class="shot"><img src="cs/ts-round-1-700.jpg" srcset="cs/ts-round-1-700.jpg 700w, cs/ts-round-1.jpg 1200w" sizes="(min-width:1069px) 480px, (min-width:735px) 44vw, 92vw" width="1200" height="1208" loading="lazy" decoding="async" alt="Round 1, before and after in Turnside’s screens: a list of local trends, then the trends drawn on the map as warm areas with their places."></div>
+          <p class="an"><span class="tag">Round 1</span><span><b>Too much text</b><em>Words gave way to visuals, on the&nbsp;map.</em></span></p>
+        </li>
+        <li class="rd">
+          <div class="shot"><img src="cs/ts-round-2-700.jpg" srcset="cs/ts-round-2-700.jpg 700w, cs/ts-round-2.jpg 1200w" sizes="(min-width:1069px) 480px, (min-width:735px) 44vw, 92vw" width="1200" height="1208" loading="lazy" decoding="async" alt="Round 2, before and after in Turnside’s screens: a Why Freeman Alley? sheet over the lower half of a gray wireframe map, then the final design, the map filling the screen under glass controls and category chips."></div>
+          <p class="an"><span class="tag">Round 2</span><span><b>The map was too&nbsp;small</b><em>Map first, with cards like Liquid&nbsp;Glass.</em></span></p>
+        </li>
+        <li class="rd">
+          <div class="shot"><img src="cs/ts-round-3-700.jpg" srcset="cs/ts-round-3-700.jpg 700w, cs/ts-round-3.jpg 1200w" sizes="(min-width:1069px) 480px, (min-width:735px) 44vw, 92vw" width="1200" height="1208" loading="lazy" decoding="async" alt="Round 3, before and after in Turnside’s screens: a map with no places on it, then the final design, with the trending places pinned across the map."></div>
+          <p class="an"><span class="tag">Round 3</span><span><b>The core idea got&nbsp;lost</b><em>The trending places moved to the&nbsp;center.</em></span></p>
+        </li>
+        <li class="rd">
+          <div class="shot"><img src="cs/ts-round-4-700.jpg" srcset="cs/ts-round-4-700.jpg 700w, cs/ts-round-4.jpg 1200w" sizes="(min-width:1069px) 480px, (min-width:735px) 44vw, 92vw" width="1200" height="1208" loading="lazy" decoding="async" alt="Round 4, before and after in Turnside’s screens: orange heat over Manhattan, then the final design, Apple Maps with Tribeca in Apple’s blue."></div>
+          <p class="an"><span class="tag">Round 4</span><span><b>It looked AI&#8209;made, not like&nbsp;Apple</b><em>Rebuilt to Apple’s guidelines. The final design uses Apple’s&nbsp;blue.</em></span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 08 TURNING POINT -->
+  <section id="turning-point" class="ch" data-part="How it came together">
+    <div class="unit rv">
+      <div class="hd"><p class="ey tp">08 · Turning point</p><h2 class="h">A review asked: a feature inside Apple&nbsp;Maps, or its own&nbsp;app? <span class="nb">It became</span> a layer in&nbsp;Maps.</h2></div>
       <div class="tpb w" data-focal>
         <figure class="b">
           <img src="cs/before-duo-800.jpg" srcset="cs/before-duo-800.jpg 745w, cs/before-duo.jpg 1080w" sizes="(min-width:1069px) 596px, (min-width:861px) 47vw, 56vw" width="1080" height="762" loading="lazy" decoding="async" alt="Before, November 2: Turnside as its own app on an open iPhone Duo, one map across both halves and a route to a coffee shop.">
@@ -825,7 +982,7 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
         </figure>
         <figure class="a">
           <div class="iphone"><img src="cs/ts-turnside-is-on.jpg" srcset="cs/ts-turnside-is-on-1000.jpg 460w, cs/ts-turnside-is-on.jpg 1206w" sizes="(min-width:861px) 200px, 30vw" width="1206" height="2622" loading="lazy" decoding="async" alt="After, December: Apple Maps with Turnside on, neighborhoods marked with this week’s change, and a tip that says Turnside is on."></div>
-          <figcaption class="an"><span class="tag g">After · Dec</span><span><b>A layer inside Apple&nbsp;Maps</b><em>One toggle in the Maps controls.</em></span></figcaption>
+          <figcaption class="an"><span class="tag g">After · Dec</span><span><b>A layer inside Apple&nbsp;Maps</b><em>One toggle in the Maps&nbsp;controls.</em></span></figcaption>
         </figure>
       </div>
       <ul class="said w">
@@ -833,117 +990,45 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
         <li><cite>Decision, Nov 29</cite><span>Add to Maps; don’t take it&nbsp;over.</span></li>
       </ul>
     </div>
+  </section>
+
+  <!-- 09 THE NUMBER -->
+  <section id="number" class="ch" data-part="How it came together">
     <div class="unit rv">
-      <div class="hd"><p class="ey">Self-critique · Nov 3</p><h3 class="h">It still looked AI-made. Rebuilt to Apple’s guidelines, every number with its&nbsp;source.</h3></div>
-      <figure class="pf left lg w" data-focal aria-describedby="pins-why">
-        <div class="ax"><div class="iphone"><img src="cs/ts-why-locanda-verde.jpg" srcset="cs/ts-why-locanda-verde-1000.jpg 460w, cs/ts-why-locanda-verde.jpg 1206w" sizes="(min-width:735px) 224px, 46vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Why Locanda Verde? Up 92% against last week, with a bar each for Instagram posts, TikTok videos and Google Trends searches, each with its logo, and About the calculation."></div>
-        <ol id="pins-why">
-          <li class="mk" style="--x:85%;--y:50%"><span class="lab"><i class="pin" aria-hidden="true">1</i><span>Change vs last&nbsp;week</span></span></li>
-          <li class="mk fr" style="--x:13.74%;--y:69.2%;--s:calc(var(--pw) * .0941 + 2px);--sh:calc(var(--pw) * .3163 + 2px);--sy:calc(var(--pw) * -.0526);--sr:calc(var(--pw) * .029 + 1px)"><span class="lab"><i class="pin" aria-hidden="true">2</i><span>TikTok, Instagram and Google&nbsp;Trends</span></span></li>
-          <li class="mk" style="--x:74.5%;--y:89%"><span class="lab"><i class="pin" aria-hidden="true">3</i><span>About the calculation</span></span></li>
-        </ol></div>
+      <div class="hd"><p class="ey">09 · The number</p><h2 class="h">Six ways to show activity. A heat blur can read as a crowd, so each neighborhood gets one&nbsp;number.</h2></div>
+      <figure class="still sw-x w" data-focal>
+        <div class="shot" style="--mw:760px"><img src="cs/ts-six-ways.jpg" srcset="cs/ts-six-ways-1200.jpg 1200w, cs/ts-six-ways.jpg 2400w" sizes="(min-width:1069px) 1000px, (min-width:735px) 92vw, 760px" width="2400" height="949" loading="lazy" decoding="async" alt="Six mid-fi screens showing the same activity six ways: circles, a heat blur, clusters, hex cells, areas and activity over time."></div>
+        <figcaption class="d">A mid-fi study, Nov&nbsp;15.</figcaption>
+      </figure>
+    </div>
+    <div class="unit rv">
+      <div class="hd"><h3 class="h">The number is the design. It took five versions to make it&nbsp;honest.</h3></div>
+      <figure class="still sw-x w" data-focal>
+        <div class="shot" style="--mw:760px"><img src="cs/ts-five-versions.jpg" srcset="cs/ts-five-versions-1200.jpg 1200w, cs/ts-five-versions.jpg 2400w" sizes="(min-width:1069px) 1000px, (min-width:735px) 92vw, 760px" width="2400" height="918" loading="lazy" decoding="async" alt="Five screens, one per version of the number, in order: likes, posts, posts per area, growth, and growth against last week."></div>
       </figure>
     </div>
   </section>
 
-  <!-- 04 DECISIONS -->
-  <section id="decisions" class="ch" data-part="The work">
+  <!-- 10 BUILT INTO MAPS -->
+  <section id="built-in" class="ch" data-part="How it came together">
     <div class="unit rv">
-      <div class="hd"><p class="ey">04 · Decisions</p><h2 class="h">Neighborhoods over single pins. Real sources on every&nbsp;number.</h2></div>
-      <ol class="dec w" data-focal>
-        <li class="dc">
-          <div class="tx"><h3>Neighborhoods, not single pins</h3><p class="d">A hackathon tip and later feedback both favored areas: several places at&nbsp;once.</p></div>
-          <figure>
-            <span class="tag g">Final</span>
-            <span class="im"><img src="cs/dec-1-neighborhoods-800.jpg" srcset="cs/dec-1-neighborhoods-800.jpg 800w, cs/dec-1-neighborhoods.jpg 1206w" sizes="(min-width:1069px) 240px, (min-width:735px) 44vw, 92vw" width="1206" height="754" loading="lazy" decoding="async" alt="Final screen, cropped: Tribeca shaded and marked up 80%, the Lower East Side marked down 12%."></span>
-          </figure>
-          <p class="d io">Instead of one pin per trending&nbsp;place</p>
-        </li>
-        <li class="dc">
-          <div class="tx"><h3>Every number shows its source</h3><p class="d">Real TikTok, Instagram and Google Trends logos on each&nbsp;%, so people can trust&nbsp;it.</p></div>
-          <figure>
-            <span class="tag g">Final</span>
-            <span class="im"><img src="cs/dec-2-sources-800.jpg" srcset="cs/dec-2-sources-800.jpg 800w, cs/dec-2-sources.jpg 1158w" sizes="(min-width:1069px) 240px, (min-width:735px) 44vw, 92vw" width="1158" height="724" loading="lazy" decoding="async" alt="Final screen, cropped: Instagram, TikTok and Google Trends rows, each with its logo, a bar and a count, then See posts on Instagram."></span>
-          </figure>
-          <p class="d io">Instead of one score with no&nbsp;source</p>
-        </li>
-        <li class="dc">
-          <div class="tx"><h3>Part of Maps, not a second app</h3><p class="d">One toggle in the Maps&nbsp;controls. No&nbsp;“Open&nbsp;in&nbsp;Maps.”</p></div>
-          <figure>
-            <span class="tag g">Final</span>
-            <span class="im"><img src="cs/dec-3-toggle-800.jpg" srcset="cs/dec-3-toggle-800.jpg 800w, cs/dec-3-toggle.jpg 1206w" sizes="(min-width:1069px) 240px, (min-width:735px) 44vw, 92vw" width="1206" height="754" loading="lazy" decoding="async" alt="Final screen, cropped: the top of Apple Maps, with the Turnside toggle circled in the map controls, under 3D."><i class="ring" style="left:83.8%;top:40.5%;width:11%;height:17.6%" aria-hidden="true"></i></span>
-          </figure>
-          <p class="d io">Instead of a separate Turnside&nbsp;app</p>
-        </li>
-        <li class="dc">
-          <div class="tx"><h3>On and off look different</h3><p class="d">With Turnside on, lists lead with lesser&#8209;known places and their&nbsp;growth.</p></div>
-          <figure>
-            <span class="tag g">Final</span>
-            <span class="im"><img src="cs/dec-4-trending-list-800.jpg" srcset="cs/dec-4-trending-list-800.jpg 800w, cs/dec-4-trending-list.jpg 1164w" sizes="(min-width:1069px) 240px, (min-width:735px) 44vw, 92vw" width="1164" height="727" loading="lazy" decoding="async" alt="Final screen, cropped: a Trending list led by The Django, Rigor Hill Market and Tiny’s, each with its growth and source logos."></span>
-          </figure>
-          <p class="d io">Instead of the same famous places, with their&nbsp;stars</p>
-        </li>
-      </ol>
+      <div class="hd"><p class="ey">10 · Built into Maps</p><h2 class="h">Designed to feel like Apple Maps. Turn it off, and it’s just Apple Maps&nbsp;again.</h2></div>
+      <figure class="still sw-x w" data-focal>
+        <div class="shot" style="--mw:640px"><img src="cs/ts-built-into-maps.jpg" srcset="cs/ts-built-into-maps-1100.jpg 1100w, cs/ts-built-into-maps.jpg 2000w" sizes="(min-width:1069px) 1000px, (min-width:735px) 92vw, 640px" width="2000" height="1079" loading="lazy" decoding="async" alt="The final map with what it reuses from Apple Maps: a legend styled like Maps, blue from Apple’s palette, categories as Maps chips, one button in the controls, numbers on the labels, and Search where it was."></div>
+      </figure>
     </div>
-  </section>
-
-  <!-- 05 HOW IT WORKS: one tabbed viewer -->
-  <section id="how-it-works" class="ch" data-part="The work">
-    <div class="unit">
-      <div class="hd rv"><p class="ey">05 · How it works</p><h2 class="h">Turn it on, see what’s trending, learn why, pick a&nbsp;place.</h2></div>
-      <div class="tabs w" data-tabs>
-        <ul role="tablist" aria-label="How it works">
-          <li role="presentation"><button role="tab" id="t-on" aria-controls="p-on" aria-selected="true"><span class="no">1</span><span>Turn<span class="xs-h"> it</span> on</span></button></li>
-          <li role="presentation"><button role="tab" id="t-see" aria-controls="p-see" aria-selected="false" tabindex="-1"><span class="no">2</span><span><span class="xs-h">See what’s trending</span><span class="xs-s">Trending</span></span></button></li>
-          <li role="presentation"><button role="tab" id="t-why" aria-controls="p-why" aria-selected="false" tabindex="-1"><span class="no">3</span><span><span class="xs-h">Learn why</span><span class="xs-s">Why</span></span></button></li>
-          <li role="presentation"><button role="tab" id="t-pick" aria-controls="p-pick" aria-selected="false" tabindex="-1"><span class="no">4</span><span>Pick<span class="xs-h"> a place</span></span></button></li>
-        </ul>
-        <div class="panels">
-          <!-- 1 -->
-          <div class="panel" id="p-on" aria-labelledby="t-on">
-            <figure class="plate" data-focal>
-              <figcaption class="l lead"><span class="pt">1 · Turn it on</span>One toggle in the Maps controls, and a short&nbsp;sheet.</figcaption><ol class="stp two" aria-label="Turning Turnside on, in two steps">
-              <li><p class="an"><i class="pin" aria-hidden="true">1</i><b>A short sheet</b></p><div class="iphone"><img src="cs/ts-intro.jpg" srcset="cs/ts-intro-1000.jpg 460w, cs/ts-intro.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Introducing Turnside, a short sheet: See what’s trending, Places with momentum and Know the story, then Continue."></div></li>
-              <li><p class="an"><i class="pin g" aria-hidden="true">2</i><b>The toggle, on</b></p><div class="iphone"><img src="cs/ts-turnside-is-on.jpg" srcset="cs/ts-turnside-is-on-1000.jpg 460w, cs/ts-turnside-is-on.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Turnside on, from its toggle in the map controls, circled: neighborhoods turn blue and show this week’s change."><i class="ring" style="left:79.3%;top:18.8%;width:11%;height:5.4%" aria-hidden="true"></i></div></li>
-            </ol></figure>
-          </div>
-          <!-- 2 -->
-          <div class="panel" id="p-see" aria-labelledby="t-see">
-            <figure class="plate" data-focal>
-              <figcaption class="l lead"><span class="pt">2 · See what’s trending</span>Each neighborhood shows this week’s change. Categories narrow&nbsp;it.</figcaption><ol class="stp two" aria-label="Every category, then one">
-              <li><p class="an"><i class="pin" aria-hidden="true">1</i><b>Every category</b></p><div class="iphone"><img src="cs/ts-maps-on.jpg" srcset="cs/ts-maps-on-1000.jpg 460w, cs/ts-maps-on.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Every category: Midtown up 38%, Tribeca up 80% and the Lower East Side down 12%, with All selected."></div></li>
-              <li><p class="an"><i class="pin" aria-hidden="true">2</i><b>Food only</b></p><div class="iphone"><img src="cs/ts-food.jpg" srcset="cs/ts-food-1000.jpg 460w, cs/ts-food.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Food only: Midtown up 31%, Tribeca up 72% and the Lower East Side down 18%, with the Food chip on."></div></li>
-            </ol></figure>
-          </div>
-          <!-- 3 -->
-          <div class="panel" id="p-why" aria-labelledby="t-why">
-            <figure class="pf plate" data-focal aria-describedby="pins-learn">
-              <figcaption class="l lead"><span class="pt">3 · Learn why</span>Each % breaks down by platform, against last&nbsp;week.</figcaption>
-              <div class="ax"><div class="iphone"><img src="cs/ts-why-locanda-verde.jpg" srcset="cs/ts-why-locanda-verde-1000.jpg 460w, cs/ts-why-locanda-verde.jpg 1206w" sizes="(min-width:735px) 240px, 48vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Why Locanda Verde? Up 92% against last week: Instagram 760 posts, TikTok 400 videos, Google Trends up 60% in searches, and a link to the posts on Instagram."></div>
-              <ol id="pins-learn">
-                <li class="mk" style="--x:85%;--y:50%"><span class="lab"><i class="pin" aria-hidden="true">1</i><span>Against last week</span></span></li>
-                <li class="mk" style="--x:41.9%;--y:67.8%"><span class="lab"><i class="pin" aria-hidden="true">2</i><span>One bar per platform</span></span></li>
-                <li class="mk" style="--x:77.5%;--y:81%"><span class="lab"><i class="pin" aria-hidden="true">3</i><span>Straight to the posts</span></span></li>
-              </ol></div>
-            </figure>
-          </div>
-          <!-- 4 -->
-          <div class="panel" id="p-pick" aria-labelledby="t-pick">
-            <figure class="plate" data-focal>
-              <figcaption class="l lead"><span class="pt">4 · Pick a place</span>Places carry their growth on the map and on their&nbsp;card.</figcaption><ol class="stp two" aria-label="A place on the map, then its card">
-              <li><p class="an"><i class="pin" aria-hidden="true">1</i><b>On the map</b></p><div class="iphone"><img src="cs/ts-tribeca-pins.jpg" srcset="cs/ts-tribeca-pins-1000.jpg 460w, cs/ts-tribeca-pins.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Tribeca with Turnside on: each place’s pin carries its name and growth, such as Locanda Verde up 92%, over a Places in Tribeca sheet."></div></li>
-              <li><p class="an"><i class="pin g" aria-hidden="true">2</i><b>On its card</b></p><div class="iphone"><img src="cs/ts-locanda-verde.jpg" srcset="cs/ts-locanda-verde-1000.jpg 460w, cs/ts-locanda-verde.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Locanda Verde’s place card: open until 11 PM, 4.1 stars, Directions and Website, and a Trending tile, up 92% this week, with its three source logos."></div></li>
-            </ol></figure>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 ACCESSIBILITY -->
-  <section id="accessibility" class="ch" data-part="The work">
     <div class="unit rv">
-      <div class="hd"><p class="ey">06 · Accessibility</p><h2 class="h">Light, Dark and Reduce Transparency. The trend reads without&nbsp;color.</h2></div>
+      <div class="hd"><h3 class="h">The same place card, now with&nbsp;why.</h3></div>
+      <figure class="plate w" data-focal>
+        <figcaption class="l lead">One new row shows how fast it’s growing and where people are&nbsp;posting.</figcaption>
+        <ol class="stp two" aria-label="Locanda Verde’s card in Apple Maps, then with Turnside">
+          <li><p class="an"><span class="tag">Apple Maps</span></p><div class="iphone"><img src="cs/ts-card-maps.jpg" srcset="cs/ts-card-maps-1000.jpg 460w, cs/ts-card-maps.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Locanda Verde’s card in Apple Maps: 4.1 stars, Directions and Website, a photo, a small map and its hours."></div></li>
+          <li><p class="an"><span class="tag g">With Turnside</span></p><div class="iphone"><img src="cs/ts-card-turnside.jpg" srcset="cs/ts-card-turnside-1000.jpg 460w, cs/ts-card-turnside.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="The same card with Turnside on: the hours give way to a Trending tile, up 92% this week, with Instagram, TikTok and Google logos."><i class="ring" style="left:51.2%;top:71.3%;width:38.8%;height:13.1%;border-radius:16px" aria-hidden="true"></i></div></li>
+        </ol>
+      </figure>
+    </div>
+    <div class="unit rv">
+      <div class="hd"><h3 class="h">It works in every appearance. The trend reads without&nbsp;color.</h3></div>
       <figure class="plate w" data-focal>
         <figcaption class="l lead">A % and an arrow carry each change, so color is never the only&nbsp;signal.</figcaption>
         <ol class="stp three" aria-label="The same map in three display settings">
@@ -953,21 +1038,12 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
         </ol>
       </figure>
     </div>
-    <div class="unit rv">
-      <div class="hd"><p class="ey">Too little activity</p><h3 class="h">When a neighborhood is quiet, it says so instead of&nbsp;guessing.</h3></div>
-      <figure class="pf left lg w" data-focal aria-describedby="pins-quiet">
-        <div class="ax"><div class="iphone"><img src="cs/ts-not-enough-activity.jpg" srcset="cs/ts-not-enough-activity-1000.jpg 460w, cs/ts-not-enough-activity.jpg 1206w" sizes="(min-width:735px) 224px, 46vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Inwood’s card: Limited activity. Too few recent public interactions to show a reliable weekly comparison, and a button to explore other neighborhoods."></div>
-        <ol id="pins-quiet">
-          <li class="mk" style="--x:53%;--y:66.2%"><span class="lab"><i class="pin" aria-hidden="true">1</i><span>Limited activity, in plain&nbsp;words</span></span></li>
-        </ol></div>
-      </figure>
-    </div>
   </section>
 
-  <!-- 07 RESULT: the working prototype -->
+  <!-- 11 RESULT: the working prototype -->
   <section id="prototype" class="ch" data-part="The result">
     <div class="unit rv">
-      <div class="hd"><p class="ey">07 · Result</p><h2 class="h">A working prototype of the whole flow, on 65 real&nbsp;places.</h2></div>
+      <div class="hd"><p class="ey">11 · Result</p><h2 class="h">A working prototype of the whole flow, on 65 real&nbsp;places.</h2></div>
       <div class="ship w">
         <figure class="proto" id="try" data-focal data-proto>
           <div class="iphone"><i class="sh" aria-hidden="true"></i><div class="scr"><img src="cs/ts-try.jpg" srcset="cs/ts-try-1000.jpg 460w, cs/ts-try.jpg 1206w" sizes="(min-width:735px) 300px, 60vw" width="1206" height="2622" loading="lazy" decoding="async" alt="The prototype’s first screen, Introducing Turnside: See what’s trending, Places with momentum and Know the story, then Continue."></div></div>
@@ -978,6 +1054,7 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
           </figcaption>
         </figure>
         <div class="tl">
+          <p class="l">Find it. See why. Choose what’s&nbsp;next.</p>
           <dl class="nums quad">
             <div><dd>362</dd><dt>Final screens in Figma</dt></div>
             <div><dd>65</dd><dt>Real places</dt></div>
@@ -989,16 +1066,17 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
     </div>
   </section>
 
-  <!-- 08 LEARNED + END -->
+  <!-- 12 LEARNED + END -->
   <section id="learned" class="ch" data-part="The result">
     <div class="unit rv">
-      <div class="hd"><p class="ey">08 · Learned</p><h2 class="h">The number is the design. Each round made it show its&nbsp;work.</h2></div>
+      <div class="hd"><p class="ey">12 · Learned</p><h2 class="h">Round by round, the number showed its&nbsp;work.</h2></div>
       <div class="jd w" data-focal>
         <div class="jc"><p class="l"><i aria-hidden="true"></i>Earn a reason to open</p><p class="d">Maps already helps people discover. A plain trending list isn’t reason&nbsp;enough.</p></div>
-        <div class="jc g"><p class="l"><i aria-hidden="true"></i>The number is the design</p><p class="d">One % and its sources carry the whole&nbsp;idea.</p></div>
-        <div class="jc"><p class="l"><i aria-hidden="true"></i>Say what the signal isn’t</p><p class="d">The heat shows social activity, not live&nbsp;crowds.</p></div>
+        <div class="jc g"><p class="l"><i aria-hidden="true"></i>The number is the design</p><p class="d">One number and its sources carry the whole&nbsp;idea.</p></div>
+        <div class="jc"><p class="l"><i aria-hidden="true"></i>Say what the signal isn’t</p><p class="d">It shows online buzz, not live&nbsp;crowds.</p></div>
       </div>
-      <p class="an plate nxt"><span><b>Next time</b><em class="dots"><span>Activity replay</span> <span>No % on few posts</span> <span>People&nbsp;you&nbsp;follow</span> <span>“Plan my&nbsp;day”</span></em></span></p>
+      <p class="an plate nxt"><span><b>Next, not yet tested</b><em class="dots"><span>Activity replay</span> <span>People&nbsp;you&nbsp;follow</span> <span>“Plan my&nbsp;day”</span></em></span></p>
+      <p class="h close">Every city has another&nbsp;side.</p>
     </div>
     <div class="end" id="end">
       <a class="nextcs" href="https://matiasindacochea.com/work/halo/case-study.html">
@@ -1063,6 +1141,25 @@ p,li,dd,dt,figcaption{text-wrap:pretty}
     });
     addEventListener('resize',fit);
     if('ResizeObserver' in window)new ResizeObserver(fit).observe(scr);
+  })();
+
+  /* the film: the poster until a tap on Watch the film or the play button, then it plays in place with its own controls.
+     #film (the homepage's Watch the film) lands on it and starts it, muted: the film has no sound */
+  (function(){
+    var box=document.getElementById('film'), v=box&&box.querySelector('video'); if(!v)return;
+    function play(){
+      box.classList.add('on'); v.controls=true;
+      var p=v.play(); if(p&&p.catch)p.catch(function(){if(v.paused){box.classList.remove('on');v.controls=false}});
+    }
+    document.querySelectorAll('[data-play]').forEach(function(b){b.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;   /* a modified click opens the mp4 as a link */
+      e.preventDefault(); play();
+      if(b.tagName==='BUTTON')v.focus({preventScroll:true});   /* the button hides: keyboard focus moves to the player */
+      if(b.tagName==='A'){var r=box.getBoundingClientRect(); if(r.top<64||r.bottom>innerHeight)box.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+    })});
+    v.addEventListener('play',function(){box.classList.add('on');v.controls=true});
+    v.addEventListener('playing',function(){box.classList.add('live')});   /* the poster stays until the first frame shows */
+    if(location.hash==='#film'&&!capture){v.muted=true;play();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}   /* once: a reload doesn't start it again */
   })();
 
   /* How it works: tabs (arrow keys, Home, End); without JavaScript or in ?capture every flow is listed */
