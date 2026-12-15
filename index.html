@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Turnside · Matias Indacochea</title>
+<meta name="description" content="Turnside, an independent concept for Apple Maps by Matias Indacochea: what’s trending nearby, with every number’s source, and a working iPhone prototype.">
+<meta name="theme-color" content="#f5f5f7">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Turnside · Matias Indacochea">
+<meta property="og:description" content="What’s trending nearby, inside Apple Maps. An independent concept for Apple Maps, with a working iPhone prototype.">
+<meta property="og:image" content="https://matiasindacochea.com/work/turnside/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Turnside: the same Apple Maps view of Manhattan with Turnside off and on, side by side.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+/* ============ Direction A, "Chapter rail": one grid, one spacing scale (8/16/24/32/48/96), three type sizes ============ */
+:root{
+  color-scheme:light;
+  --bg:#fff; --bg-2:#f5f5f7; --bg-3:#e8e8ed;
+  --ink:#1d1d1f; --ink-2:#6e6e73; --ink-3:#86868b;
+  --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.14); --dot:#86868b;
+  --violet:#8F81E5; --violet-ink:#5C4AAC;
+  --c:#0E6E8C;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --lift:0 30px 60px -30px rgba(0,0,0,.25);
+  --w:1440px; --gut:clamp(20px,4.5vw,72px); --gap:24px;
+  /* the three sizes: headline, annotation label, small detail */
+  --t-h:clamp(28px,2.78vw,40px); --t-l:17px; --t-d:17px;
+}
+@media (min-width:1440px){:root{--gap:32px}}
+@media (max-width:734px){:root{--t-l:15px;--t-d:15px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-size-adjust:100%}
+html.js{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:var(--t-l);line-height:1.4;letter-spacing:-.011em;padding-bottom:96px}
+a{color:inherit;text-decoration:none}
+img,video,svg{display:block;max-width:100%}
+img{height:auto}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{text-wrap:balance;font-weight:700}
+p,li,dd,dt,figcaption{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--violet-ink);outline-offset:2px;border-radius:8px}
+.wrap{width:min(var(--w),100% - 2*var(--gut));margin-inline:auto}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.g12 > *{grid-column:1/-1}
+.ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nb{white-space:nowrap}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-80px;z-index:40;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600}
+.skip:focus{top:16px}
+
+/* ============ type: three sizes only ============ */
+.h{font-size:var(--t-h);line-height:1.1;letter-spacing:-.03em;font-weight:700}
+.l{font-size:var(--t-l);line-height:1.35;font-weight:600;letter-spacing:-.015em}
+.d{font-size:var(--t-d);line-height:1.4;font-weight:400;color:var(--ink-2)}
+.ey{font-size:var(--t-l);line-height:1.35;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+.ey.tp{color:var(--c)}
+.ey.tp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+/* ============ links ============ */
+.link{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:var(--t-l);font-weight:600;color:var(--violet-ink);white-space:nowrap}
+.link::after{content:"›";font-size:1.12em;line-height:1;transform:translateY(-1px)}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+.link.ink{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px}
+
+/* ============ nav pill (homepage v5) ============ */
+.nav{position:fixed;top:16px;left:max(var(--gut),(100% - var(--w))/2);right:max(var(--gut),(100% - var(--w))/2);z-index:30;display:flex;align-items:center;gap:12px;padding:4px 4px 4px 16px;border-radius:999px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 1px var(--line)}
+.nav .home{display:flex;align-items:center;height:44px}
+.nav .home svg{height:20px;width:auto;color:var(--ink)}
+.nav .pname{font-size:14px;font-weight:600;white-space:nowrap}
+.nav .cta{display:inline-flex;align-items:center;height:44px;padding:0 20px;margin-left:auto;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.nav .cta:hover{background:#000}
+/* below 1069 the rail becomes this slim bar under the nav: part · chapter */
+.where-bar{position:fixed;top:76px;left:max(var(--gut),(100% - var(--w))/2);z-index:29;display:none;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 0 0 1px var(--line);font-size:14px;font-weight:600;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.where-bar .pp{color:var(--ink-2)}
+.where-bar .pp::after{content:"·";margin-left:8px}
+.where-bar .pp:empty{display:none}
+/* the rail's treatment, in the bar: how far through the story, as a pie filling inside a thin ring (like Apple's download
+   progress, so it never reads as a spinner); the accent on the turning point, like the rail */
+.where-bar{padding-left:9px}
+.where-bar .prog{flex:none;width:16px;height:16px;transform:rotate(-90deg);fill:none}
+.where-bar .prog .o{stroke:var(--ink);stroke-width:1.5}
+.where-bar .prog .f{stroke:var(--ink);stroke-width:5.5;stroke-dasharray:100;stroke-dashoffset:100}
+.where-bar.tp .prog .o,.where-bar.tp .prog .f{stroke:var(--c)}
+.where-bar.vis{opacity:1;visibility:visible}
+@media (max-width:1068px){.where-bar{display:flex}}
+.cap-mode .nav{position:absolute}
+.cap-mode .where-bar{display:none}
+
+/* ============ hero ============ */
+.hero{background:var(--bg-2);padding:96px 0 48px}
+.hero .g12{align-items:start;row-gap:32px}
+@media (min-width:1069px){.hero .intro{grid-column:1/5}.hero .visual{grid-column:5/13}}
+@media (min-width:861px) and (max-width:1068px){.hero .intro{grid-column:1/7}.hero .visual{grid-column:7/13}}
+.mark{display:block;width:64px;height:64px;margin-bottom:24px;border-radius:22.37%;box-shadow:0 0 0 1px var(--line-2);overflow:hidden}
+.kicker{font-size:var(--t-l);font-weight:600;color:var(--c)}
+.p-title{margin-top:4px;font-size:clamp(40px,4.4vw,64px);line-height:1.02;letter-spacing:-.04em}
+.p-line{margin-top:16px;font-size:var(--t-h);line-height:1.15;font-weight:700;letter-spacing:-.03em;color:var(--ink-2)}
+.outcome{margin-top:16px;max-width:30ch}
+.intro .acts{margin-top:24px}
+@media (max-width:860px){
+  .hero{padding-top:104px}
+  .mark{width:56px;height:56px;margin-bottom:16px}
+}
+/* ============ frames: Apple iPhone frame, plate ============ */
+/* under every framed screen, a dark plate 1 px larger on every side, hidden by the bezel: the screen is pixel-snapped and the frame
+   isn't, so without it a light hairline can show between a dark screen and the frame */
+.iphone{position:relative;aspect-ratio:1350/2760;filter:drop-shadow(0 24px 28px rgba(0,0,0,.14))}
+.iphone::before{content:"";position:absolute;left:calc(5.3333% - 1px);top:calc(2.5% - 1px);width:calc(89.3333% + 2px);height:calc(95% + 2px);border-radius:13.9%/6.4%;background:#0b0b0c}
+.iphone img{position:absolute;left:5.3333%;top:2.5%;width:89.3333%;height:95%;object-fit:cover;object-position:top;border-radius:11% / 5%}
+.iphone::after{content:"";position:absolute;inset:0;background:url(cs/iphone18-silver.png) center/100% 100% no-repeat;pointer-events:none}
+.plate{position:relative;border-radius:28px;background:var(--bg-2);padding:24px 32px}
+@media (max-width:734px){.plate{border-radius:22px;padding:16px}}
+.ring{position:absolute;z-index:1;display:block;border-radius:12px;box-shadow:0 0 0 2.5px var(--c),0 0 0 5px rgba(255,255,255,.85);pointer-events:none}
+
+/* ============ the page grid: rail (columns 1-2) + content (3-12), one 12-column grid ============ */
+.layout{padding-top:48px}
+.content{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:96px}
+@media (min-width:1069px){.content{grid-column:3/13}}
+.ch{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:48px;scroll-margin-top:96px}
+@media (max-width:1068px){.ch{scroll-margin-top:124px}}
+.ch > *{grid-column:1/-1}
+.unit{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:24px;align-items:start}
+.unit > *{grid-column:1/-1}
+.hd{max-width:880px}
+.hd .h{margin-top:8px}
+/* the one placement rule: visual on the left, its annotations in the column beside it */
+@media (min-width:1069px){.unit > .v{grid-column:1/8}.unit > .n{grid-column:8/-1}}
+@media (min-width:861px) and (max-width:1068px){.unit > .v{grid-column:1/9}.unit > .n{grid-column:9/-1}}
+.unit > .w{grid-column:1/-1}
+.n{display:flex;flex-direction:column;gap:16px}
+@media (max-width:860px){.unit{row-gap:16px}.unit > .hd + *{margin-top:8px}}
+
+/* ============ the rail: its own layer, like a sidebar ============ */
+/* Two weights of line tell the layers apart: the chapter tracks inside the rail are the faint --line, and the edge between
+   rail and story is the stronger --line-2, centred in the gutter. The edge is structural, like a macOS sidebar's: while the
+   rail is pinned (a scroll-state container query, so no script) it runs from just under the nav to the window's bottom;
+   before that, and in browsers without the query, it is the rail's own height. A border, so forced colors keep it.
+   The rail is at most the window less 200px tall, so at the page's end it never slides up under the nav. */
+.rail{display:none}
+@media (min-width:1069px){
+  .rail{display:block;grid-column:1/3;grid-row:1;align-self:start;position:sticky;top:104px;min-height:calc(100vh - 200px);min-height:calc(100dvh - 200px);container-type:scroll-state}
+  .edge{position:absolute;top:-16px;right:calc(var(--gap) / -2);height:calc(100% + 16px);border-left:1px solid var(--line-2);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 24px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 24px,#000 calc(100% - 48px),transparent);pointer-events:none}
+  @container scroll-state(stuck: top){.edge{height:calc(100vh - 88px);height:calc(100dvh - 88px)}}
+  .cap-mode .rail{position:relative;top:0}
+}
+@media (min-width:1069px) and (prefers-reduced-motion:no-preference){.edge{transition:height .5s var(--ease)}}
+.toc{position:relative}
+.rail .rp{font-size:14px;line-height:1.3;font-weight:600;color:var(--ink);letter-spacing:0}
+.rail .rs{margin-top:2px;padding-right:8px;font-size:14px;line-height:1.35;color:var(--ink-2);letter-spacing:0}
+.rail .grp + .grp{margin-top:24px}
+@media (max-height:820px){.rail .rs{display:none}}
+.rail ol{position:relative;margin-top:8px;border-left:1px solid var(--line)}
+/* how far you've read: the spine darkens continuously down to your reading position */
+.rail ol::after{content:"";position:absolute;left:-1px;top:0;width:1px;height:var(--f,0px);background:var(--dot);pointer-events:none}
+.rail a{position:relative;display:flex;align-items:baseline;gap:8px;min-height:32px;padding:5px 0 5px 16px;font-size:var(--t-l);line-height:1.3;font-weight:600;color:var(--ink-2);transition:color .2s}
+@media (min-width:1069px) and (max-width:1279px){.rail a{font-size:15px;padding-left:14px}}
+.rail ol.ov{margin-top:0;margin-bottom:24px}
+.rail a .no{font-size:14px;font-variant-numeric:tabular-nums}
+.rail a:hover{color:var(--ink)}
+.rail a[aria-current]{color:var(--ink)}
+.rail a.tp .no{color:var(--c)}
+/* the current chapter: one solid 2px ink bar on the track, the full height of its label (the accent on the turning point; a border, so it shows in forced colors) */
+.rail .ind{position:absolute;left:-.5px;top:0;height:var(--h,0px);border-left:2px solid var(--ink);border-radius:1px;transform:translateY(var(--y,0px));opacity:0;pointer-events:none}
+.toc.on .ind{opacity:1}
+.toc.tp .ind{border-left-color:var(--c)}
+/* the part you're in is ink, the others ink-2 (never lighter, so every label keeps AA contrast) */
+.toc.live .rp{color:var(--ink-2);transition:color .3s}
+.toc.live .grp.on .rp{color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .toc.ready .ind{transition:transform .5s var(--ease),height .5s var(--ease),opacity .3s,border-color .3s}
+}
+/* Matias (2026-12-01): set the rail apart the way macOS and Apple's developer docs do: the sidebar sits on its own soft
+   gray panel (a flat surface, no gradient), and the current chapter is a white pill that glides between items. The
+   panel replaces the gutter hairline and the chapter spines. */
+@media (min-width:1069px){
+  .rail{padding:20px 10px 20px;background:var(--bg-2);border-radius:22px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.035)}
+  .edge{display:none}
+  .rail ol{border-left:0}
+  .rail ol::after{display:none}
+  .rail .rp,.rail .rs{padding-left:10px}
+  .rail a{z-index:1;padding:5px 10px;border-radius:10px;transition:color .2s,background-color .2s}
+  .rail a:hover{background:rgba(0,0,0,.04)}
+  .rail a[aria-current]:hover{background:none}
+  .rail .ind{left:0;right:0;border-left:0;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.05);transform:translateY(calc(var(--y,0px) - 4px));height:calc(var(--h,0px) + 8px);z-index:0}
+  .rail a[aria-current] .no{color:var(--ink)}
+  .rail a.tp[aria-current] .no{color:var(--c)}
+  .cap-mode .rail{box-shadow:inset 0 0 0 1px rgba(0,0,0,.035)}
+}
+@media (forced-colors:active){.rail .ind{outline:2px solid CanvasText}}
+
+/* ============ annotation: one component everywhere (label + detail, optional pin) ============ */
+.an{display:flex;gap:12px;align-items:flex-start}
+.an > span{display:block}
+.an b,.origin b{display:block;font-size:var(--t-l);line-height:1.35;font-weight:600;letter-spacing:-.015em}
+.an em,.origin em{display:block;margin-top:2px;font-style:normal;font-size:var(--t-d);line-height:1.4;color:var(--ink-2)}
+.pin{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:700;font-style:normal;line-height:1}
+.pin.g{background:var(--c)}
+@media (max-width:734px){.pin{width:24px;height:24px;font-size:14px}}
+/* anchored notes: .ax wraps one visual; each li.mk sits at (--x,--y) of it. A ring marks the exact spot, a hairline
+   runs from it to the visual's right edge, and the pin and label sit just past the edge, level with the spot. */
+.ax{position:relative}
+.ax > ol{position:absolute;inset:0;z-index:2;pointer-events:none}
+.mk{position:absolute;left:var(--x);right:0;top:var(--y);height:0}
+.mk::before{content:"";position:absolute;left:calc(var(--s,16px) / -2);top:calc(var(--s,16px) / -2);width:var(--s,16px);height:var(--s,16px);box-sizing:border-box;border-radius:50%;border:2px solid var(--ink);box-shadow:0 0 0 2px rgba(255,255,255,.92),inset 0 0 0 1.5px rgba(255,255,255,.92)}
+.mk::after{content:"";position:absolute;left:calc(var(--s,16px) / 2);right:-16px;top:-.75px;height:1.5px;background:linear-gradient(to right,rgba(29,29,31,.3) calc(100% - 16px),var(--ink) 0)}
+.mk .lab{position:absolute;left:calc(100% + 16px);top:0;transform:translateY(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:var(--lw,300px)}
+.mk .lab > span{font-size:var(--t-l);line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.ax.dk .mk::before{border-color:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(0,0,0,.55)}
+.ax.dk .mk::after{background:linear-gradient(to right,rgba(255,255,255,.55) calc(100% - 16px),var(--ink) 0)}
+.sw{display:inline-flex;gap:3px;margin-right:8px;vertical-align:-1px}
+.sw i{display:block;width:12px;height:12px;border-radius:3px;background:var(--z)}
+/* phones: wide visuals list their notes right under the visual, with no marks (the words or swatches carry them) */
+@media (max-width:734px){
+  .ax.wide > ol{position:static;display:flex;flex-direction:column;gap:12px;margin-top:16px}
+  .ax.wide .mk{position:static;height:auto}
+  .ax.wide .mk::before,.ax.wide .mk::after,.ax.wide .mk .pin{display:none}
+  .ax.wide .mk .lab{position:static;transform:none;max-width:none;width:auto}
+  .ax .mk .lab{gap:8px}
+}
+
+/* ============ overview: the claim, then two groups, each with its own form, each read top to bottom ============ */
+/* two parallel groups, each under its own eyebrow on one shared line: at a glance (the big figure with its own dates, then one
+   spec list, labels down the left, one row per fact) and where it came from (a short timeline); the list stays as wide as its values */
+@media (min-width:1069px){.unit > .glance{grid-column:1/6}.unit > .grew{grid-column:7/-1}}
+@media (min-width:861px) and (max-width:1068px){.unit > .glance{grid-column:1/8}.unit > .grew{grid-column:9/-1}}
+.unit > .glance,.unit > .grew{margin-top:16px}
+@media (max-width:860px){.unit > .glance{margin-top:8px}.unit > .grew{margin-top:24px}}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin-top:8px;padding-bottom:8px}
+.big b{font-size:var(--t-h);line-height:1.05;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big span{font-size:var(--t-l);line-height:1.35;font-weight:600;letter-spacing:-.015em;color:var(--ink-2)}
+.spec{border-top:1px solid var(--line-2)}
+.spec > div{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.spec > div:last-child{border-bottom:0}
+.spec > div > dt{font-size:var(--t-d);line-height:1.35;color:var(--ink-2)}
+.spec > div > dd{font-size:var(--t-l);line-height:1.35;font-weight:600;letter-spacing:-.015em}
+.spec > .q > dd{font-weight:400;color:var(--ink-2)}
+@media (max-width:734px){.spec > div{grid-template-columns:88px minmax(0,1fr);column-gap:12px}}
+.origin{margin-top:16px}
+/* the page's two dot timelines (where it came from, shipped) share one rule: ink dots, the accent only on a turning point */
+.origin,.miles{display:flex;flex-direction:column}
+.origin li,.miles li{position:relative}
+.origin li{padding:0 0 16px 24px}
+.origin li:last-child,.miles li:last-child{padding-bottom:0}
+.origin li::before,.miles li::before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.origin li:not(:last-child)::after,.miles li:not(:last-child)::after{content:"";position:absolute;left:4px;top:21px;bottom:-3px;width:2px;border-radius:1px;background:var(--line-2)}
+
+/* ============ method: three rows of a list, icon beside each ============ */
+.mlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);border-top:1px solid var(--line-2)}
+.mlist li{display:flex;gap:16px;padding-top:16px}
+.mlist svg{flex:none;width:24px;height:24px;color:var(--ink-2)}
+@media (max-width:860px){.mlist{grid-template-columns:1fr}.mlist li{padding:16px 0;border-bottom:1px solid var(--line)}}
+/* read versus link out, at a glance: filled chips are read directly, outlined ones are linked out */
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+.chips .ct{width:100%;font-size:var(--t-d);line-height:1.4;color:var(--ink-2)}
+.chips i{font-style:normal;font-size:14px;line-height:1.5;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--ink);color:#fff}
+.chips.out i{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--dot)}
+
+/* ============ before / after, side by side ============ */
+.ba2{display:grid;grid-template-columns:subgrid;row-gap:16px;align-items:start}
+.ba2 > figure{display:flex;flex-direction:column;gap:16px}
+@media (min-width:861px){.ba2 > .b{grid-column:1/6}.ba2 > .a{grid-column:6/-1}}
+@media (min-width:861px) and (max-width:1068px){.ba2 > .b{grid-column:1/7}.ba2 > .a{grid-column:7/-1}}
+.shot{position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--lift)}
+.shot img{width:100%}
+.ba2 figcaption,.phb figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.tag{flex:none;align-self:flex-start;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--bg-2);font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.tag.g{background:var(--c);color:#fff}
+@media (max-width:860px){.ba2{grid-template-columns:1fr;row-gap:24px}}
+/* the iPhone pair: before, after, and the after's three color notes pinned on its rows */
+.phb{display:flex;align-items:flex-start;gap:var(--gap)}
+.phb > figure{flex:none;width:200px;display:flex;flex-direction:column;gap:16px}
+.phb .a .ax{--lw:300px}
+@media (max-width:734px){
+  .phb{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:16px}
+  .phb > figure{width:auto}
+  .phb .b,.phb .a,.phb .a .ax{display:contents}
+  .phb .b .iphone{grid-column:1;grid-row:1}
+  .phb .b figcaption{grid-column:1;grid-row:2}
+  .phb .a .iphone{grid-column:2;grid-row:1}
+  .phb .a figcaption{grid-column:2;grid-row:2}
+  .phb .a .ax > ol{grid-column:1/-1;grid-row:3;margin-top:8px}
+}
+
+/* ============ decisions: one row of four cards ============ */
+.dec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.dc{display:flex;flex-direction:column;border-radius:18px;background:var(--bg-2);overflow:hidden}
+.dc figure{position:relative;aspect-ratio:16/10;margin:8px 8px 0;border-radius:12px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.dc figure picture{display:block;width:100%;height:100%}
+.dc figure img{width:100%;height:100%;object-fit:cover}
+.dc figure .tag{position:absolute;left:8px;top:8px;z-index:1;height:22px;padding:0 8px;font-size:13px}
+.dc figure{order:-1}
+.dc .tx{display:flex;flex-direction:column;gap:4px;padding:16px 16px 0}
+.dc .io{padding:8px 16px 24px;font-size:14px;line-height:1.4}
+.dc h3{font-size:var(--t-l);line-height:1.3;font-weight:600;letter-spacing:-.015em}
+@media (min-width:735px) and (max-width:1068px){.dec{grid-template-columns:1fr 1fr}}
+@media (max-width:734px){
+  .dec{grid-template-columns:1fr;gap:16px}
+  /* phones: title and reason first, right above their own visual, the rejected option under it */
+  .dc figure{order:0;aspect-ratio:auto;height:160px;margin:16px 8px 0}
+  .dc figure.padt{padding-top:38px}
+  .dc figure.padt::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line);pointer-events:none}
+  .dc .io{margin-top:0;padding:12px 16px 16px}
+  .dc .sk{padding:36px 8% 12px}
+}
+/* ============ how it works: one tabbed viewer ============ */
+.tabs{display:grid;grid-template-columns:subgrid}
+.tabs [role=tablist]{grid-column:1/-1;justify-self:start;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg-2);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs [role=tab]{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-size:var(--t-l);font-weight:600;color:var(--ink-2);white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.tabs [role=tab] .no{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tabs [role=tab]:hover{color:var(--ink)}
+.tabs [role=tab][aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 1px var(--line)}
+.panels{grid-column:1/-1;display:grid;align-items:start;grid-template-columns:subgrid;row-gap:48px}
+.panel{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:16px;align-items:start}
+.panel > *{grid-column:1/-1}
+.panel .pt{display:none;margin-right:12px;color:var(--ink-2)}
+.plate > .lead{margin-bottom:24px}
+.where > .lead{grid-column:1/-1;margin-bottom:0}
+.pf{flex-wrap:wrap}
+.pf > .lead{flex-basis:100%}
+/* stacked (no JavaScript, ?capture): every flow as a list item, its name above it; the two pinned screens share a row */
+.tabs:not(.tabbed) [role=tablist]{display:none}
+.tabs:not(.tabbed) .panel .pt{display:inline}
+@media (min-width:1069px){
+  .tabs:not(.tabbed) .panel.half:nth-of-type(3){grid-column:1/6}
+  .tabs:not(.tabbed) .panel.half:nth-of-type(4){grid-column:6/-1}
+  .tabs:not(.tabbed) .panel.half{grid-template-columns:1fr}
+  .tabs:not(.tabbed) .panel.half > *{grid-column:1/-1}
+  .tabs:not(.tabbed) .panel.half .pf{--pw:190px;--lw:215px}
+}
+.tabbed .panels{margin-top:16px;min-height:var(--ph,500px)}
+.tabbed .panel[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.tabbed .panel{animation:pfade .35s var(--ease)}}
+@keyframes pfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:734px){.tabs [role=tablist]{display:flex;width:100%}.tabs [role=tablist] li{flex:1 1 auto}.tabs [role=tab]{width:100%;justify-content:center;height:36px;padding:0 10px;font-size:14px}.xs-h{display:none}.tabs [role=tab] .no{display:none}.tabbed .panels{margin-top:16px}}
+/* B. set up: three real screens, each with its numbered step on top, one shared label row */
+.stp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;column-gap:48px;row-gap:16px;align-items:start;max-width:660px;margin-inline:auto}
+.stp li{grid-row:span 2;display:grid;grid-template-rows:subgrid;row-gap:16px}
+.stp .an{align-items:center;white-space:nowrap}
+.stp .iphone{width:100%;max-width:172px}
+@media (max-width:734px){.stp{column-gap:12px}.stp .an{flex-direction:column;align-items:flex-start;gap:8px;white-space:normal}.stp .an b{font-size:15px}}
+/* C, D. a pinned screen on its plate: the phone at the left, its anchored notes in the space reserved beside it */
+.pf{--pw:196px;--lw:230px;display:flex;justify-content:center}
+.pf .ax{width:var(--pw);margin-right:calc(var(--lw) + 56px)}
+@media (max-width:734px){.pf{--pw:min(170px,46vw);--lw:calc(100vw - 2*var(--gut) - var(--pw) - 48px);justify-content:flex-start;background:none;padding:0}.pf .ax{margin-right:0}}
+.nums{display:flex;flex-direction:column;gap:16px}
+.nums > div{border-top:1px solid var(--line-2);padding-top:12px}
+.nums dd{font-size:var(--t-h);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+.nums dt{margin-top:4px;font-size:var(--t-l);line-height:1.3;font-weight:600}
+.nums dd.note{margin-top:2px;font-size:var(--t-d);line-height:1.4;font-weight:400;letter-spacing:-.011em;color:var(--ink-2)}
+.n .nums{margin-top:8px}
+.nums.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);margin-top:32px}
+@media (max-width:860px){.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}.nums.two{grid-template-columns:1fr 1fr}}
+
+/* ============ shipped ============ */
+/* the shipped phones on the left, the timeline and the numbers beside them */
+.ship{display:grid;grid-template-columns:subgrid;row-gap:32px;align-items:center}
+.ship > *{grid-column:1/-1}
+@media (min-width:1069px){.ship .trio{grid-column:1/6}.ship .tl{grid-column:6/-1}}
+@media (min-width:861px) and (max-width:1068px){.ship .trio{grid-column:1/7}.ship .tl{grid-column:7/-1}}
+.miles{margin-top:16px}
+.miles li{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:8px;padding:0 0 12px 24px}
+.miles li.tp::before{background:var(--c)}
+.miles time{font-size:var(--t-d);line-height:1.35;color:var(--ink-2)}
+.miles b{font-size:var(--t-l);line-height:1.35;font-weight:600}
+.miles em{grid-column:2;font-style:normal;font-size:var(--t-d);line-height:1.35;color:var(--ink-2)}
+/* ============ learned + end ============ */
+.end{display:grid;grid-template-columns:subgrid;row-gap:24px;padding-top:32px;border-top:1px solid var(--line-2)}
+.end > *{grid-column:1/-1}
+@media (min-width:861px){.end .nextcs{grid-column:1/6}.end .contact{grid-column:6/-1}}
+.nextcs .h{display:block;margin-top:4px}
+.contact .acts{margin-top:8px;gap:0 24px}
+.fine{font-size:14px;line-height:1.5;color:var(--ink-2)}
+.nxt{justify-self:start;padding:24px 32px}
+/* judgment: not built · changed course · after launch, three short columns */
+.jd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);border-top:1px solid var(--line-2)}
+.jc{padding-top:16px}
+.jc > .l{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
+.jc > .l i{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.jc.v > .l i{background:var(--violet-ink)}
+.jc.g > .l i{background:var(--c)}
+.jc > .l span{flex-basis:100%;padding-left:16px;font-size:14px;font-weight:400;color:var(--ink-2)}
+.jc ul{margin-top:8px}
+.jc li{padding:8px 0 8px 16px;border-top:1px solid var(--line);font-size:var(--t-d);line-height:1.4;color:var(--ink-2)}
+.jc li:first-child{border-top:0}
+.jc li b{font-weight:600;color:var(--ink)}
+@media (max-width:860px){.jd{grid-template-columns:1fr}.jc{padding:16px 0 8px}}
+@media (max-width:734px){.contact .link{white-space:normal;overflow-wrap:anywhere}}
+
+/* ============ motion: one fade-up, 600ms ============ */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+/* the hero never waits for an observer: it fades up on load */
+.js .hero .rv{opacity:1;transform:none;transition:none;animation:pfade .6s var(--ease) both}
+@media (prefers-reduced-motion:reduce){.js .rv,.js .hero .rv{opacity:1;transform:none;transition:none;animation:none}html.js{scroll-behavior:auto}.where-bar,.rail a{transition:none}.rail ol::after,.where-bar .prog,.edge{transition:none}.rail ol::after,.where-bar .prog{display:none}}
+/* ===== format pass 2026-12-04 ===== */
+/* shared across the five case studies (and the homepage where it has the part) */
+/* text under anything that carries --lift or a phone's drop shadow starts 24-28px below it, clear of the shadow */
+.ba2 > figure,.phb > figure{gap:28px}
+@media (max-width:734px){.phb{row-gap:24px}}
+/* one tag: a quiet gray pill; "After" and "Shipped" add an accent dot and accent text instead of a filled chip */
+.tag.g{background:var(--bg-2);color:var(--ct,var(--c));box-shadow:none}
+.tag.g::before{content:"";display:inline-block;vertical-align:middle;position:relative;top:-1px;flex:none;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:6px}
+.plate .tag,.plate .tag.g,.dc .tx .tag{background:#fff}
+/* decision-card tags use the standard tag size (24px, 14px) */
+.dc figure .tag{height:24px;padding:0 10px;font-size:14px}
+/* decision cards: the "Instead of" line sits at the card bottom, so neighbours line up */
+.dc .io{margin-top:auto}
+/* three decision cards in the 2x2 grid: the third takes the full row, visual left, text right */
+@media (min-width:735px) and (max-width:1068px){
+  .dec > .dc:nth-child(3):last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:8px;align-content:start}
+  .dec > .dc:nth-child(3):last-child > figure{grid-column:1;grid-row:1/3;margin:8px 0 8px 8px;align-self:start}
+  .dec > .dc:nth-child(3):last-child > .tx,.dec > .dc:nth-child(3):last-child > .io{grid-column:2}
+  .dec > .dc:nth-child(3):last-child > .io{align-self:start}
+}
+/* the tour: the panel and its plate fill the held height, so the plate's bottom edge stays put between tabs */
+.tabbed .panels,.tabbed .panel{align-items:stretch}
+.tabbed .panel > .plate{align-content:start}
+/* phones: the Next time plate keeps the plate's phone padding; window titles stay at the 14px floor */
+@media (max-width:734px){.nxt{padding:16px 20px}.win .bar span{font-size:14px}}
+.mlist li:last-child{border-bottom:0;padding-bottom:0}
+.p-line,.nums dt{text-wrap:balance}
+/* .nums in two columns: each label and its note share rows, so the notes line up */
+@media (max-width:860px){.nums.two{grid-auto-rows:auto}.nums.two > div{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}}
+.nb{white-space:nowrap}
+/* end block on phones: the email on its own line, then Resume and LinkedIn together */
+@media (max-width:734px){.contact .acts{display:flex;flex-wrap:wrap;gap:8px 24px}.contact .acts a:first-child{flex-basis:100%}}
+/* phones: the after phone's notes sit under its own caption, not under the drawn one */
+@media (max-width:734px){.phb .a .ax > ol{grid-column:2;margin-top:0}.phb .b figcaption{grid-row:2/4}}
+/* Offerboard: decision-card tags sit in their own band above the art, never on it */
+.dc figure{padding-top:36px}
+.dc figure .sk{top:36px;padding-top:2%}
+.dc figure picture{height:100%}
+@media (max-width:734px){.dc figure{height:184px}.dc figure.padt{height:158px}.dc figure .sk{padding-top:8px;padding-bottom:12px}}
+/* decision cards in a row: titles, reasons and "Instead of" lines start on shared lines */
+@media (min-width:735px){
+  .dc{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+  .dc .tx{display:contents}
+  .dc .tx > h3{padding:16px 16px 0}
+  .dc .tx > .d{padding:4px 16px 0}
+}
+/* shipped: the iPhone sits on the Duo frame's baseline, not its caption's */
+.trio .iphone{margin-bottom:52px}
+/* wider pinned-phone labels on desktop, so each note stays on one line */
+@media (min-width:1069px){.pf{--lw:300px}}
+/* short landscape (iPhone Duo open, 951x543): tour phones fit under the bar */
+@media (min-width:861px) and (max-height:760px){.stp .iphone{max-width:min(172px,22svh)}.pf{--pw:min(196px,24svh)}}
+/* the After landing shot is cropped above the next card; it keeps the Before shot's box */
+.ba2 > .a .shot img{aspect-ratio:1600/614;object-fit:cover;object-position:center top}
+@media (max-width:734px){.ba2 > .a .shot img{aspect-ratio:1000/519}}
+/* ===== /format pass ===== */
+/* ===== format pass 2 (2026-12-04) ===== */
+/* shared: text under a lifted visual or a phone's drop shadow starts 28px below it (24px on phones) */
+@media (max-width:860px){.unit > .v + .n,.unit > .films + .n{margin-top:12px}}
+@media (max-width:734px){.unit > .v + .n,.unit > .films + .n{margin-top:8px}}
+.where .wl{margin-top:28px;min-height:0}
+.where .wl .link{margin-block:-10px}
+.duo-f{gap:28px}
+.trio .iphone{margin-bottom:72px}
+@media (max-width:734px){.where .wl{margin-top:24px}.duo-f{gap:24px}.trio .iphone{margin-bottom:68px}}
+/* short landscape (iPhone Duo open): a whole tour panel fits under the bars */
+@media (min-width:861px) and (max-height:760px){
+  .tabbed .panel > .plate{padding-block:20px}
+  .tabbed .plate > .lead{margin-bottom:16px}
+  .tabbed .where{row-gap:16px;column-gap:40px}
+  .tabbed .where > .lead{margin-bottom:0}
+  .tabbed .where .wl{margin-top:24px}
+}
+/* the third decision card on its own row: with no "Instead of" line, its text centres beside the visual */
+@media (min-width:735px) and (max-width:1068px){
+  .dec > .dc:nth-child(3):last-child:not(:has(> .io)) > .tx{grid-row:1/3;align-self:center;padding-block:16px}
+}
+/* overview: short lists break evenly, never one word alone */
+.q dd{text-wrap:balance}
+/* ===== /format pass 2 ===== */
+/* ============ Turnside ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-size:var(--t-l);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.btn:hover{background:#000}
+/* hero: Apple Maps with Turnside off and on, same camera; the "on" phone a step forward */
+.pair{--hw:clamp(160px,min(calc((100svh - 240px) * .489),26vw),300px);display:flex;align-items:flex-end;gap:clamp(24px,3vw,40px)}
+.hero .tag{background:#fff}
+.pair figure{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.pair .iphone{width:var(--hw)}
+.pair .on .iphone{width:calc(var(--hw) * 1.08)}
+@media (min-width:861px){.hero .visual{display:flex;justify-content:center}}
+@media (min-width:861px) and (max-width:1068px){.pair{--hw:clamp(150px,min(calc((100svh - 240px) * .489),19vw),300px)}}
+@media (max-width:860px){.pair{--hw:min(40vw,210px);gap:16px}.pair figure{gap:24px}}
+/* short windows (iPhone Duo open, 951x543): the phones size to the window, so the taller one's tag ends over 80px above the
+   bottom, clear of the portfolio bar. From 900px tall the 300px cap wins, as before */
+@media (min-width:861px) and (max-height:899px){.pair{--hw:clamp(120px,min(calc((100svh - 236px) * .4528),26vw),300px)}}
+@media (min-width:861px) and (max-width:1068px) and (max-height:899px){.pair{--hw:clamp(120px,min(calc((100svh - 236px) * .4528),19vw),300px)}}
+/* where it came from: the turning point's dot and date in the accent */
+.origin li.tp::before{background:var(--c)}
+.origin li.tp b{color:var(--c)}
+/* method: six frames from six of the eight stages, bottoms and captions on shared lines */
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gap);row-gap:32px;margin-top:24px}
+.strip > figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:16px}
+.strip .scr{align-self:end;border-radius:13.7%/6.3%;overflow:hidden;box-shadow:0 0 0 1px var(--line-2);background:#fff}
+.strip .scr.wide{border-radius:11%/6.3%}
+.strip .scr img{width:100%}
+.strip figcaption b{display:block;font-size:var(--t-l);line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.strip figcaption em{display:block;margin-top:2px;font-style:normal;font-size:var(--t-d);line-height:1.35;color:var(--ink-2)}
+@media (max-width:860px){.strip{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px;row-gap:24px}.strip > figure{row-gap:12px}}
+@media (max-width:734px){.strip figcaption b,.strip figcaption em{font-size:15px}}
+/* turning point: the open iPhone Duo app before, the layer in Apple Maps after; visuals share a baseline, captions a top line */
+.tpb{display:grid;grid-template-columns:subgrid;grid-template-rows:auto auto;row-gap:28px}
+.tpb > figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:28px}
+.tpb > figure > :first-child{align-self:end}
+.tpb figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+/* the Duo, cropped to its frame: as wide as before (93.1% of the old picture), its left edge on the tag, its foot on the iPhone's,
+   and the iPhone's soft shadow instead of a baked one */
+.tpb > .b img{width:93.1%;max-width:596px;border-radius:4.815%/6.824%;box-shadow:0 24px 28px rgba(0,0,0,.14)}
+.tpb > .a .iphone{width:min(224px,100%)}
+@media (min-width:861px){.tpb > .b{grid-column:1/7}.tpb > .a{grid-column:7/-1}}
+@media (max-width:860px){.tpb{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);column-gap:16px;row-gap:24px}.tpb > figure{grid-column:auto;row-gap:24px}}
+/* short landscape (iPhone Duo open, 951x543): both visuals, still on one baseline, and their captions fit under the bars */
+@media (min-width:861px) and (max-height:760px){
+  .tpb > .b img{width:min(93.1%,calc((100svh - 300px) * 1.2414))}
+  .tpb > .a .iphone{width:min(224px,100%,calc((100svh - 300px) * .489))}
+}
+/* who asked, and what was decided */
+.said{display:grid;grid-template-columns:subgrid;row-gap:16px;margin-top:8px;padding-top:16px;border-top:1px solid var(--line-2)}
+.said li{grid-column:1/-1}
+@media (min-width:861px){.said li:first-child{grid-column:1/7}.said li:last-child{grid-column:7/-1}}
+.said cite{display:block;font-style:normal;font-size:14px;line-height:1.4;font-weight:600;color:var(--ink-2)}
+.said span{display:block;margin-top:2px;font-size:var(--t-l);line-height:1.35;font-weight:600;letter-spacing:-.015em}
+/* a single pinned phone on the white page, at the left */
+.pf.left{justify-content:flex-start}
+@media (min-width:735px){.pf.left{--lw:360px}}
+@media (min-width:1069px){.pf.lg{--pw:224px}}
+/* short windows: the pinned phone fits whole between the bar under the nav and the portfolio bar */
+@media (min-width:861px) and (max-height:760px){.pf.lg{--pw:min(224px,calc((100svh - 200px) * .489))}}
+/* decision cards: each final screen keeps its whole 16:10 crop under the tag band (nothing trimmed, on phones too) */
+.dc figure{aspect-ratio:auto}
+.dc figure .im{position:relative;display:block}
+.dc figure img{height:auto;aspect-ratio:16/10;object-fit:cover}
+.dc figure .ring{border-radius:50%}
+@media (max-width:734px){.dc figure{height:auto}}
+/* how it works: two phones per step; short tab names on phones */
+.stp.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:480px}
+.stp.two .iphone{max-width:200px}
+.stp.three{max-width:720px}
+.stp.three .iphone{max-width:200px}
+.iphone .ring{border-radius:50%}
+.xs-s{display:none}
+@media (max-width:734px){.xs-s{display:inline}}
+@media (min-width:861px) and (max-height:760px){.stp.two .iphone,.stp.three .iphone{max-width:min(200px,24svh)}}
+/* the working prototype: the still until the app is ready, then the app itself at 402x874 points, scaled into the screen.
+   No filter over the live app (phones run out of memory with one over moving content): the shadow is its own layer */
+.ship .proto{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+@media (min-width:1069px){.ship .proto{grid-column:1/6}.ship .tl{grid-column:6/-1}}
+@media (min-width:861px) and (max-width:1068px){.ship .proto{grid-column:1/7}.ship .tl{grid-column:7/-1}}
+/* the phone sizes to the window up to 300px (full size from about 893px tall), so it and Try it fit between the bars
+   and the nav's Try it lands on it whole: 1440x900 300px, 1024x768 239px (the rules at the end make room for the caption
+   where it wraps, and put it beside the phone on short windows: 390x844 248px, 951x543 162px) */
+.ship .proto{--tw:clamp(100px,calc((100svh - 280px) * .489),300px)}
+.proto .iphone{width:var(--tw);filter:none}
+.proto .sh{position:absolute;left:1.9%;right:1.9%;top:.8%;bottom:.8%;border-radius:19%/9.1%;box-shadow:0 24px 28px rgba(0,0,0,.14)}
+.proto .scr{position:absolute;left:5.3333%;top:2.5%;width:89.3333%;height:95%;overflow:hidden;border-radius:11%/5%;isolation:isolate}
+.proto .scr img{left:0;top:0;width:100%;height:100%;border-radius:0}
+.proto iframe{position:absolute;left:0;top:0;width:402px;height:874px;border:0;transform-origin:0 0;visibility:hidden;background:#A3D6F5}
+.proto.on iframe{visibility:visible}
+.proto.on .scr img{visibility:hidden}
+.try{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.tap{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line-2);font-size:var(--t-l);font-weight:600;white-space:nowrap}
+.tap svg{width:20px;height:20px}
+@media (hover:hover){.tap:hover{box-shadow:0 0 0 1px var(--ink)}}
+.tap[aria-busy=true]{color:var(--ink-2);cursor:progress}
+.proto .how{max-width:34ch}
+/* Try it keeps one width through Loading… and Start over, so a tap moves nothing: the caption keeps its place beside the
+   button, or under it where the column is too narrow for both */
+.tap{justify-content:center;min-width:calc(76px + 5em)}
+.proto .how{flex:1 1 16em}
+/* Try it (nav and hero) lands on the phone, under the bars, with its button above the portfolio bar; where a window is too
+   short for both, the button wins */
+.proto{scroll-margin-top:min(96px,calc(100svh - 160px - var(--tw) / .489))}
+@media (max-width:1068px){.proto{scroll-margin-top:min(124px,calc(100svh - 160px - var(--tw) / .489))}}
+.nums.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);row-gap:24px}
+@media (max-width:860px){.ship .tl{margin-top:8px}}
+/* learned: one short line under each judgment */
+.jc > .d{margin-top:8px;padding-left:16px}
+/* ===== visual QA (2026-12-14) ===== */
+/* lines break evenly: the overview's claim like the headlines, the rail's last two part lines (the first breaks best as it
+   is) and the pinned notes (no one-word lines) */
+.h,.rail .grp + .grp .rs,.mk .lab > span{text-wrap:balance}
+/* short lists set with a dot between items: the dot sits before every item but hangs, clipped, in the margin when its item
+   starts a line, so a line never ends or starts with a dot */
+.dots,.an .dots{display:flex;flex-wrap:wrap;margin-left:-.75em;clip-path:inset(-8px -8px -8px .75em)}
+.dots > span{position:relative;padding-left:.75em}
+.dots > span::before{content:"·";content:"·" / ",";position:absolute;left:0;width:.75em;text-align:center}
+/* a ring can frame a group or a short run of words: --s wide, --sh tall, centred --sy off its line, corners --sr. These sit
+   on the light sheet with words close by, so they drop the white edges that would cover them */
+.mk.fr::before{height:var(--sh);top:calc(var(--sy,0px) - var(--sh) / 2);border-radius:var(--sr,999px);box-shadow:none}
+/* an elbow: where words sit beside the spot, the line first drops --j into the clear space under it */
+.mk.jog::after{left:-.75px;top:calc(var(--sh,var(--s,16px)) / 2);bottom:calc(-.75px - var(--j));height:auto;background:linear-gradient(rgba(29,29,31,.3),rgba(29,29,31,.3)) 0 0/1.5px 100% no-repeat,linear-gradient(to right,rgba(29,29,31,.3) calc(100% - 16px),var(--ink) 0) 0 100%/100% 1.5px no-repeat}
+.mk.jog .lab{top:var(--j)}
+.mk.jog::after{left:calc(var(--s) / -2 + 5px)}
+/* the narrowest rail (1069-1199): a little less padding, and 14px under 1100, so every chapter name stays on one line */
+@media (min-width:1069px) and (max-width:1199px){.rail{padding-inline:6px}.rail a{padding-inline:8px;gap:6px}.rail .rp,.rail .rs{padding-left:8px}}
+@media (min-width:1069px) and (max-width:1099px){.rail a{font-size:14px}}
+/* decision cards in a row share their rows, so each "Instead of" line starts on the same line (a longer one runs further down) */
+@media (min-width:735px){.dc .io{margin-top:0}}
+/* Try it, landing: the caption stays beside the button down to a 423px column (1024x768) */
+.proto .how{flex-basis:14em}
+/* where it still wraps under the button (phones, 861-999, 1069-1199), the landing makes room for its two lines too */
+@media (max-width:734px),(min-width:861px) and (max-width:999px){
+  .ship .proto{--tw:clamp(100px,calc((100svh - 336px) * .489),300px)}
+  .proto{scroll-margin-top:min(124px,calc(100svh - 216px - var(--tw) / .489))}
+}
+@media (min-width:1069px) and (max-width:1199px){
+  .ship .proto{--tw:clamp(100px,calc((100svh - 336px) * .489),300px)}
+  .proto{scroll-margin-top:min(96px,calc(100svh - 216px - var(--tw) / .489))}
+}
+/* short windows there: the button and its caption sit beside the phone, so the phone takes the window's height */
+@media (max-width:734px) and (max-height:659px),(min-width:861px) and (max-width:999px) and (max-height:700px),(min-width:1069px) and (max-width:1199px) and (max-height:700px){
+  .ship .proto{flex-direction:row;align-items:flex-end;--tw:clamp(100px,calc((100svh - 212px) * .489),300px)}
+  .proto .try{flex:1 1 0;min-width:0}
+  .proto{scroll-margin-top:min(124px,calc(100svh - 88px - var(--tw) / .489))}
+}
+@media (max-width:734px) and (max-height:659px){.ship .proto{gap:16px;--tw:clamp(100px,min(calc((100svh - 212px) * .489),calc(100vw - 2 * var(--gut) - 177px)),300px)}}
+@media (min-width:1069px) and (max-width:1199px) and (max-height:700px){.proto{scroll-margin-top:min(96px,calc(100svh - 88px - var(--tw) / .489))}}
+/* tall windows (1000px and up): Try it lands with the chapter's heading whole above the phone */
+@media (min-width:1069px) and (min-height:1000px){.proto{scroll-margin-top:min(240px,calc(100svh - 160px - var(--tw) / .489))}}
+@media (min-width:1069px) and (max-width:1199px) and (min-height:1000px){.proto{scroll-margin-top:min(240px,calc(100svh - 216px - var(--tw) / .489))}}
+/* 1200px and wider, under 1000px tall: the heading above the phone ends behind the nav, not 4px under it */
+@media (min-width:1200px) and (max-height:999px){.proto{scroll-margin-top:min(91px,calc(100svh - 160px - var(--tw) / .489))}}
+/* short landscape phones (735-860px wide, under 500px tall): the where-bar steps aside, and Try it sits beside the phone */
+@media (max-height:500px){.where-bar{display:none}}
+@media (min-width:735px) and (max-width:860px) and (max-height:500px){.ship .proto{flex-direction:row;align-items:flex-end;--tw:clamp(100px,calc((100svh - 212px) * .489),300px)}.proto .try{flex:1 1 0;min-width:0}.proto{scroll-margin-top:min(124px,calc(100svh - 88px - var(--tw) / .489))}}
+/* phones under 390px: pinned phones a little narrower, so every note keeps to two lines */
+@media (max-width:389px){.pf.lg{--pw:min(170px,40vw)}}
+/* the Why tab on phones under 414px, where its notes wrap: notes 2 and 3 keep a line's room between them */
+@media (max-width:413px){#pins-learn li:nth-child(2) .lab > span{position:relative;top:-6px}#pins-learn li:nth-child(3) .lab > span{position:relative;top:5px}}
+/* the numbers start at the phone's top edge, not in the middle of its height */
+@media (min-width:861px){.ship .tl{align-self:start}}
+/* Try it, Loading… and Start over: the pointer goes while it loads, and Start over takes the app's own restart arrow */
+.tap[aria-busy=true] svg{display:none}
+/* phones: the pinned notes use the whole column beside their phone, out to the page's edge (two lines, not three). The Why tab
+   keeps its plate, padding and phone size like the other three tabs, its notes inside it, and the viewer holds its tallest
+   tab's height here too (the plate fills it), so switching tabs never moves the page */
+@media (max-width:734px){
+  .pf.left{--lw:calc(100vw - 2 * var(--gut) - var(--pw) - 16px)}
+  .tabs .pf.plate{background:var(--bg-2);padding:16px;--pw:min(152px,40vw);--lw:calc(100vw - 2 * var(--gut) - 32px - var(--pw) - 16px)}
+}
+</style>
+<script>
+  (function(){var q=location.search,d=document.documentElement;if(q.indexOf('capture')<0){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('js')}else d.classList.add('cap-mode')})();
+</script>
+</head>
+<body>
+<a class="skip" href="#overview" data-nocount>Skip to the story</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mi" viewBox="0 -31.04 112.5 95.04"><path d="M7 64V23a16 16 0 0 1 32 0v41M39 23a16 16 0 0 1 32 0v41M103 64V0" fill="none" stroke="currentColor" stroke-width="14"/><circle cx="103" cy="-21.54" r="9.5" fill="#8F81E5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path class="ico" d="M12 4.5c4.7 0 8.5 3 8.5 6.8s-3.8 6.8-8.5 6.8c-1 0-2-.1-2.9-.4L5 19.5l1.1-3.4C4.5 14.9 3.5 13.2 3.5 11.3 3.5 7.5 7.3 4.5 12 4.5z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path class="ico" d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle class="ico" cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path class="ico" d="M12 3.5 21 8l-9 4.5L3 8z"/><path class="ico" d="m3 12 9 4.5 9-4.5"/><path class="ico" d="m3 16 9 4.5 9-4.5"/></symbol>
+  <symbol id="tapi" viewBox="0 0 24 24"><path class="ico" d="M6.5 3.5v15l4-3.6 2.7 5.6 2.6-1.2-2.7-5.6H18.5z"/></symbol>
+  <symbol id="restarti" viewBox="0 0 24 24"><path class="ico" d="M3 12a9 9 0 1 0 3-6.7"/><path class="ico" d="M3 4v5h5"/></symbol>
+</svg>
+<nav class="nav" aria-label="Case study">
+  <a class="home" href="https://matiasindacochea.com/" aria-label="Matias Indacochea, portfolio home"><svg viewBox="0 0 112.5 95.04" aria-hidden="true"><use href="#mi"/></svg></a>
+  <span class="pname">Turnside</span>
+  <a class="cta" href="#try">Try it</a>
+</nav>
+<div class="where-bar" aria-hidden="true"><svg class="prog" viewBox="0 0 16 16"><circle class="o" cx="8" cy="8" r="7"/><circle class="f" cx="8" cy="8" r="2.75" pathLength="100"/></svg><span class="pp"></span><span class="pc"></span></div>
+
+<main>
+<!-- HERO -->
+<header id="top" class="hero">
+  <div class="wrap g12">
+    <div class="intro">
+      <img class="mark rv" src="assets/icon.svg" alt="Turnside’s mark: the trend toggle from the Apple Maps controls." width="256" height="256">
+      <p class="kicker rv">Case study 02</p>
+      <h1 class="p-title rv">Turnside</h1>
+      <p class="p-line rv">What’s trending nearby, inside Apple&nbsp;Maps.</p>
+      <p class="outcome l rv">An independent concept for Apple Maps, with a working iPhone&nbsp;prototype.</p>
+      <div class="acts rv"><a class="btn" href="#try">Try the prototype</a></div>
+    </div>
+    <div class="visual" data-focal>
+      <div class="pair rv" role="group" aria-label="The same map of Manhattan with Turnside off, then on">
+        <figure class="off">
+          <div class="iphone"><img src="cs/ts-maps-off.jpg" srcset="cs/ts-maps-off-1000.jpg 460w, cs/ts-maps-off.jpg 1206w" sizes="(min-width:861px) 270px, 36vw" width="1206" height="2622" fetchpriority="high" decoding="async" alt="Apple Maps over Manhattan with Turnside off: the regular map, with the Turnside toggle off in the map controls."></div>
+          <figcaption><span class="tag">Turnside off</span></figcaption>
+        </figure>
+        <figure class="on">
+          <div class="iphone"><img src="cs/ts-maps-on.jpg" srcset="cs/ts-maps-on-1000.jpg 460w, cs/ts-maps-on.jpg 1206w" sizes="(min-width:861px) 290px, 39vw" width="1206" height="2622" decoding="async" alt="The same map with Turnside on: blue neighborhoods marked with this week’s change, Midtown up 38%, Tribeca up 80%, the Lower East Side down 12%, and category chips."></div>
+          <figcaption><span class="tag g">Turnside on</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap g12 layout">
+  <aside class="rail" aria-label="Chapters">
+    <nav class="toc" aria-label="Chapters">
+      <ol class="ov"><li><a href="#overview"><span class="no">00</span>Overview</a></li></ol>
+      <div class="grp">
+        <p class="rp">Why</p>
+        <p class="rs">Trending places live in For&nbsp;You&nbsp;feeds.</p>
+        <ol>
+          <li><a href="#problem"><span class="no">01</span>Problem</a></li>
+          <li><a href="#method"><span class="no">02</span>Method</a></li>
+        </ol>
+      </div>
+      <div class="grp">
+        <p class="rp">The work</p>
+        <p class="rs">A layer for Apple&nbsp;Maps, not a second&nbsp;app.</p>
+        <ol>
+          <li><a class="tp" href="#turning-point"><span class="no">03</span>Turning point</a></li>
+          <li><a href="#decisions"><span class="no">04</span>Decisions</a></li>
+          <li><a href="#how-it-works"><span class="no">05</span>How it works</a></li>
+          <li><a href="#accessibility"><span class="no">06</span>Accessibility</a></li>
+        </ol>
+      </div>
+      <div class="grp">
+        <p class="rp">The result</p>
+        <p class="rs">A working prototype on real New&nbsp;York places.</p>
+        <ol>
+          <li><a href="#prototype"><span class="no">07</span>Result</a></li>
+          <li><a href="#learned"><span class="no">08</span>Learned</a></li>
+        </ol>
+      </div>
+      <i class="ind" aria-hidden="true"></i>
+    </nav>
+    <i class="edge" aria-hidden="true"></i>
+  </aside>
+
+  <div class="content">
+  <!-- OVERVIEW -->
+  <section id="overview" class="ch" data-part="Overview">
+    <h2 class="vh">Overview</h2>
+    <div class="unit rv">
+      <p class="h hd" data-focal>New places trend in New&nbsp;York every week. Finding them takes hours of For&nbsp;You&nbsp;feeds, and&nbsp;luck.</p>
+      <div class="glance">
+        <p class="ey">At a glance</p>
+        <p class="big"><b>65</b><span>real places in three Manhattan neighborhoods</span></p>
+        <dl class="spec">
+          <div><dt>Role</dt><dd>Solo designer from Oct&nbsp;19</dd></div>
+          <div><dt>Time</dt><dd>Oct – Dec&nbsp;2026</dd></div>
+          <div><dt>Platform</dt><dd>iOS concept for Apple&nbsp;Maps</dd></div>
+          <div><dt>Tools &amp; AI</dt><dd>Codex drafted early Figma screens; Claude edited the final file and coded the prototype. Direction, critiques and every call:&nbsp;Matias.</dd></div>
+        </dl>
+      </div>
+      <div class="grew">
+        <p class="ey" id="ov-grew">Where it came from</p>
+        <ol class="origin" aria-labelledby="ov-grew">
+          <li><b><time datetime="2026-10-10">Oct 10</time></b><em>Hackathon, team of&nbsp;3: <span class="nb">pitched the idea,</span> UI/UX&nbsp;design</em></li>
+          <li><b><time datetime="2026-10-19">Oct 19</time></b><em>Solo redesign as its own iPhone Duo&nbsp;app</em></li>
+          <li><b><time datetime="2026-11-02">Nov 2</time></b><em>Self-critique: the hot map moves to the&nbsp;center</em></li>
+          <li class="tp"><b><time datetime="2026-11-09">Nov 9</time></b><em>Turning point: a layer inside Apple&nbsp;Maps</em></li>
+          <li><b><time datetime="2026-12-10">Dec 10</time></b><em>Final screens and a working&nbsp;prototype</em></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 PROBLEM -->
+  <section id="problem" class="ch" data-part="Why">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">01 · Problem</p><h2 class="h">Apple Maps shows the famous places. What’s new and trending lives in For You&nbsp;feeds.</h2></div>
+      <figure class="pf left lg w" data-focal aria-describedby="pins-problem">
+        <div class="ax"><div class="iphone"><img src="cs/ts-places-maps.jpg" srcset="cs/ts-places-maps-1000.jpg 460w, cs/ts-places-maps.jpg 1206w" sizes="(min-width:735px) 224px, 46vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Apple Maps today, Turnside off: Places in Tribeca lists Bubby’s, Locanda Verde, The Odeon and Frenchette, each with its star rating."></div>
+        <ol id="pins-problem">
+          <li class="mk fr jog" style="--x:28.6%;--y:83.4%;--s:calc(var(--pw) * .0696 + 10px);--sh:calc(var(--pw) * .0207 + 7px);--sy:.5px;--j:calc(var(--pw) * .047)"><span class="lab"><i class="pin" aria-hidden="true">1</i><span>Famous places, with their&nbsp;stars</span></span></li>
+        </ol></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 METHOD -->
+  <section id="method" class="ch" data-part="Why">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">02 · Method</p><h2 class="h">Eight Figma stages, with feedback at each&nbsp;turn.</h2></div>
+      <ul class="mlist w" data-focal>
+        <li><svg aria-hidden="true"><use href="#i-chat"/></svg><span class="an"><span><b>Informal conversations</b><em>Alongside the work, from first sketch to final&nbsp;screens.</em></span></span></li>
+        <li><svg aria-hidden="true"><use href="#i-eye"/></svg><span class="an"><span><b>Two project reviews and a feedback&nbsp;session</b><em>Plus a hackathon tip: show areas, not single&nbsp;pins.</em></span></span></li>
+        <li><svg aria-hidden="true"><use href="#i-layers"/></svg><span class="an"><span><b>Eight design stages</b><span class="chips out"><i>Wireframes</i><i>Trend test</i><i>Iterations</i><i>Mid-fi</i><i>Discovery studies</i><i>High-fi</i><i>Maps flow</i><i>iOS 27</i></span></span></span></li>
+      </ul>
+      <figure class="strip w" role="group" aria-label="Six of the eight stages, one Figma frame each, in order">
+        <figure>
+          <div class="scr wide"><img src="cs/stage-1-wireframes-1000.jpg" srcset="cs/stage-1-wireframes-1000.jpg 570w, cs/stage-1-wireframes.jpg 954w" sizes="(min-width:1069px) 160px, (min-width:861px) 15vw, 30vw" width="954" height="1674" loading="lazy" decoding="async" alt="Wireframe: a gray map with two pins and a card for Mmuseumm, a tiny museum 8 minutes away, with Why it’s trending and Directions."></div>
+          <figcaption><b>Wireframes</b></figcaption>
+        </figure>
+        <figure>
+          <div class="scr"><img src="cs/stage-2-iterations-1000.jpg" srcset="cs/stage-2-iterations-1000.jpg 460w, cs/stage-2-iterations.jpg 1074w" sizes="(min-width:1069px) 160px, (min-width:861px) 15vw, 30vw" width="1074" height="2334" loading="lazy" decoding="async" alt="Iteration: a gray map under a Map layers sheet that offers Turnside Hot, social activity and places to explore."></div>
+          <figcaption><b>Iterations</b></figcaption>
+        </figure>
+        <figure>
+          <div class="scr"><img src="cs/stage-3-midfi-1000.jpg" srcset="cs/stage-3-midfi-1000.jpg 461w, cs/stage-3-midfi.jpg 1164w" sizes="(min-width:1069px) 160px, (min-width:861px) 15vw, 30vw" width="1164" height="2526" loading="lazy" decoding="async" alt="Mid-fi: orange heat over the Lower East Side with three numbered places, and a sheet that opens on Freeman Alley."></div>
+          <figcaption><b>Mid-fi</b><em>From Nov&nbsp;15</em></figcaption>
+        </figure>
+        <figure>
+          <div class="scr"><img src="cs/stage-4-discovery-1000.jpg" srcset="cs/stage-4-discovery-1000.jpg 462w, cs/stage-4-discovery.jpg 1170w" sizes="(min-width:1069px) 160px, (min-width:861px) 15vw, 30vw" width="1170" height="2532" loading="lazy" decoding="async" alt="Discovery study: a dark zone atlas of the Lower East Side, three zones with their posts for the day and a week’s trend line each."></div>
+          <figcaption><b>Discovery studies</b><em>Late Nov</em></figcaption>
+        </figure>
+        <figure>
+          <div class="scr"><img src="cs/stage-5-highfi-1000.jpg" srcset="cs/stage-5-highfi-1000.jpg 462w, cs/stage-5-highfi.jpg 1170w" sizes="(min-width:1069px) 160px, (min-width:861px) 15vw, 30vw" width="1170" height="2532" loading="lazy" decoding="async" alt="High-fi: Manhattan’s neighborhoods shaded from low to viral, with Midtown, the Lower East Side and Tribeca labeled, over a Places sheet."></div>
+          <figcaption><b>High-fi</b></figcaption>
+        </figure>
+        <figure>
+          <div class="scr"><img src="cs/stage-6-ios27-1000.jpg" srcset="cs/stage-6-ios27-1000.jpg 460w, cs/stage-6-ios27.jpg 1206w" sizes="(min-width:1069px) 160px, (min-width:861px) 15vw, 30vw" width="1206" height="2622" loading="lazy" decoding="async" alt="iOS 27 Liquid Glass: Tribeca against last week, then its sources, TikTok, Instagram and Google Trends, and what the map shows."></div>
+          <figcaption><b>iOS 27</b><em>Dec</em></figcaption>
+        </figure>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 03 TURNING POINT -->
+  <section id="turning-point" class="ch" data-part="The work">
+    <div class="unit rv">
+      <div class="hd"><p class="ey tp">03 · Turning point</p><h2 class="h">A review asked: a feature inside Apple&nbsp;Maps, or its own&nbsp;app? <span class="nb">It became</span> a layer in&nbsp;Maps.</h2></div>
+      <div class="tpb w" data-focal>
+        <figure class="b">
+          <img src="cs/before-duo-800.jpg" srcset="cs/before-duo-800.jpg 745w, cs/before-duo.jpg 1080w" sizes="(min-width:1069px) 596px, (min-width:861px) 47vw, 56vw" width="1080" height="762" loading="lazy" decoding="async" alt="Before, November 2: Turnside as its own app on an open iPhone Duo, one map across both halves and a route to a coffee shop.">
+          <figcaption class="an"><span class="tag">Before · Nov 2</span><span><b>Its own app, for iPhone&nbsp;Duo</b></span></figcaption>
+        </figure>
+        <figure class="a">
+          <div class="iphone"><img src="cs/ts-turnside-is-on.jpg" srcset="cs/ts-turnside-is-on-1000.jpg 460w, cs/ts-turnside-is-on.jpg 1206w" sizes="(min-width:861px) 200px, 30vw" width="1206" height="2622" loading="lazy" decoding="async" alt="After, December: Apple Maps with Turnside on, neighborhoods marked with this week’s change, and a tip that says Turnside is on."></div>
+          <figcaption class="an"><span class="tag g">After · Dec</span><span><b>A layer inside Apple&nbsp;Maps</b><em>One toggle in the Maps controls.</em></span></figcaption>
+        </figure>
+      </div>
+      <ul class="said w">
+        <li><cite>Project review, Nov 9</cite><span>A feature inside Apple Maps, or its own&nbsp;app?</span></li>
+        <li><cite>Decision, Nov 29</cite><span>Add to Maps; don’t take it&nbsp;over.</span></li>
+      </ul>
+    </div>
+    <div class="unit rv">
+      <div class="hd"><p class="ey">Self-critique · Nov 3</p><h3 class="h">It still looked AI-made. Rebuilt to Apple’s guidelines, every number with its&nbsp;source.</h3></div>
+      <figure class="pf left lg w" data-focal aria-describedby="pins-why">
+        <div class="ax"><div class="iphone"><img src="cs/ts-why-locanda-verde.jpg" srcset="cs/ts-why-locanda-verde-1000.jpg 460w, cs/ts-why-locanda-verde.jpg 1206w" sizes="(min-width:735px) 224px, 46vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Why Locanda Verde? Up 92% against last week, with a bar each for Instagram posts, TikTok videos and Google Trends searches, each with its logo, and About the calculation."></div>
+        <ol id="pins-why">
+          <li class="mk" style="--x:85%;--y:50%"><span class="lab"><i class="pin" aria-hidden="true">1</i><span>Change vs last&nbsp;week</span></span></li>
+          <li class="mk fr" style="--x:13.74%;--y:69.2%;--s:calc(var(--pw) * .0941 + 2px);--sh:calc(var(--pw) * .3163 + 2px);--sy:calc(var(--pw) * -.0526);--sr:calc(var(--pw) * .029 + 1px)"><span class="lab"><i class="pin" aria-hidden="true">2</i><span>TikTok, Instagram and Google&nbsp;Trends</span></span></li>
+          <li class="mk" style="--x:74.5%;--y:89%"><span class="lab"><i class="pin" aria-hidden="true">3</i><span>About the calculation</span></span></li>
+        </ol></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 04 DECISIONS -->
+  <section id="decisions" class="ch" data-part="The work">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">04 · Decisions</p><h2 class="h">Neighborhoods over single pins. Real sources on every&nbsp;number.</h2></div>
+      <ol class="dec w" data-focal>
+        <li class="dc">
+          <div class="tx"><h3>Neighborhoods, not single pins</h3><p class="d">A hackathon tip and later feedback both favored areas: several places at&nbsp;once.</p></div>
+          <figure>
+            <span class="tag g">Final</span>
+            <span class="im"><img src="cs/dec-1-neighborhoods-800.jpg" srcset="cs/dec-1-neighborhoods-800.jpg 800w, cs/dec-1-neighborhoods.jpg 1206w" sizes="(min-width:1069px) 240px, (min-width:735px) 44vw, 92vw" width="1206" height="754" loading="lazy" decoding="async" alt="Final screen, cropped: Tribeca shaded and marked up 80%, the Lower East Side marked down 12%."></span>
+          </figure>
+          <p class="d io">Instead of one pin per trending&nbsp;place</p>
+        </li>
+        <li class="dc">
+          <div class="tx"><h3>Every number shows its source</h3><p class="d">Real TikTok, Instagram and Google Trends logos on each&nbsp;%, so people can trust&nbsp;it.</p></div>
+          <figure>
+            <span class="tag g">Final</span>
+            <span class="im"><img src="cs/dec-2-sources-800.jpg" srcset="cs/dec-2-sources-800.jpg 800w, cs/dec-2-sources.jpg 1158w" sizes="(min-width:1069px) 240px, (min-width:735px) 44vw, 92vw" width="1158" height="724" loading="lazy" decoding="async" alt="Final screen, cropped: Instagram, TikTok and Google Trends rows, each with its logo, a bar and a count, then See posts on Instagram."></span>
+          </figure>
+          <p class="d io">Instead of one score with no&nbsp;source</p>
+        </li>
+        <li class="dc">
+          <div class="tx"><h3>Part of Maps, not a second app</h3><p class="d">One toggle in the Maps&nbsp;controls. No&nbsp;“Open&nbsp;in&nbsp;Maps.”</p></div>
+          <figure>
+            <span class="tag g">Final</span>
+            <span class="im"><img src="cs/dec-3-toggle-800.jpg" srcset="cs/dec-3-toggle-800.jpg 800w, cs/dec-3-toggle.jpg 1206w" sizes="(min-width:1069px) 240px, (min-width:735px) 44vw, 92vw" width="1206" height="754" loading="lazy" decoding="async" alt="Final screen, cropped: the top of Apple Maps, with the Turnside toggle circled in the map controls, under 3D."><i class="ring" style="left:83.8%;top:40.5%;width:11%;height:17.6%" aria-hidden="true"></i></span>
+          </figure>
+          <p class="d io">Instead of a separate Turnside&nbsp;app</p>
+        </li>
+        <li class="dc">
+          <div class="tx"><h3>On and off look different</h3><p class="d">With Turnside on, lists lead with lesser&#8209;known places and their&nbsp;growth.</p></div>
+          <figure>
+            <span class="tag g">Final</span>
+            <span class="im"><img src="cs/dec-4-trending-list-800.jpg" srcset="cs/dec-4-trending-list-800.jpg 800w, cs/dec-4-trending-list.jpg 1164w" sizes="(min-width:1069px) 240px, (min-width:735px) 44vw, 92vw" width="1164" height="727" loading="lazy" decoding="async" alt="Final screen, cropped: a Trending list led by The Django, Rigor Hill Market and Tiny’s, each with its growth and source logos."></span>
+          </figure>
+          <p class="d io">Instead of the same famous places, with their&nbsp;stars</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 05 HOW IT WORKS: one tabbed viewer -->
+  <section id="how-it-works" class="ch" data-part="The work">
+    <div class="unit">
+      <div class="hd rv"><p class="ey">05 · How it works</p><h2 class="h">Turn it on, see what’s trending, learn why, pick a&nbsp;place.</h2></div>
+      <div class="tabs w" data-tabs>
+        <ul role="tablist" aria-label="How it works">
+          <li role="presentation"><button role="tab" id="t-on" aria-controls="p-on" aria-selected="true"><span class="no">1</span><span>Turn<span class="xs-h"> it</span> on</span></button></li>
+          <li role="presentation"><button role="tab" id="t-see" aria-controls="p-see" aria-selected="false" tabindex="-1"><span class="no">2</span><span><span class="xs-h">See what’s trending</span><span class="xs-s">Trending</span></span></button></li>
+          <li role="presentation"><button role="tab" id="t-why" aria-controls="p-why" aria-selected="false" tabindex="-1"><span class="no">3</span><span><span class="xs-h">Learn why</span><span class="xs-s">Why</span></span></button></li>
+          <li role="presentation"><button role="tab" id="t-pick" aria-controls="p-pick" aria-selected="false" tabindex="-1"><span class="no">4</span><span>Pick<span class="xs-h"> a place</span></span></button></li>
+        </ul>
+        <div class="panels">
+          <!-- 1 -->
+          <div class="panel" id="p-on" aria-labelledby="t-on">
+            <figure class="plate" data-focal>
+              <figcaption class="l lead"><span class="pt">1 · Turn it on</span>One toggle in the Maps controls, and a short&nbsp;sheet.</figcaption><ol class="stp two" aria-label="Turning Turnside on, in two steps">
+              <li><p class="an"><i class="pin" aria-hidden="true">1</i><b>A short sheet</b></p><div class="iphone"><img src="cs/ts-intro.jpg" srcset="cs/ts-intro-1000.jpg 460w, cs/ts-intro.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Introducing Turnside, a short sheet: See what’s trending, Places with momentum and Know the story, then Continue."></div></li>
+              <li><p class="an"><i class="pin g" aria-hidden="true">2</i><b>The toggle, on</b></p><div class="iphone"><img src="cs/ts-turnside-is-on.jpg" srcset="cs/ts-turnside-is-on-1000.jpg 460w, cs/ts-turnside-is-on.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Turnside on, from its toggle in the map controls, circled: neighborhoods turn blue and show this week’s change."><i class="ring" style="left:79.3%;top:18.8%;width:11%;height:5.4%" aria-hidden="true"></i></div></li>
+            </ol></figure>
+          </div>
+          <!-- 2 -->
+          <div class="panel" id="p-see" aria-labelledby="t-see">
+            <figure class="plate" data-focal>
+              <figcaption class="l lead"><span class="pt">2 · See what’s trending</span>Each neighborhood shows this week’s change. Categories narrow&nbsp;it.</figcaption><ol class="stp two" aria-label="Every category, then one">
+              <li><p class="an"><i class="pin" aria-hidden="true">1</i><b>Every category</b></p><div class="iphone"><img src="cs/ts-maps-on.jpg" srcset="cs/ts-maps-on-1000.jpg 460w, cs/ts-maps-on.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Every category: Midtown up 38%, Tribeca up 80% and the Lower East Side down 12%, with All selected."></div></li>
+              <li><p class="an"><i class="pin" aria-hidden="true">2</i><b>Food only</b></p><div class="iphone"><img src="cs/ts-food.jpg" srcset="cs/ts-food-1000.jpg 460w, cs/ts-food.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Food only: Midtown up 31%, Tribeca up 72% and the Lower East Side down 18%, with the Food chip on."></div></li>
+            </ol></figure>
+          </div>
+          <!-- 3 -->
+          <div class="panel" id="p-why" aria-labelledby="t-why">
+            <figure class="pf plate" data-focal aria-describedby="pins-learn">
+              <figcaption class="l lead"><span class="pt">3 · Learn why</span>Each % breaks down by platform, against last&nbsp;week.</figcaption>
+              <div class="ax"><div class="iphone"><img src="cs/ts-why-locanda-verde.jpg" srcset="cs/ts-why-locanda-verde-1000.jpg 460w, cs/ts-why-locanda-verde.jpg 1206w" sizes="(min-width:735px) 240px, 48vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Why Locanda Verde? Up 92% against last week: Instagram 760 posts, TikTok 400 videos, Google Trends up 60% in searches, and a link to the posts on Instagram."></div>
+              <ol id="pins-learn">
+                <li class="mk" style="--x:85%;--y:50%"><span class="lab"><i class="pin" aria-hidden="true">1</i><span>Against last week</span></span></li>
+                <li class="mk" style="--x:41.9%;--y:67.8%"><span class="lab"><i class="pin" aria-hidden="true">2</i><span>One bar per platform</span></span></li>
+                <li class="mk" style="--x:77.5%;--y:81%"><span class="lab"><i class="pin" aria-hidden="true">3</i><span>Straight to the posts</span></span></li>
+              </ol></div>
+            </figure>
+          </div>
+          <!-- 4 -->
+          <div class="panel" id="p-pick" aria-labelledby="t-pick">
+            <figure class="plate" data-focal>
+              <figcaption class="l lead"><span class="pt">4 · Pick a place</span>Places carry their growth on the map and on their&nbsp;card.</figcaption><ol class="stp two" aria-label="A place on the map, then its card">
+              <li><p class="an"><i class="pin" aria-hidden="true">1</i><b>On the map</b></p><div class="iphone"><img src="cs/ts-tribeca-pins.jpg" srcset="cs/ts-tribeca-pins-1000.jpg 460w, cs/ts-tribeca-pins.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Tribeca with Turnside on: each place’s pin carries its name and growth, such as Locanda Verde up 92%, over a Places in Tribeca sheet."></div></li>
+              <li><p class="an"><i class="pin g" aria-hidden="true">2</i><b>On its card</b></p><div class="iphone"><img src="cs/ts-locanda-verde.jpg" srcset="cs/ts-locanda-verde-1000.jpg 460w, cs/ts-locanda-verde.jpg 1206w" sizes="(min-width:735px) 200px, 40vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Locanda Verde’s place card: open until 11 PM, 4.1 stars, Directions and Website, and a Trending tile, up 92% this week, with its three source logos."></div></li>
+            </ol></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 ACCESSIBILITY -->
+  <section id="accessibility" class="ch" data-part="The work">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">06 · Accessibility</p><h2 class="h">Light, Dark and Reduce Transparency. The trend reads without&nbsp;color.</h2></div>
+      <figure class="plate w" data-focal>
+        <figcaption class="l lead">A % and an arrow carry each change, so color is never the only&nbsp;signal.</figcaption>
+        <ol class="stp three" aria-label="The same map in three display settings">
+          <li><p class="an"><b>Light</b></p><div class="iphone"><img src="cs/ts-maps-on.jpg" srcset="cs/ts-maps-on-1000.jpg 460w, cs/ts-maps-on.jpg 1206w" sizes="(min-width:735px) 200px, 28vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Light: Turnside’s neighborhoods with an arrow and a % each, over the regular map."></div></li>
+          <li><p class="an"><b>Dark</b></p><div class="iphone"><img src="cs/ts-dark.jpg" srcset="cs/ts-dark-1000.jpg 460w, cs/ts-dark.jpg 1206w" sizes="(min-width:735px) 200px, 28vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Dark: the same neighborhoods, arrows and percentages, in light text on a dark map."></div></li>
+          <li><p class="an"><b>Reduce Transparency</b></p><div class="iphone"><img src="cs/ts-reduce-transparency.jpg" srcset="cs/ts-reduce-transparency-1000.jpg 460w, cs/ts-reduce-transparency.jpg 1206w" sizes="(min-width:735px) 200px, 28vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Reduce Transparency: the same map with solid white controls and chips in place of glass."></div></li>
+        </ol>
+      </figure>
+    </div>
+    <div class="unit rv">
+      <div class="hd"><p class="ey">Too little activity</p><h3 class="h">When a neighborhood is quiet, it says so instead of&nbsp;guessing.</h3></div>
+      <figure class="pf left lg w" data-focal aria-describedby="pins-quiet">
+        <div class="ax"><div class="iphone"><img src="cs/ts-not-enough-activity.jpg" srcset="cs/ts-not-enough-activity-1000.jpg 460w, cs/ts-not-enough-activity.jpg 1206w" sizes="(min-width:735px) 224px, 46vw" width="1206" height="2622" loading="lazy" decoding="async" alt="Inwood’s card: Limited activity. Too few recent public interactions to show a reliable weekly comparison, and a button to explore other neighborhoods."></div>
+        <ol id="pins-quiet">
+          <li class="mk" style="--x:53%;--y:66.2%"><span class="lab"><i class="pin" aria-hidden="true">1</i><span>Limited activity, in plain&nbsp;words</span></span></li>
+        </ol></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 07 RESULT: the working prototype -->
+  <section id="prototype" class="ch" data-part="The result">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">07 · Result</p><h2 class="h">A working prototype of the whole flow, on 65 real&nbsp;places.</h2></div>
+      <div class="ship w">
+        <figure class="proto" id="try" data-focal data-proto>
+          <div class="iphone"><i class="sh" aria-hidden="true"></i><div class="scr"><img src="cs/ts-try.jpg" srcset="cs/ts-try-1000.jpg 460w, cs/ts-try.jpg 1206w" sizes="(min-width:735px) 300px, 60vw" width="1206" height="2622" loading="lazy" decoding="async" alt="The prototype’s first screen, Introducing Turnside: See what’s trending, Places with momentum and Know the story, then Continue."></div></div>
+          <figcaption class="try">
+            <button class="tap" type="button" data-src="app/?embed"><svg aria-hidden="true"><use href="#tapi"/></svg><span class="lb">Try it</span></button>
+            <span class="d how">Tap Continue, turn Turnside on, then tap a&nbsp;neighborhood.</span>
+            <span class="vh" aria-live="polite" data-status></span>
+          </figcaption>
+        </figure>
+        <div class="tl">
+          <dl class="nums quad">
+            <div><dd>362</dd><dt>Final screens in Figma</dt></div>
+            <div><dd>65</dd><dt>Real places</dt></div>
+            <div><dd>3</dd><dt>Neighborhoods</dt></div>
+            <div><dd>6</dd><dt>Category views</dt></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 LEARNED + END -->
+  <section id="learned" class="ch" data-part="The result">
+    <div class="unit rv">
+      <div class="hd"><p class="ey">08 · Learned</p><h2 class="h">The number is the design. Each round made it show its&nbsp;work.</h2></div>
+      <div class="jd w" data-focal>
+        <div class="jc"><p class="l"><i aria-hidden="true"></i>Earn a reason to open</p><p class="d">Maps already helps people discover. A plain trending list isn’t reason&nbsp;enough.</p></div>
+        <div class="jc g"><p class="l"><i aria-hidden="true"></i>The number is the design</p><p class="d">One % and its sources carry the whole&nbsp;idea.</p></div>
+        <div class="jc"><p class="l"><i aria-hidden="true"></i>Say what the signal isn’t</p><p class="d">The heat shows social activity, not live&nbsp;crowds.</p></div>
+      </div>
+      <p class="an plate nxt"><span><b>Next time</b><em class="dots"><span>Activity replay</span> <span>No % on few posts</span> <span>People&nbsp;you&nbsp;follow</span> <span>“Plan my&nbsp;day”</span></em></span></p>
+    </div>
+    <div class="end" id="end">
+      <a class="nextcs" href="https://matiasindacochea.com/work/halo/case-study.html">
+        <span class="ey">Next case study</span>
+        <b class="h">Halo</b>
+        <span class="d" style="display:block;margin-top:4px">AI-written status updates, in your voice.</span>
+        <span class="link">View case study</span>
+      </a>
+      <div class="contact">
+        <p class="l">Matias Indacochea · UI/UX &amp; product designer</p>
+        <p class="d dots"><span>Parsons, Master’s in UI/UX design, 2027</span> <span>Syracuse, Industrial design</span></p>
+        <p class="l" style="margin-top:16px">Available for full-time starting May 2027</p>
+        <p class="acts">
+          <a class="link" href="mailto:matiasindacochea@outlook.com">matiasindacochea@outlook.com</a>
+          <a class="link" href="https://matiasindacochea.com/assets/docs/Matias-Indacochea-Resume.pdf">Resume</a>
+          <a class="link" href="https://www.linkedin.com/in/matias-indacochea-104a54250">LinkedIn</a>
+        </p>
+      </div>
+      <p class="fine" data-nocount>Independent concept, not affiliated with Apple, TikTok, Instagram or Google. Prototype screens use Apple Maps screenshots. Map data: NYC&nbsp;Open&nbsp;Data and ©&nbsp;OpenStreetMap&nbsp;contributors.</p>
+    </div>
+  </section>
+  </div>
+</div>
+</main>
+
+<script>
+(function(){
+  var q=location.search, capture=/capture/.test(q);
+  if(capture){
+    var fm=q.match(/from=(\d+)/); if(fm)document.body.style.marginTop='-'+fm[1]+'px';
+    document.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager'});
+    addEventListener('load',function(){document.documentElement.setAttribute('data-capture-height',document.documentElement.scrollHeight)});
+  }
+
+  /* the prototype: Try it loads the working app (app/?embed) into the iPhone's screen at its own 402x874 points, scaled to
+     fit, only after the tap. The still stays until the app says it's ready (app:ready, or appReady already set), 8 s at most.
+     After that the button starts the app over on its first screen. */
+  (function(){
+    var box=document.querySelector('[data-proto]'); if(!box)return;
+    var btn=box.querySelector('.tap'), lab=btn.querySelector('.lb'), scr=box.querySelector('.scr'), st=box.querySelector('[data-status]'), f=null, ready=false;
+    function fit(){if(f&&scr.clientWidth)f.style.transform='scale('+(scr.clientWidth/402).toFixed(5)+')'}
+    function show(){
+      if(ready)return; ready=true;
+      box.classList.add('on'); btn.removeAttribute('aria-busy'); lab.textContent='Start over'; btn.querySelector('use').setAttribute('href','#restarti'); st.textContent='The prototype is ready.';
+    }
+    btn.addEventListener('click',function(){
+      if(f){
+        if(!ready)return;
+        try{f.contentWindow.twin.goto('712:20739',{instant:true})}catch(e){f.src=btn.getAttribute('data-src')}
+        return;
+      }
+      f=document.createElement('iframe');
+      f.title='Turnside, working prototype';
+      f.src=btn.getAttribute('data-src');
+      btn.setAttribute('aria-busy','true'); lab.textContent='Loading…'; st.textContent='Loading the prototype.';
+      f.addEventListener('load',function(){
+        var t=setTimeout(show,8000);
+        function go(){clearTimeout(t);requestAnimationFrame(show)}
+        try{var w=f.contentWindow; if(w.appReady===true)go(); else w.addEventListener('app:ready',go,{once:true})}catch(e){go()}
+      },{once:true});
+      scr.appendChild(f); fit();
+    });
+    addEventListener('resize',fit);
+    if('ResizeObserver' in window)new ResizeObserver(fit).observe(scr);
+  })();
+
+  /* How it works: tabs (arrow keys, Home, End); without JavaScript or in ?capture every flow is listed */
+  if(!capture) document.querySelectorAll('[data-tabs]').forEach(function(box){
+    var tabs=[].slice.call(box.querySelectorAll('[role=tab]')), panels=tabs.map(function(t){return document.getElementById(t.getAttribute('aria-controls'))});
+    box.classList.add('tabbed');
+    panels.forEach(function(p){p.setAttribute('role','tabpanel');p.tabIndex=0});
+    function sel(i,focus){
+      tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[j].hidden=!on});
+      if(focus)tabs[i].focus();
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){sel(i)});
+      t.addEventListener('keydown',function(e){
+        var n=tabs.length,k=e.key,j=k==='ArrowRight'?(i+1)%n:k==='ArrowLeft'?(i+n-1)%n:k==='Home'?0:k==='End'?n-1:-1;
+        if(j>-1){e.preventDefault();sel(j,true)}
+      });
+    });
+    /* hold the viewer at its tallest flow so switching never moves the page */
+    function fit(){var h=0;box.style.setProperty('--ph','0px');panels.forEach(function(p){var was=p.hidden;p.hidden=false;h=Math.max(h,p.offsetHeight);p.hidden=was});box.style.setProperty('--ph',h+'px')}
+    sel(0); fit(); addEventListener('resize',fit); addEventListener('load',fit);
+  });
+
+  /* the rail (from 1069) and the bar under the nav (below): the chapter at the reading line (45% down the window),
+     how far into it you are, and how far through the story. */
+  var toc=document.querySelector('.toc'), ind=toc.querySelector('.ind'), ols=[].slice.call(toc.querySelectorAll('ol')), grps=[].slice.call(toc.querySelectorAll('.grp'));
+  var bar=document.querySelector('.where-bar'), pp=bar.querySelector('.pp'), pc=bar.querySelector('.pc'), ring=bar.querySelector('.prog .f');
+  var items=[].map.call(toc.querySelectorAll('a'),function(a){return {a:a,s:document.getElementById(a.getAttribute('href').slice(1)),g:a.closest('.grp')}}).filter(function(it){return it.s});
+  var cur=-2;
+  function spy(){
+    /* every read first (section, rail, link and track positions), then every write, so a pass costs one layout */
+    var vh=innerHeight, line=vh*.45, n=items.length, i=-1, p=0, k;
+    var reach=line+Math.max(0,document.documentElement.scrollHeight-vh-scrollY);   /* the lowest point the reading line can still reach */
+    var tops=items.map(function(it){return it.s.getBoundingClientRect().top});
+    for(k=0;k<n;k++)if(tops[k]<=line)i=k;
+    if(i>-1){var end=Math.min(i<n-1?tops[i+1]:items[i].s.getBoundingClientRect().bottom,reach);p=end>tops[i]?Math.min(1,Math.max(0,(line-tops[i])/(end-tops[i]))):1}
+    var t=toc.getBoundingClientRect(), r=i>-1?items[i].a.getBoundingClientRect():null;
+    var ot=ols.map(function(ol){var o=ol.getBoundingClientRect();return {top:o.top-t.top,h:o.height}});
+    if(i!==cur){
+      var it=items[i]||null;
+      items.forEach(function(x){if(x===it)x.a.setAttribute('aria-current','true');else x.a.removeAttribute('aria-current')});
+      grps.forEach(function(g){g.classList.toggle('on',!!it&&it.g===g)});
+      var tp=!!it&&it.a.classList.contains('tp');
+      toc.classList.toggle('on',!!it); toc.classList.toggle('tp',tp);
+      bar.classList.toggle('vis',!!it); bar.classList.toggle('tp',tp);
+      if(it){var part=it.s.getAttribute('data-part'),name=it.a.lastChild.textContent;pp.textContent=part.replace(/^the /i,'').toLowerCase()===name.toLowerCase()?'':part;pc.textContent=name}
+      cur=i;
+    }
+    if(t.height&&i>-1){
+      var y=r.top-t.top, at=y+r.height*p;   /* the reading position on the rail: down through the current chapter's label as you read it */
+      ind.style.setProperty('--y',(y+4)+'px'); ind.style.setProperty('--h',(r.height-8)+'px');
+      /* how far you've read: one continuous darker line down the spine to that position */
+      ols.forEach(function(ol,j){ol.style.setProperty('--f',Math.max(0,Math.min(ot[j].h,at-ot[j].top)).toFixed(1)+'px')});
+    }else if(t.height)ols.forEach(function(ol){ol.style.setProperty('--f','0px')});
+    if(ring)ring.style.strokeDashoffset=(100-100*(i>-1?(i+p)/n:0)).toFixed(2);
+    /* slide only once the first position is set, so the indicator never flies in from the top */
+    if(i>-1&&!toc.classList.contains('ready'))setTimeout(function(){toc.classList.add('ready')},60);
+  }
+  /* scroll events already come once per frame, and a pass reads before it writes, so it runs straight from them */
+  if(!capture){
+    toc.classList.add('live');
+    addEventListener('scroll',spy,{passive:true}); addEventListener('resize',spy); addEventListener('load',spy);
+    spy();
+  }
+
+  /* fade-up */
+  if(!document.documentElement.classList.contains('js'))return;
+  /* Try it (nav and hero) lands on the prototype: its chapter shows at once, so the fade-up's 16px offset can't move the landing */
+  document.querySelectorAll('a[href="#try"]').forEach(function(a){a.addEventListener('click',function(){
+    var u=document.getElementById('try'); u=u&&u.closest('.rv'); if(!u||u.classList.contains('in'))return;
+    u.style.transition='none'; u.classList.add('in'); void u.offsetHeight; u.style.transition='';
+  })});
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var fo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');fo.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){fo.observe(e)});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Turnside · live prototype</title>
+<meta name="description" content="A working prototype of Turnside, an independent concept for Apple Maps: which New York neighborhoods and places are trending, with every number's source.">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; touch-action: none; -webkit-text-size-adjust: 100%; }
+  body { font: 10px/13px -apple-system, system-ui, sans-serif; color: #8d9096; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #stage { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: center; }
+  #win { position: relative; overflow: hidden; background: #A3D6F5; border-radius: 13.7% / 6.3%; }
+  #foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 8px 8px; text-align: center; }
+  #foot p { margin: 0; }
+  #top { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  /* the byline leads back to the case study, quietly */
+  #by { color: inherit; text-decoration: underline; text-decoration-color: rgba(141, 144, 150, .45); text-underline-offset: 2px; }
+  #by:hover { color: #c9cbd0; text-decoration-color: currentColor; }
+  #by:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; border-radius: 3px; }
+  #again { flex: none; height: 24px; border: 0; border-radius: 12px; background: #1c1d20; color: #c9cbd0; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; font: 600 10px/1 -apple-system, system-ui, sans-serif; cursor: pointer; }
+  #again:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; }
+  #msg { position: absolute; inset: 0; display: grid; place-items: center; color: #8d9096; font-size: 13px; }
+  /* embedded (?embed, or inside a frame): no footer, the phone window fills the viewport, square corners */
+  html.embed #foot { display: none; }
+  html.embed #stage { bottom: 0; }
+  html.embed #win { border-radius: 0; }
+  /* on its own page, a 1px black edge inside the window hides the hair of map where the scaled app ends short of it */
+  html:not(.embed) #win::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #000; pointer-events: none; z-index: 2147483647; }
+  /* embedded, the mouse wheel and the trackpad still scroll the page around the phone */
+  html.embed, html.embed body { overscroll-behavior: auto; }
+</style>
+<script>
+  (function () {
+    var embed = /[?&]embed(=|&|$)/.test(location.search);
+    try { if (window.top !== window) embed = true; } catch (e) { embed = true; }
+    if (embed) document.documentElement.classList.add('embed');
+  })();
+</script>
+</head>
+<body>
+<div id="stage"><div id="win"></div></div>
+<div id="msg">Loading Turnside…</div>
+<div id="foot">
+  <div id="top"><a id="by" href="../">A concept for Apple Maps by Matias Indacochea</a><button id="again" type="button"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Start over</button></div>
+  <p>Independent concept, not affiliated with Apple, TikTok, Instagram or&nbsp;Google.<br>Map data: NYC Open Data and © OpenStreetMap contributors.</p>
+</div>
+<script type="module">
+{
+  const START = '712:20739';
+  const q = new URLSearchParams(location.search);
+  const embed = document.documentElement.classList.contains('embed');
+  const stage = document.getElementById('stage');
+  const win = document.getElementById('win');
+  const foot = document.getElementById('foot');
+  const msg = document.getElementById('msg');
+  // phones: opaque sheets, no blur over a moving map; ?glass= overrides. In a frame the width test reads the page
+  // around it (the frame itself is always phone-sized); if that page can't be read, a coarse pointer decides.
+  const PHONE = '(pointer: coarse), (max-width: 700px)';
+  let glass = q.get('glass') || undefined;
+  if (!glass) {
+    let phone = false;
+    try { phone = matchMedia(PHONE).matches; } catch (e) { /* default glass */ }
+    if (embed && window.top !== window) {
+      try { phone = window.top.matchMedia(PHONE).matches; } catch (e) { try { phone = matchMedia('(pointer: coarse)').matches; } catch (e2) { phone = false; } }
+    }
+    if (phone) glass = 'solid';
+  }
+  let twin = null;
+  // on its own page the window keeps 16 px clear above it, so it never touches the top edge; embedded it fills the frame
+  const TOP = embed ? 0 : 16;
+  stage.style.top = TOP + 'px';
+  const fit = () => {
+    const vw = window.visualViewport ? visualViewport.width : innerWidth;
+    const vh = window.visualViewport ? visualViewport.height : innerHeight;
+    const fh = embed ? 0 : foot.offsetHeight;
+    const h = embed ? vh : Math.max(200, vh - fh - 6 - TOP);
+    const s = Math.min(vw / 402, h / 874);
+    stage.style.height = h + 'px';
+    win.style.width = 402 * s + 'px';
+    win.style.height = 874 * s + 'px';
+    if (twin && twin.setScale) twin.setScale(s);
+  };
+  fit();
+  let ready = false;
+  const markReady = () => {
+    if (ready) return;
+    ready = true;
+    window.appReady = true;
+    window.dispatchEvent(new Event('app:ready'));
+  };
+  try {
+    const { createTwin } = await import('./twin/twin.js');
+    twin = createTwin();
+    window.twin = twin;
+    addEventListener('twin:ready', () => setTimeout(() => {
+      twin.goto(START, { instant: true });
+      // ready once the start screen has had a frame to draw (the timer covers a frame that never comes)
+      requestAnimationFrame(() => requestAnimationFrame(markReady));
+      setTimeout(markReady, 300);
+    }, 0), { once: true });
+    await twin.mount(win, glass ? { mapMode: 'fallback', touchCircles: false, glass } : { mapMode: 'fallback', touchCircles: false });
+    msg.remove();
+    // on its own page, the loading color goes once the app is up, so no light edge shows where the scaled app ends a hair short
+    if (!embed) win.style.background = 'transparent';
+    fit();
+  } catch (e) {
+    msg.textContent = 'Turnside could not load. Reload the page to try again.';
+    console.error(e);
+  }
+  addEventListener('resize', fit);
+  if (window.visualViewport) visualViewport.addEventListener('resize', fit);
+  document.getElementById('again').addEventListener('click', () => { if (twin) twin.goto(START, { instant: true }); });
+  document.addEventListener('gesturestart', (e) => e.preventDefault());
+  document.addEventListener('dblclick', (e) => e.preventDefault());
+}
+</script>
+</body>
+</html>

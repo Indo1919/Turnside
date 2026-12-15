@@ -1,0 +1,5460 @@
+{
+ "version": 1,
+ "generated": "2026-12-08",
+ "source": "Figma file uqeJyzxyjZTUbrSXFJVF65, page 'Turnside · iOS 27 Liquid Glass' (locked). Growth = this week vs last week, prototype numbers.",
+ "projection": {
+  "lat0": 40.735,
+  "lon0": -73.995,
+  "kx": 84351.1549,
+  "ky": 110574.0,
+  "note": "x east, y north, meters; Three.js uses (x, z, -y)"
+ },
+ "dot": {
+  "label": "N Moore St & West Broadway",
+  "x": -940,
+  "y": -1750,
+  "lat": 40.719173,
+  "lng": -74.006144
+ },
+ "neighborhoods": [
+  {
+   "id": "tribeca",
+   "name": "Tribeca",
+   "change": 80,
+   "byCat": {
+    "food": 72,
+    "nightlife": 91,
+    "coffee": 45,
+    "shopping": 22,
+    "culture": 35
+   },
+   "center": [
+    40.718,
+    -74.008
+   ]
+  },
+  {
+   "id": "les",
+   "name": "Lower East Side",
+   "change": -12,
+   "byCat": {
+    "food": -18,
+    "nightlife": 14,
+    "coffee": 6,
+    "shopping": -9,
+    "culture": -4
+   },
+   "center": [
+    40.7185,
+    -73.9885
+   ]
+  },
+  {
+   "id": "midtown",
+   "name": "Midtown",
+   "change": 38,
+   "byCat": {
+    "food": 31,
+    "nightlife": -6,
+    "coffee": 12,
+    "shopping": 17,
+    "culture": 48
+   },
+   "center": [
+    40.7593,
+    -73.979
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "id": "food",
+   "name": "Food",
+   "color": "#FF9500",
+   "glyph": "fork-knife"
+  },
+  {
+   "id": "nightlife",
+   "name": "Nightlife",
+   "color": "#AF52DE",
+   "glyph": "wineglass-fill"
+  },
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "color": "#A2845E",
+   "glyph": "cup-and-saucer-fill"
+  },
+  {
+   "id": "shopping",
+   "name": "Shopping",
+   "color": "#F5B800",
+   "glyph": "bag-fill"
+  },
+  {
+   "id": "culture",
+   "name": "Culture",
+   "color": "#FF2D55",
+   "glyph": "building-columns-fill"
+  }
+ ],
+ "places": [
+  {
+   "id": "angel-orensanz-foundation",
+   "name": "Angel Orensanz Foundation",
+   "nb": "les",
+   "address": "172 Norfolk St",
+   "city": "New York, NY",
+   "lat": 40.721251,
+   "lng": -73.985849,
+   "x": 771.9,
+   "y": -1520.3,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Mon–Fri",
+    "range": "11:00 AM – 6:00 PM",
+    "short": "Mon–Fri · 11 AM–6 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 11 AM"
+    ]
+   }
+  },
+  {
+   "id": "assembly-new-york",
+   "name": "Assembly New York",
+   "nb": "les",
+   "address": "170 Ludlow St",
+   "city": "New York, NY",
+   "lat": 40.721423,
+   "lng": -73.987645,
+   "x": 620.4,
+   "y": -1501.3,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "12:00 PM – 7:00 PM",
+    "short": "Daily · 12 PM–7 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 12 PM"
+    ]
+   }
+  },
+  {
+   "id": "beauty-and-essex",
+   "name": "Beauty & Essex",
+   "nb": "les",
+   "address": "146 Essex St",
+   "city": "New York, NY",
+   "lat": 40.720545,
+   "lng": -73.98719,
+   "x": 658.8,
+   "y": -1598.3,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "5:00 PM – 1:00 AM",
+    "short": "Daily · 5 PM–1 AM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 1 AM"
+    ]
+   }
+  },
+  {
+   "id": "cafe-grumpy",
+   "name": "Café Grumpy",
+   "nb": "les",
+   "address": "13 Essex St",
+   "city": "New York, NY",
+   "lat": 40.714768,
+   "lng": -73.990019,
+   "x": 420.2,
+   "y": -2237.1,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "7:00 AM – 6:00 PM",
+    "short": "Daily · 7 AM–6 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 7 AM"
+    ]
+   }
+  },
+  {
+   "id": "dimes",
+   "name": "Dimes",
+   "nb": "les",
+   "address": "49 Canal St",
+   "city": "New York, NY",
+   "lat": 40.714551,
+   "lng": -73.990603,
+   "x": 370.9,
+   "y": -2261.1,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "8:00 AM – 11:00 PM",
+    "short": "Daily · 8 AM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "economy-candy",
+   "name": "Economy Candy",
+   "nb": "les",
+   "address": "108 Rivington St",
+   "city": "New York, NY",
+   "lat": 40.719993,
+   "lng": -73.987872,
+   "x": 601.3,
+   "y": -1659.4,
+   "photo": null,
+   "rating": {
+    "value": 4.7,
+    "reviews": 402,
+    "source": "Tripadvisor"
+   },
+   "hours": {
+    "days": "Every day",
+    "range": "10:00 AM – 6:00 PM",
+    "short": "Daily · 10 AM–6 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 10 AM"
+    ]
+   }
+  },
+  {
+   "id": "essex-market",
+   "name": "Essex Market",
+   "nb": "les",
+   "address": "88 Essex St",
+   "city": "New York, NY",
+   "lat": 40.717997,
+   "lng": -73.988399,
+   "x": 556.8,
+   "y": -1880.1,
+   "photo": "53ea4707656108cbf7ed3f0d537451f72502f235",
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "8:00 AM – 8:00 PM",
+    "short": "Daily · 8 AM–8 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 8 AM"
+    ]
+   }
+  },
+  {
+   "id": "has-snack-bar",
+   "name": "Ha's Snack Bar",
+   "nb": "les",
+   "address": "297 Broome St",
+   "city": "New York, NY",
+   "lat": 40.718203,
+   "lng": -73.992308,
+   "x": 227.1,
+   "y": -1857.3,
+   "photo": "3f27ae7d8405f09d4167fff03b6d8d2ec047bf57",
+   "rating": null,
+   "hours": {
+    "days": "Tue–Sun",
+    "range": "5:30 PM – 11:00 PM",
+    "short": "Tue–Sun · 5:30 PM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "icp-museum",
+   "name": "ICP Museum",
+   "nb": "les",
+   "address": "79 Essex St",
+   "city": "New York, NY",
+   "lat": 40.718305,
+   "lng": -73.987895,
+   "x": 599.3,
+   "y": -1846.0,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Wed–Mon",
+    "range": "11:00 AM – 7:00 PM",
+    "short": "Wed–Mon · 11 AM–7 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 11 AM"
+    ]
+   }
+  },
+  {
+   "id": "kopitiam",
+   "name": "Kopitiam",
+   "nb": "les",
+   "address": "151 E Broadway",
+   "city": "New York, NY",
+   "lat": 40.713879,
+   "lng": -73.989058,
+   "x": 501.2,
+   "y": -2335.4,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "10:30 AM – 11:00 PM",
+    "short": "Daily · 10:30 AM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "mercury-lounge",
+   "name": "Mercury Lounge",
+   "nb": "les",
+   "address": "217 E Houston St",
+   "city": "New York, NY",
+   "lat": 40.722112,
+   "lng": -73.986736,
+   "x": 697.1,
+   "y": -1425.1,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "6:00 PM – 2:00 AM",
+    "short": "Daily · 6 PM–2 AM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 2 AM"
+    ]
+   }
+  },
+  {
+   "id": "perrotin",
+   "name": "Perrotin",
+   "nb": "les",
+   "address": "130 Orchard St",
+   "city": "New York, NY",
+   "lat": 40.719494,
+   "lng": -73.989531,
+   "x": 461.3,
+   "y": -1714.6,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Tue–Sat",
+    "range": "10:00 AM – 6:00 PM",
+    "short": "Tue–Sat · 10 AM–6 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 10 AM"
+    ]
+   }
+  },
+  {
+   "id": "pianos",
+   "name": "Pianos",
+   "nb": "les",
+   "address": "158 Ludlow St",
+   "city": "New York, NY",
+   "lat": 40.721044,
+   "lng": -73.987736,
+   "x": 612.7,
+   "y": -1543.2,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "3:00 PM – 4:00 AM",
+    "short": "Daily · 3 PM–4 AM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 4 AM"
+    ]
+   }
+  },
+  {
+   "id": "reformation",
+   "name": "Reformation",
+   "nb": "les",
+   "address": "156 Ludlow St",
+   "city": "New York, NY",
+   "lat": 40.720906,
+   "lng": -73.987849,
+   "x": 603.2,
+   "y": -1558.4,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "11:00 AM – 8:00 PM",
+    "short": "Daily · 11 AM–8 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 11 AM"
+    ]
+   }
+  },
+  {
+   "id": "round-k",
+   "name": "Round K",
+   "nb": "les",
+   "address": "78 Canal St",
+   "city": "New York, NY",
+   "lat": 40.71513,
+   "lng": -73.991769,
+   "x": 272.5,
+   "y": -2197.1,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "8:00 AM – 11:00 PM",
+    "short": "Daily · 8 AM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "scarrs-pizza",
+   "name": "Scarr's Pizza",
+   "nb": "les",
+   "address": "35 Orchard St",
+   "city": "New York, NY",
+   "lat": 40.715654,
+   "lng": -73.991421,
+   "x": 301.9,
+   "y": -2139.2,
+   "photo": "1a5d0ba585cae82461632f54354ac82ff83a5995",
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "12:00 PM – 11:00 PM",
+    "short": "Daily · 12 PM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "supermoon-bakehouse",
+   "name": "Supermoon Bakehouse",
+   "nb": "les",
+   "address": "120 Rivington St",
+   "city": "New York, NY",
+   "lat": 40.719823,
+   "lng": -73.987308,
+   "x": 648.8,
+   "y": -1678.2,
+   "photo": null,
+   "rating": {
+    "value": 4.6,
+    "reviews": 77,
+    "source": "Tripadvisor"
+   },
+   "hours": {
+    "days": "Every day",
+    "range": "9:00 AM – 6:00 PM",
+    "short": "Daily · 9 AM–6 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 9 AM"
+    ]
+   }
+  },
+  {
+   "id": "tenement-museum",
+   "name": "Tenement Museum",
+   "nb": "les",
+   "address": "103 Orchard St",
+   "city": "New York, NY",
+   "lat": 40.718753,
+   "lng": -73.990099,
+   "x": 413.4,
+   "y": -1796.5,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "10:00 AM – 6:00 PM",
+    "short": "Daily · 10 AM–6 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 10 AM"
+    ]
+   }
+  },
+  {
+   "id": "the-back-room",
+   "name": "The Back Room",
+   "nb": "les",
+   "address": "102 Norfolk St",
+   "city": "New York, NY",
+   "lat": 40.718805,
+   "lng": -73.987009,
+   "x": 674.1,
+   "y": -1790.7,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "7:30 PM – 2:00 AM",
+    "short": "Daily · 7:30 PM–2 AM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 2 AM"
+    ]
+   }
+  },
+  {
+   "id": "the-clemente",
+   "name": "The Clemente",
+   "nb": "les",
+   "address": "107 Suffolk St",
+   "city": "New York, NY",
+   "lat": 40.719132,
+   "lng": -73.98544,
+   "x": 806.4,
+   "y": -1754.6,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "9:00 AM – 9:00 PM",
+    "short": "Daily · 9 AM–9 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 9 AM"
+    ]
+   }
+  },
+  {
+   "id": "the-ten-bells",
+   "name": "The Ten Bells",
+   "nb": "les",
+   "address": "247 Broome St",
+   "city": "New York, NY",
+   "lat": 40.718305,
+   "lng": -73.989486,
+   "x": 465.1,
+   "y": -1846.0,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "5:00 PM – 2:00 AM",
+    "short": "Daily · 5 PM–2 AM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 2 AM"
+    ]
+   }
+  },
+  {
+   "id": "top-hat",
+   "name": "Top Hat",
+   "nb": "les",
+   "address": "245 Broome St",
+   "city": "New York, NY",
+   "lat": 40.718202,
+   "lng": -73.989736,
+   "x": 444.0,
+   "y": -1857.4,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "12:00 PM – 8:00 PM",
+    "short": "Daily · 12 PM–8 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 12 PM"
+    ]
+   }
+  },
+  {
+   "id": "adels-famous-halal-food",
+   "name": "Adel's Famous Halal Food",
+   "nb": "midtown",
+   "address": "W 49th St & Sixth Ave",
+   "city": "New York, NY",
+   "lat": 40.759255,
+   "lng": -73.981279,
+   "x": 1157.4,
+   "y": 2682.0,
+   "photo": "1b469a548f1c156d455a8ae30bd5d7d6d9a1e98a",
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "7:00 PM – 5:00 AM",
+    "short": "Daily · 7 PM–5 AM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 5 AM"
+    ]
+   }
+  },
+  {
+   "id": "arabica",
+   "name": "Arabica",
+   "nb": "midtown",
+   "address": "30 Rockefeller Plaza",
+   "city": "New York, NY",
+   "lat": 40.759599,
+   "lng": -73.980598,
+   "x": 1214.8,
+   "y": 2720.0,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "7:00 AM – 7:00 PM",
+    "short": "Daily · 7 AM–7 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 7 AM"
+    ]
+   }
+  },
+  {
+   "id": "blue-bottle-coffee",
+   "name": "Blue Bottle Coffee",
+   "nb": "midtown",
+   "address": "1 Rockefeller Plaza",
+   "city": "New York, NY",
+   "lat": 40.758256,
+   "lng": -73.978711,
+   "x": 1374.0,
+   "y": 2571.5,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "7:00 AM – 6:00 PM",
+    "short": "Daily · 7 AM–6 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 7 AM"
+    ]
+   }
+  },
+  {
+   "id": "burger-joint",
+   "name": "Burger Joint",
+   "nb": "midtown",
+   "address": "119 W 56th St",
+   "city": "New York, NY",
+   "lat": 40.764075,
+   "lng": -73.979353,
+   "x": 1319.8,
+   "y": 3215.0,
+   "photo": null,
+   "rating": {
+    "value": 4.3,
+    "reviews": 9012,
+    "source": "Google"
+   },
+   "hours": {
+    "days": "Every day",
+    "range": "11:00 AM – 11:30 PM",
+    "short": "Daily · 11 AM–11:30 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11:30 PM"
+    ]
+   }
+  },
+  {
+   "id": "fao-schwarz",
+   "name": "FAO Schwarz",
+   "nb": "midtown",
+   "address": "30 Rockefeller Plaza",
+   "city": "New York, NY",
+   "lat": 40.758893,
+   "lng": -73.979189,
+   "x": 1333.7,
+   "y": 2641.9,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "10:00 AM – 8:00 PM",
+    "short": "Daily · 10 AM–8 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 10 AM"
+    ]
+   }
+  },
+  {
+   "id": "lego-store",
+   "name": "LEGO Store",
+   "nb": "midtown",
+   "address": "636 Fifth Ave",
+   "city": "New York, NY",
+   "lat": 40.759065,
+   "lng": -73.97737,
+   "x": 1487.1,
+   "y": 2661.0,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "10:00 AM – 8:00 PM",
+    "short": "Daily · 10 AM–8 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 10 AM"
+    ]
+   }
+  },
+  {
+   "id": "la-grande-boucherie",
+   "name": "La Grande Boucherie",
+   "nb": "midtown",
+   "address": "145 W 53rd St",
+   "city": "New York, NY",
+   "lat": 40.762494,
+   "lng": -73.980984,
+   "x": 1182.3,
+   "y": 3040.1,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "8:00 AM – 11:00 PM",
+    "short": "Daily · 8 AM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "magnolia-bakery",
+   "name": "Magnolia Bakery",
+   "nb": "midtown",
+   "address": "1240 Sixth Ave",
+   "city": "New York, NY",
+   "lat": 40.759289,
+   "lng": -73.980598,
+   "x": 1214.8,
+   "y": 2685.7,
+   "photo": "a72855f95ae104469a2edce32b4cab5920dedea9",
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "8:00 AM – 11:00 PM",
+    "short": "Daily · 8 AM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "nintendo-new-york",
+   "name": "Nintendo New York",
+   "nb": "midtown",
+   "address": "10 Rockefeller Plaza",
+   "city": "New York, NY",
+   "lat": 40.758376,
+   "lng": -73.978893,
+   "x": 1358.6,
+   "y": 2584.8,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "10:00 AM – 8:00 PM",
+    "short": "Daily · 10 AM–8 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 10 AM"
+    ]
+   }
+  },
+  {
+   "id": "pebble-bar",
+   "name": "Pebble Bar",
+   "nb": "midtown",
+   "address": "67 W 49th St",
+   "city": "New York, NY",
+   "lat": 40.758652,
+   "lng": -73.979848,
+   "x": 1278.1,
+   "y": 2615.3,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "4:00 PM – 2:00 AM",
+    "short": "Daily · 4 PM–2 AM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 2 AM"
+    ]
+   }
+  },
+  {
+   "id": "radio-city-music-hall",
+   "name": "Radio City Music Hall",
+   "nb": "midtown",
+   "address": "1260 Sixth Ave",
+   "city": "New York, NY",
+   "lat": 40.760065,
+   "lng": -73.979848,
+   "x": 1278.1,
+   "y": 2771.5,
+   "photo": "1dc5f002a3e2f0d315876ce0c11eb416c2947126",
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "9:00 AM – 11:00 PM",
+    "short": "Daily · 9 AM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "ralphs-coffee",
+   "name": "Ralph's Coffee",
+   "nb": "midtown",
+   "address": "45 Rockefeller Plaza",
+   "city": "New York, NY",
+   "lat": 40.758704,
+   "lng": -73.977689,
+   "x": 1460.2,
+   "y": 2621.0,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "7:00 AM – 7:00 PM",
+    "short": "Daily · 7 AM–7 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 7 AM"
+    ]
+   }
+  },
+  {
+   "id": "saks-fifth-avenue",
+   "name": "Saks Fifth Avenue",
+   "nb": "midtown",
+   "address": "611 Fifth Ave",
+   "city": "New York, NY",
+   "lat": 40.758118,
+   "lng": -73.976916,
+   "x": 1525.4,
+   "y": 2556.2,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "10:00 AM – 8:00 PM",
+    "short": "Daily · 10 AM–8 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 10 AM"
+    ]
+   }
+  },
+  {
+   "id": "st-patricks-cathedral",
+   "name": "St. Patrick's Cathedral",
+   "nb": "midtown",
+   "address": "Fifth Ave",
+   "city": "New York, NY",
+   "lat": 40.758465,
+   "lng": -73.975993,
+   "x": 1603.3,
+   "y": 2594.6,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "6:30 AM – 8:45 PM",
+    "short": "Daily · 6:30 AM–8:45 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 6:30 AM"
+    ]
+   }
+  },
+  {
+   "id": "the-grand-salon",
+   "name": "The Grand Salon",
+   "nb": "midtown",
+   "address": "28 W 53rd St",
+   "city": "New York, NY",
+   "lat": 40.760599,
+   "lng": -73.977189,
+   "x": 1502.4,
+   "y": 2830.6,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "5:00 PM – 1:00 AM",
+    "short": "Daily · 5 PM–1 AM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 1 AM"
+    ]
+   }
+  },
+  {
+   "id": "the-lambs-club",
+   "name": "The Lambs Club",
+   "nb": "midtown",
+   "address": "132 W 44th St",
+   "city": "New York, NY",
+   "lat": 40.756619,
+   "lng": -73.983939,
+   "x": 933.0,
+   "y": 2390.5,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "7:00 AM – 11:00 PM",
+    "short": "Daily · 7 AM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "the-modern",
+   "name": "The Modern",
+   "nb": "midtown",
+   "address": "9 W 53rd St",
+   "city": "New York, NY",
+   "lat": 40.760599,
+   "lng": -73.976098,
+   "x": 1594.4,
+   "y": 2830.6,
+   "photo": "5524f974a7b63d00311df30ebe17024981649364",
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "12:00 PM – 11:00 PM",
+    "short": "Daily · 12 PM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "the-museum-of-modern-art",
+   "name": "The Museum of Modern Art",
+   "nb": "midtown",
+   "address": "11 W 53rd St",
+   "city": "New York, NY",
+   "lat": 40.760995,
+   "lng": -73.977575,
+   "x": 1469.8,
+   "y": 2874.4,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "10:30 AM – 5:30 PM",
+    "short": "Daily · 10:30 AM–5:30 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 10:30 AM"
+    ]
+   }
+  },
+  {
+   "id": "the-paley-center-for-media",
+   "name": "The Paley Center for Media",
+   "nb": "midtown",
+   "address": "25 W 52nd St",
+   "city": "New York, NY",
+   "lat": 40.760892,
+   "lng": -73.977598,
+   "x": 1467.9,
+   "y": 2863.0,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Wed–Sun",
+    "range": "12:00 PM – 6:00 PM",
+    "short": "Wed–Sun · 12 PM–6 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 12 PM"
+    ]
+   }
+  },
+  {
+   "id": "top-of-the-rock",
+   "name": "Top of the Rock",
+   "nb": "midtown",
+   "address": "30 Rockefeller Plaza",
+   "city": "New York, NY",
+   "lat": 40.759307,
+   "lng": -73.979302,
+   "x": 1324.1,
+   "y": 2687.7,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "9:00 AM – 11:00 PM",
+    "short": "Daily · 9 AM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "uniqlo-fifth-avenue",
+   "name": "Uniqlo Fifth Avenue",
+   "nb": "midtown",
+   "address": "666 Fifth Ave",
+   "city": "New York, NY",
+   "lat": 40.760495,
+   "lng": -73.975893,
+   "x": 1611.7,
+   "y": 2819.1,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "10:00 AM – 9:00 PM",
+    "short": "Daily · 10 AM–9 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 10 AM"
+    ]
+   }
+  },
+  {
+   "id": "maman",
+   "name": "maman",
+   "nb": "midtown",
+   "address": "12 W 48th St",
+   "city": "New York, NY",
+   "lat": 40.757894,
+   "lng": -73.979211,
+   "x": 1331.8,
+   "y": 2531.5,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "7:30 AM – 6:00 PM",
+    "short": "Daily · 7:30 AM–6 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 7:30 AM"
+    ]
+   }
+  },
+  {
+   "id": "56-leonard",
+   "name": "56 Leonard",
+   "nb": "tribeca",
+   "address": "56 Leonard St",
+   "city": "New York, NY",
+   "lat": 40.718006,
+   "lng": -74.004916,
+   "x": -836.4,
+   "y": -1879.1,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "Open 24 hours",
+    "short": "Open 24 hours",
+    "state": "open",
+    "status": [
+     "Open",
+     " 24 hours"
+    ]
+   }
+  },
+  {
+   "id": "balloon-saloon",
+   "name": "Balloon Saloon",
+   "nb": "tribeca",
+   "address": "133 West Broadway",
+   "city": "New York, NY",
+   "lat": 40.716559,
+   "lng": -74.008212,
+   "x": -1114.4,
+   "y": -2039.1,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Mon–Sat",
+    "range": "10:00 AM – 6:00 PM",
+    "short": "Mon–Sat · 10 AM–6 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 10 AM"
+    ]
+   }
+  },
+  {
+   "id": "bubbys",
+   "name": "Bubby's",
+   "nb": "tribeca",
+   "address": "120 Hudson St",
+   "city": "New York, NY",
+   "lat": 40.719608,
+   "lng": -74.008416,
+   "x": -1131.7,
+   "y": -1702.0,
+   "photo": "5d2273ff4d92597085503ea7eac416b67cc75eb6",
+   "rating": {
+    "value": 4.3,
+    "reviews": 1770,
+    "source": "Tripadvisor"
+   },
+   "hours": {
+    "days": "Every day",
+    "range": "8:00 AM – 11:00 PM",
+    "short": "Daily · 8 AM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "frenchette",
+   "name": "Frenchette",
+   "nb": "tribeca",
+   "address": "241 West Broadway",
+   "city": "New York, NY",
+   "lat": 40.719711,
+   "lng": -74.005826,
+   "x": -913.2,
+   "y": -1690.6,
+   "photo": "fba347b6ffe4ca83aea8c21c2f8a2fd213b7a8c3",
+   "rating": {
+    "value": 3.9,
+    "reviews": 138,
+    "source": "Tripadvisor"
+   },
+   "hours": {
+    "days": "Every day",
+    "range": "5:30 PM – 11:00 PM",
+    "short": "Daily · 5:30 PM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "ghostbusters-firehouse",
+   "name": "Ghostbusters Firehouse",
+   "nb": "tribeca",
+   "address": "14 N Moore St",
+   "city": "New York, NY",
+   "lat": 40.719453,
+   "lng": -74.00653,
+   "x": -972.6,
+   "y": -1719.1,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "Open 24 hours",
+    "short": "Open 24 hours",
+    "state": "open",
+    "status": [
+     "Open",
+     " 24 hours"
+    ]
+   }
+  },
+  {
+   "id": "kaffe-1668-south",
+   "name": "Kaffe 1668 South",
+   "nb": "tribeca",
+   "address": "275 Greenwich St",
+   "city": "New York, NY",
+   "lat": 40.714956,
+   "lng": -74.010848,
+   "x": -1336.8,
+   "y": -2216.3,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "6:30 AM – 7:00 PM",
+    "short": "Daily · 6:30 AM–7 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 6:30 AM"
+    ]
+   }
+  },
+  {
+   "id": "laughing-man-coffee",
+   "name": "Laughing Man Coffee",
+   "nb": "tribeca",
+   "address": "184 Duane St",
+   "city": "New York, NY",
+   "lat": 40.717058,
+   "lng": -74.009598,
+   "x": -1231.4,
+   "y": -1983.9,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "7:00 AM – 5:00 PM",
+    "short": "Daily · 7 AM–5 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 7 AM"
+    ]
+   }
+  },
+  {
+   "id": "locanda-verde",
+   "name": "Locanda Verde",
+   "nb": "tribeca",
+   "address": "377 Greenwich St",
+   "city": "New York, NY",
+   "lat": 40.719832,
+   "lng": -74.009939,
+   "x": -1260.1,
+   "y": -1677.2,
+   "photo": "cef08b1fa99dcc7a55d3b3506de5f7a387abfe5f",
+   "rating": {
+    "value": 4.1,
+    "reviews": 1238,
+    "source": "Tripadvisor"
+   },
+   "hours": {
+    "days": "Every day",
+    "range": "8:00 AM – 11:00 PM",
+    "short": "Daily · 8 AM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "new-york-academy-of-art",
+   "name": "New York Academy of Art",
+   "nb": "tribeca",
+   "address": "111 Franklin St",
+   "city": "New York, NY",
+   "lat": 40.718695,
+   "lng": -74.005985,
+   "x": -926.6,
+   "y": -1802.9,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Mon–Sat",
+    "range": "10:00 AM – 6:00 PM",
+    "short": "Mon–Sat · 10 AM–6 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 10 AM"
+    ]
+   }
+  },
+  {
+   "id": "philip-williams-posters",
+   "name": "Philip Williams Posters",
+   "nb": "tribeca",
+   "address": "122 Chambers St",
+   "city": "New York, NY",
+   "lat": 40.715043,
+   "lng": -74.008189,
+   "x": -1112.5,
+   "y": -2206.7,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Mon–Sat",
+    "range": "10:00 AM – 7:00 PM",
+    "short": "Mon–Sat · 10 AM–7 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 10 AM"
+    ]
+   }
+  },
+  {
+   "id": "puffys-tavern",
+   "name": "Puffy's Tavern",
+   "nb": "tribeca",
+   "address": "81 Hudson St",
+   "city": "New York, NY",
+   "lat": 40.718919,
+   "lng": -74.008821,
+   "x": -1165.8,
+   "y": -1778.1,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "12:00 PM – 4:00 AM",
+    "short": "Daily · 12 PM–4 AM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 4 AM"
+    ]
+   }
+  },
+  {
+   "id": "rigor-hill-market",
+   "name": "Rigor Hill Market",
+   "nb": "tribeca",
+   "address": "227 West Broadway",
+   "city": "New York, NY",
+   "lat": 40.719194,
+   "lng": -74.006303,
+   "x": -953.4,
+   "y": -1747.7,
+   "photo": "bb638e3a1a5d1697d7322614c3dcbf3b460c65a2",
+   "rating": {
+    "value": 3.9,
+    "reviews": 179,
+    "source": "Birdeye"
+   },
+   "hours": {
+    "days": "Every day",
+    "range": "8:00 AM – 8:00 PM",
+    "short": "Daily · 8 AM–8 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 8 AM"
+    ]
+   }
+  },
+  {
+   "id": "shinola",
+   "name": "Shinola",
+   "nb": "tribeca",
+   "address": "177 Franklin St",
+   "city": "New York, NY",
+   "lat": 40.719194,
+   "lng": -74.009394,
+   "x": -1214.2,
+   "y": -1747.7,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "10:00 AM – 7:00 PM",
+    "short": "Daily · 10 AM–7 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 10 AM"
+    ]
+   }
+  },
+  {
+   "id": "smith-and-mills",
+   "name": "Smith & Mills",
+   "nb": "tribeca",
+   "address": "71 N Moore St",
+   "city": "New York, NY",
+   "lat": 40.720004,
+   "lng": -74.008889,
+   "x": -1171.6,
+   "y": -1658.2,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "11:00 AM – 2:00 AM",
+    "short": "Daily · 11 AM–2 AM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 2 AM"
+    ]
+   }
+  },
+  {
+   "id": "the-django",
+   "name": "The Django",
+   "nb": "tribeca",
+   "address": "2 Avenue of the Americas",
+   "city": "New York, NY",
+   "lat": 40.719263,
+   "lng": -74.00511,
+   "x": -852.8,
+   "y": -1740.1,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "5:00 PM – 1:00 AM",
+    "short": "Daily · 5 PM–1 AM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 1 AM"
+    ]
+   }
+  },
+  {
+   "id": "the-mysterious-bookshop",
+   "name": "The Mysterious Bookshop",
+   "nb": "tribeca",
+   "address": "58 Warren St",
+   "city": "New York, NY",
+   "lat": 40.714646,
+   "lng": -74.008803,
+   "x": -1164.3,
+   "y": -2250.6,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Mon–Sat",
+    "range": "11:00 AM – 7:00 PM",
+    "short": "Mon–Sat · 11 AM–7 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 11 AM"
+    ]
+   }
+  },
+  {
+   "id": "the-odeon",
+   "name": "The Odeon",
+   "nb": "tribeca",
+   "address": "145 West Broadway",
+   "city": "New York, NY",
+   "lat": 40.716955,
+   "lng": -74.008007,
+   "x": -1097.2,
+   "y": -1995.3,
+   "photo": "e2bd2db43738e6cde1c53485561aa507422e26c2",
+   "rating": {
+    "value": 4.2,
+    "reviews": 550,
+    "source": "Tripadvisor"
+   },
+   "hours": {
+    "days": "Every day",
+    "range": "8:00 AM – 11:00 PM",
+    "short": "Daily · 8 AM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "tinys-and-the-bar-upstairs",
+   "name": "Tiny's & The Bar Upstairs",
+   "nb": "tribeca",
+   "address": "135 West Broadway",
+   "city": "New York, NY",
+   "lat": 40.716645,
+   "lng": -74.008235,
+   "x": -1116.4,
+   "y": -2029.6,
+   "photo": "8d727fc12e418d03c8b2a62a90380625e9378ed5",
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "11:30 AM – 11:00 PM",
+    "short": "Daily · 11:30 AM–11 PM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 11 PM"
+    ]
+   }
+  },
+  {
+   "id": "two-hands",
+   "name": "Two Hands",
+   "nb": "tribeca",
+   "address": "251 Church St",
+   "city": "New York, NY",
+   "lat": 40.717816,
+   "lng": -74.004689,
+   "x": -817.3,
+   "y": -1900.1,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Every day",
+    "range": "8:00 AM – 5:00 PM",
+    "short": "Daily · 8 AM–5 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 8 AM"
+    ]
+   }
+  },
+  {
+   "id": "walkers",
+   "name": "Walker's",
+   "nb": "tribeca",
+   "address": "16 N Moore St",
+   "city": "New York, NY",
+   "lat": 40.719729,
+   "lng": -74.006894,
+   "x": -1003.3,
+   "y": -1688.6,
+   "photo": "e0baa76d3e3c81fa15c9ec80e9b157232d911782",
+   "rating": {
+    "value": 4.2,
+    "reviews": 161,
+    "source": "Tripadvisor"
+   },
+   "hours": {
+    "days": "Every day",
+    "range": "11:00 AM – 2:00 AM",
+    "short": "Daily · 11 AM–2 AM",
+    "state": "open",
+    "status": [
+     "Open",
+     " · Closes 2 AM"
+    ]
+   }
+  },
+  {
+   "id": "apexart",
+   "name": "apexart",
+   "nb": "tribeca",
+   "address": "291 Church St",
+   "city": "New York, NY",
+   "lat": 40.718902,
+   "lng": -74.005007,
+   "x": -844.1,
+   "y": -1780.0,
+   "photo": null,
+   "rating": null,
+   "hours": {
+    "days": "Tue–Sat",
+    "range": "11:00 AM – 6:00 PM",
+    "short": "Tue–Sat · 11 AM–6 PM",
+    "state": "closed",
+    "status": [
+     "Closed",
+     " · Opens 11 AM"
+    ]
+   }
+  }
+ ],
+ "lists": [
+  {
+   "id": "484:9650",
+   "map": "489:11156",
+   "slug": "tribeca-food",
+   "nb": "tribeca",
+   "cat": "food",
+   "title": "Food in Tribeca",
+   "count": 5,
+   "mapPose": {
+    "lat": 40.718436,
+    "lng": -74.008178,
+    "x": -1111.6,
+    "y": -1831.5,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": "8d727fc12e418d03c8b2a62a90380625e9378ed5",
+   "heroPlace": "tinys-and-the-bar-upstairs",
+   "entries": [
+    {
+     "place": "tinys-and-the-bar-upstairs",
+     "name": "Tiny's",
+     "label": "Tiny's",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 1,
+     "growth": 172,
+     "type": "American restaurant",
+     "subtitle": "American restaurant · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:11676",
+     "expanded": "548:15668",
+     "labelAt": [
+      0.7,
+      2.4,
+      "center",
+      56
+     ]
+    },
+    {
+     "place": "bubbys",
+     "name": "Bubby's",
+     "label": "Bubby's",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 150,
+     "type": "Pancakes & brunch",
+     "subtitle": "Pancakes & brunch · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:11774",
+     "expanded": "548:15771",
+     "labelAt": [
+      -72.3,
+      -13.6,
+      "left",
+      58
+     ]
+    },
+    {
+     "place": "locanda-verde",
+     "name": "Locanda Verde",
+     "label": "Locanda Verde",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 3,
+     "growth": 92,
+     "type": "Italian restaurant",
+     "subtitle": "Italian restaurant · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:11872",
+     "expanded": "548:15891",
+     "labelAt": [
+      -15.3,
+      -32.1,
+      "right",
+      88
+     ]
+    },
+    {
+     "place": "the-odeon",
+     "name": "The Odeon",
+     "label": "The Odeon",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 64,
+     "type": "French bistro",
+     "subtitle": "French bistro · Tribeca",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "509:12068",
+     "expanded": "548:16113",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      65
+     ]
+    },
+    {
+     "place": "frenchette",
+     "name": "Frenchette",
+     "label": "Frenchette",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 5,
+     "growth": 46,
+     "type": "French restaurant",
+     "subtitle": "French restaurant · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:11970",
+     "expanded": "548:16002",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      65
+     ]
+    }
+   ]
+  },
+  {
+   "id": "471:8458",
+   "map": "473:8554",
+   "slug": "tribeca-nightlife",
+   "nb": "tribeca",
+   "cat": "nightlife",
+   "title": "Nightlife in Tribeca",
+   "count": 5,
+   "mapPose": {
+    "lat": 40.718436,
+    "lng": -74.008178,
+    "x": -1111.6,
+    "y": -1831.5,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": "8d727fc12e418d03c8b2a62a90380625e9378ed5",
+   "heroPlace": "tinys-and-the-bar-upstairs",
+   "entries": [
+    {
+     "place": "the-django",
+     "name": "The Django",
+     "label": "The Django",
+     "pinKind": "label",
+     "labelSide": "above",
+     "rank": 1,
+     "growth": 212,
+     "type": "Jazz club",
+     "subtitle": "Jazz club · The Roxy Hotel",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:12166",
+     "expanded": "548:16220"
+    },
+    {
+     "place": "tinys-and-the-bar-upstairs",
+     "name": "Tiny's & The Bar Upstairs",
+     "label": "Tiny's",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 172,
+     "type": "Cocktail bar",
+     "subtitle": "American restaurant · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:12335",
+     "expanded": "548:16362",
+     "labelAt": [
+      0.7,
+      2.4,
+      "center",
+      56
+     ]
+    },
+    {
+     "place": "smith-and-mills",
+     "name": "Smith & Mills",
+     "label": "Smith & Mills",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 3,
+     "growth": 96,
+     "type": "Cocktail bar",
+     "subtitle": "Cocktail bar · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:12433",
+     "expanded": "548:16465",
+     "labelAt": [
+      0.0,
+      -66.6,
+      "center",
+      77
+     ]
+    },
+    {
+     "place": "puffys-tavern",
+     "name": "Puffy's Tavern",
+     "label": "Puffy's Tavern",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 64,
+     "type": "Dive bar",
+     "subtitle": "Bar · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:12597",
+     "expanded": "548:16602",
+     "labelAt": [
+      0.0,
+      2.4,
+      "center",
+      85
+     ]
+    },
+    {
+     "place": "walkers",
+     "name": "Walker's",
+     "label": "Walker's",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 5,
+     "growth": 28,
+     "type": "Neighborhood pub",
+     "subtitle": "Neighborhood pub · Tribeca",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "509:12761",
+     "expanded": "548:16739",
+     "labelAt": [
+      0.2,
+      -66.6,
+      "center",
+      51
+     ]
+    }
+   ]
+  },
+  {
+   "id": "484:9798",
+   "map": "489:11307",
+   "slug": "tribeca-coffee",
+   "nb": "tribeca",
+   "cat": "coffee",
+   "title": "Coffee in Tribeca",
+   "count": 4,
+   "mapPose": {
+    "lat": 40.718436,
+    "lng": -74.008178,
+    "x": -1111.6,
+    "y": -1831.5,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": "bb638e3a1a5d1697d7322614c3dcbf3b460c65a2",
+   "heroPlace": "rigor-hill-market",
+   "entries": [
+    {
+     "place": "rigor-hill-market",
+     "name": "Rigor Hill Market",
+     "label": "Rigor Hill Market",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 1,
+     "growth": 210,
+     "type": "Café",
+     "subtitle": "Café · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:12871",
+     "expanded": "548:16846",
+     "labelAt": [
+      -0.3,
+      -66.6,
+      "center",
+      98
+     ]
+    },
+    {
+     "place": "laughing-man-coffee",
+     "name": "Laughing Man Coffee",
+     "label": "Laughing Man",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 64,
+     "type": "Coffee shop",
+     "subtitle": "Coffee shop · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:12969",
+     "expanded": "548:16949",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      83
+     ]
+    },
+    {
+     "place": "two-hands",
+     "name": "Two Hands",
+     "label": "Two Hands",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 3,
+     "growth": 57,
+     "type": "Café",
+     "subtitle": "Café · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:13131",
+     "expanded": "548:17083",
+     "labelAt": [
+      -0.3,
+      -66.6,
+      "center",
+      66
+     ]
+    },
+    {
+     "place": "kaffe-1668-south",
+     "name": "Kaffe 1668 South",
+     "label": "Kaffe 1668",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 41,
+     "type": "Coffee shop",
+     "subtitle": "Coffee shop · Tribeca",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "509:13293",
+     "expanded": "548:17217",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      65
+     ]
+    }
+   ]
+  },
+  {
+   "id": "484:9950",
+   "map": "489:11459",
+   "slug": "tribeca-shopping",
+   "nb": "tribeca",
+   "cat": "shopping",
+   "title": "Shopping in Tribeca",
+   "count": 4,
+   "mapPose": {
+    "lat": 40.718436,
+    "lng": -74.008178,
+    "x": -1111.6,
+    "y": -1831.5,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": null,
+   "heroPlace": null,
+   "entries": [
+    {
+     "place": "shinola",
+     "name": "Shinola",
+     "label": "Shinola",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 1,
+     "growth": 76,
+     "type": "Watches & leather goods",
+     "subtitle": "Watches & leather goods · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:13465",
+     "expanded": "548:17352",
+     "labelAt": [
+      -14.3,
+      -32.1,
+      "right",
+      49
+     ]
+    },
+    {
+     "place": "balloon-saloon",
+     "name": "Balloon Saloon",
+     "label": "Balloon Saloon",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 52,
+     "type": "Toy & party store",
+     "subtitle": "Party store · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:13626",
+     "expanded": "548:17486",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      88
+     ]
+    },
+    {
+     "place": "the-mysterious-bookshop",
+     "name": "The Mysterious Bookshop",
+     "label": "Mysterious Bookshop",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 3,
+     "growth": 47,
+     "type": "Bookstore",
+     "subtitle": "Bookstore · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:13788",
+     "expanded": "548:17620",
+     "labelAt": [
+      12.7,
+      -13.1,
+      "left",
+      127
+     ]
+    },
+    {
+     "place": "philip-williams-posters",
+     "name": "Philip Williams Posters",
+     "label": "Philip Williams",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 31,
+     "type": "Vintage posters",
+     "subtitle": "Vintage posters · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:13950",
+     "expanded": "548:17754",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      86
+     ]
+    }
+   ]
+  },
+  {
+   "id": "484:10102",
+   "map": "489:11599",
+   "slug": "tribeca-culture",
+   "nb": "tribeca",
+   "cat": "culture",
+   "title": "Culture in Tribeca",
+   "count": 4,
+   "mapPose": {
+    "lat": 40.718436,
+    "lng": -74.008178,
+    "x": -1111.6,
+    "y": -1831.5,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": null,
+   "heroPlace": null,
+   "entries": [
+    {
+     "place": "ghostbusters-firehouse",
+     "name": "Ghostbusters Firehouse",
+     "label": "Ghostbusters Firehouse",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 1,
+     "growth": 118,
+     "type": "Landmark",
+     "subtitle": "Landmark · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:14124",
+     "expanded": "548:17888",
+     "labelAt": [
+      -0.3,
+      -66.6,
+      "center",
+      142
+     ]
+    },
+    {
+     "place": "new-york-academy-of-art",
+     "name": "New York Academy of Art",
+     "label": "NY Academy of Art",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 66,
+     "type": "Art school & gallery",
+     "subtitle": "Art school · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:14285",
+     "expanded": "548:18022",
+     "labelAt": [
+      -12.3,
+      -13.1,
+      "right",
+      112
+     ]
+    },
+    {
+     "place": "apexart",
+     "name": "apexart",
+     "label": "apexart",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 3,
+     "growth": 49,
+     "type": "Art gallery",
+     "subtitle": "Art gallery · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:14446",
+     "expanded": "548:18156",
+     "labelAt": [
+      1.2,
+      -66.6,
+      "center",
+      51
+     ]
+    },
+    {
+     "place": "56-leonard",
+     "name": "56 Leonard",
+     "label": "56 Leonard",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 38,
+     "type": "Architecture",
+     "subtitle": "Landmark · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:14607",
+     "expanded": "548:18290",
+     "labelAt": [
+      -12.3,
+      -13.1,
+      "right",
+      67
+     ]
+    }
+   ]
+  },
+  {
+   "id": "484:10254",
+   "map": "489:11739",
+   "slug": "les-food",
+   "nb": "les",
+   "cat": "food",
+   "title": "Food in Lower East Side",
+   "count": 5,
+   "mapPose": {
+    "lat": 40.714551,
+    "lng": -73.98841,
+    "x": 555.9,
+    "y": -2261.1,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": "3f27ae7d8405f09d4167fff03b6d8d2ec047bf57",
+   "heroPlace": "has-snack-bar",
+   "entries": [
+    {
+     "place": "has-snack-bar",
+     "name": "Ha's Snack Bar",
+     "label": "Ha's Snack Bar",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 1,
+     "growth": 164,
+     "type": "Snack bar",
+     "subtitle": "Snack bar · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:12963",
+     "expanded": "549:16626",
+     "labelAt": [
+      23.2,
+      2.4,
+      "center",
+      89
+     ]
+    },
+    {
+     "place": "scarrs-pizza",
+     "name": "Scarr's Pizza",
+     "label": "Scarr's Pizza",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 128,
+     "type": "Pizzeria",
+     "subtitle": "Pizzeria · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:13061",
+     "expanded": "549:16729",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      78
+     ]
+    },
+    {
+     "place": "dimes",
+     "name": "Dimes",
+     "label": "Dimes",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 3,
+     "growth": 96,
+     "type": "Café & restaurant",
+     "subtitle": "Restaurant · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:13159",
+     "expanded": "549:16836",
+     "labelAt": [
+      -13.3,
+      -32.1,
+      "right",
+      51
+     ]
+    },
+    {
+     "place": "supermoon-bakehouse",
+     "name": "Supermoon Bakehouse",
+     "label": "Supermoon Bakehouse",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 67,
+     "type": "Bakery",
+     "subtitle": "Bakery · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:13328",
+     "expanded": "549:16978",
+     "labelAt": [
+      -0.3,
+      2.4,
+      "center",
+      136
+     ]
+    },
+    {
+     "place": "essex-market",
+     "name": "Essex Market",
+     "label": "Essex Market",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 5,
+     "growth": 32,
+     "type": "Food hall",
+     "subtitle": "Food hall · Lower East Side",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "512:13430",
+     "expanded": "549:17082",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      79
+     ]
+    }
+   ]
+  },
+  {
+   "id": "484:10412",
+   "map": "489:11895",
+   "slug": "les-nightlife",
+   "nb": "les",
+   "cat": "nightlife",
+   "title": "Nightlife in Lower East Side",
+   "count": 5,
+   "mapPose": {
+    "lat": 40.720872,
+    "lng": -73.987202,
+    "x": 657.8,
+    "y": -1562.2,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": null,
+   "heroPlace": null,
+   "entries": [
+    {
+     "place": "the-back-room",
+     "name": "The Back Room",
+     "label": "The Back Room",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 1,
+     "growth": 124,
+     "type": "Speakeasy",
+     "subtitle": "Speakeasy · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:13532",
+     "expanded": "549:17189",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      92
+     ]
+    },
+    {
+     "place": "pianos",
+     "name": "Pianos",
+     "label": "Pianos",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 96,
+     "type": "Live music bar",
+     "subtitle": "Music venue · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:13702",
+     "expanded": "549:17331",
+     "labelAt": [
+      -13.3,
+      -32.1,
+      "right",
+      51
+     ]
+    },
+    {
+     "place": "mercury-lounge",
+     "name": "Mercury Lounge",
+     "label": "Mercury Lounge",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 3,
+     "growth": 71,
+     "type": "Music venue",
+     "subtitle": "Music venue · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:13871",
+     "expanded": "549:17473",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      96
+     ]
+    },
+    {
+     "place": "beauty-and-essex",
+     "name": "Beauty & Essex",
+     "label": "Beauty & Essex",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 58,
+     "type": "Lounge & restaurant",
+     "subtitle": "Restaurant & lounge · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:14040",
+     "expanded": "549:17615",
+     "labelAt": [
+      0.2,
+      2.4,
+      "center",
+      91
+     ]
+    },
+    {
+     "place": "the-ten-bells",
+     "name": "The Ten Bells",
+     "label": "The Ten Bells",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 5,
+     "growth": 44,
+     "type": "Wine bar",
+     "subtitle": "Wine bar · Lower East Side",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "512:14209",
+     "expanded": "549:17757",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      79
+     ]
+    }
+   ]
+  },
+  {
+   "id": "484:10574",
+   "map": "489:12046",
+   "slug": "les-coffee",
+   "nb": "les",
+   "cat": "coffee",
+   "title": "Coffee in Lower East Side",
+   "count": 4,
+   "mapPose": {
+    "lat": 40.714551,
+    "lng": -73.98841,
+    "x": 555.9,
+    "y": -2261.1,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": null,
+   "heroPlace": null,
+   "entries": [
+    {
+     "place": "cafe-grumpy",
+     "name": "Café Grumpy",
+     "label": "Café Grumpy",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 1,
+     "growth": 83,
+     "type": "Coffee shop",
+     "subtitle": "Coffee shop · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:14400",
+     "expanded": "549:17900",
+     "labelAt": [
+      0.0,
+      -66.6,
+      "left",
+      78
+     ]
+    },
+    {
+     "place": "supermoon-bakehouse",
+     "name": "Supermoon Bakehouse",
+     "label": "Supermoon Bakehouse",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 67,
+     "type": "Bakery & coffee",
+     "subtitle": "Bakery · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:14561",
+     "expanded": "549:18034",
+     "labelAt": [
+      -0.3,
+      2.4,
+      "center",
+      136
+     ]
+    },
+    {
+     "place": "kopitiam",
+     "name": "Kopitiam",
+     "label": "Kopitiam",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 3,
+     "growth": 61,
+     "type": "Malaysian café",
+     "subtitle": "Malaysian café · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:14663",
+     "expanded": "549:18138",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      52
+     ]
+    },
+    {
+     "place": "round-k",
+     "name": "Round K",
+     "label": "Round K",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 4,
+     "growth": 38,
+     "type": "Coffee shop",
+     "subtitle": "Café · Lower East Side",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "512:14825",
+     "expanded": "549:18272",
+     "labelAt": [
+      1.0,
+      -66.6,
+      "right",
+      51
+     ]
+    }
+   ]
+  },
+  {
+   "id": "484:10737",
+   "map": "489:12199",
+   "slug": "les-shopping",
+   "nb": "les",
+   "cat": "shopping",
+   "title": "Shopping in Lower East Side",
+   "count": 5,
+   "mapPose": {
+    "lat": 40.720872,
+    "lng": -73.987202,
+    "x": 657.8,
+    "y": -1562.2,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": "53ea4707656108cbf7ed3f0d537451f72502f235",
+   "heroPlace": "essex-market",
+   "entries": [
+    {
+     "place": "top-hat",
+     "name": "Top Hat",
+     "label": "Top Hat",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 1,
+     "growth": 72,
+     "type": "Gift shop",
+     "subtitle": "Gift shop · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:14996",
+     "expanded": "549:18407",
+     "labelAt": [
+      0.2,
+      2.4,
+      "center",
+      49
+     ]
+    },
+    {
+     "place": "reformation",
+     "name": "Reformation",
+     "label": "Reformation",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 61,
+     "type": "Clothing store",
+     "subtitle": "Clothing store · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:15166",
+     "expanded": "549:18549",
+     "labelAt": [
+      -15.3,
+      -32.1,
+      "right",
+      73
+     ]
+    },
+    {
+     "place": "assembly-new-york",
+     "name": "Assembly New York",
+     "label": "Assembly",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 3,
+     "growth": 53,
+     "type": "Boutique",
+     "subtitle": "Clothing store · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:15335",
+     "expanded": "549:18691",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      58
+     ]
+    },
+    {
+     "place": "economy-candy",
+     "name": "Economy Candy",
+     "label": "Economy Candy",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 44,
+     "type": "Candy shop",
+     "subtitle": "Candy shop · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:15504",
+     "expanded": "549:18833",
+     "labelAt": [
+      0.2,
+      2.4,
+      "center",
+      95
+     ]
+    },
+    {
+     "place": "essex-market",
+     "name": "Essex Market",
+     "label": "Essex Market",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 5,
+     "growth": 32,
+     "type": "Food hall",
+     "subtitle": "Food hall · Lower East Side",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "512:15606",
+     "expanded": "549:18941",
+     "labelAt": [
+      0.2,
+      -66.6,
+      "center",
+      79
+     ]
+    }
+   ]
+  },
+  {
+   "id": "484:10897",
+   "map": "489:12352",
+   "slug": "les-culture",
+   "nb": "les",
+   "cat": "culture",
+   "title": "Culture in Lower East Side",
+   "count": 5,
+   "mapPose": {
+    "lat": 40.720872,
+    "lng": -73.987202,
+    "x": 657.8,
+    "y": -1562.2,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": null,
+   "heroPlace": null,
+   "entries": [
+    {
+     "place": "tenement-museum",
+     "name": "Tenement Museum",
+     "label": "Tenement Museum",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 1,
+     "growth": 97,
+     "type": "History museum",
+     "subtitle": "History museum · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:15716",
+     "expanded": "549:19048",
+     "labelAt": [
+      -0.3,
+      2.4,
+      "center",
+      112
+     ]
+    },
+    {
+     "place": "icp-museum",
+     "name": "ICP Museum",
+     "label": "ICP Museum",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 81,
+     "type": "Photography museum",
+     "subtitle": "Photography museum · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:15886",
+     "expanded": "549:19190",
+     "labelAt": [
+      15.7,
+      -35.1,
+      "left",
+      74
+     ]
+    },
+    {
+     "place": "perrotin",
+     "name": "Perrotin",
+     "label": "Perrotin",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 3,
+     "growth": 74,
+     "type": "Art gallery",
+     "subtitle": "Art gallery · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:16056",
+     "expanded": "549:19332",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      49
+     ]
+    },
+    {
+     "place": "angel-orensanz-foundation",
+     "name": "Angel Orensanz Foundation",
+     "label": "Angel Orensanz",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 52,
+     "type": "Arts center",
+     "subtitle": "Arts center · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:16226",
+     "expanded": "549:19474",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      94
+     ]
+    },
+    {
+     "place": "the-clemente",
+     "name": "The Clemente",
+     "label": "The Clemente",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 5,
+     "growth": 36,
+     "type": "Cultural center",
+     "subtitle": "Cultural center · Lower East Side",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "512:16395",
+     "expanded": "549:19616",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      82
+     ]
+    }
+   ]
+  },
+  {
+   "id": "484:11059",
+   "map": "489:12503",
+   "slug": "midtown-food",
+   "nb": "midtown",
+   "cat": "food",
+   "title": "Food in Midtown",
+   "count": 4,
+   "mapPose": {
+    "lat": 40.75798,
+    "lng": -73.979768,
+    "x": 1284.8,
+    "y": 2541.0,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": "1b469a548f1c156d455a8ae30bd5d7d6d9a1e98a",
+   "heroPlace": "adels-famous-halal-food",
+   "entries": [
+    {
+     "place": "adels-famous-halal-food",
+     "name": "Adel's Famous Halal Food",
+     "label": "Adel's",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 1,
+     "growth": 176,
+     "type": "Halal cart",
+     "subtitle": "Halal cart · Midtown",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:18100",
+     "expanded": "549:19866",
+     "labelAt": [
+      1.2,
+      2.4,
+      "center",
+      57
+     ]
+    },
+    {
+     "place": "la-grande-boucherie",
+     "name": "La Grande Boucherie",
+     "label": "La Grande Boucherie",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 83,
+     "type": "French brasserie",
+     "subtitle": "French brasserie · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:18198",
+     "expanded": "549:19969",
+     "labelAt": [
+      -12.3,
+      -13.1,
+      "right",
+      123
+     ]
+    },
+    {
+     "place": "magnolia-bakery",
+     "name": "Magnolia Bakery",
+     "label": "Magnolia Bakery",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 3,
+     "growth": 58,
+     "type": "Bakery",
+     "subtitle": "Bakery · Midtown",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:18359",
+     "expanded": "549:20102",
+     "labelAt": [
+      -0.3,
+      -66.6,
+      "center",
+      98
+     ]
+    },
+    {
+     "place": "the-modern",
+     "name": "The Modern",
+     "label": "The Modern",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 29,
+     "type": "Contemporary American",
+     "subtitle": "Contemporary American · Midtown",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "513:18457",
+     "expanded": "549:20213",
+     "labelAt": [
+      -12.3,
+      -13.1,
+      "right",
+      71
+     ]
+    }
+   ]
+  },
+  {
+   "id": "484:11216",
+   "map": "489:12658",
+   "slug": "midtown-nightlife",
+   "nb": "midtown",
+   "cat": "nightlife",
+   "title": "Nightlife in Midtown",
+   "count": 4,
+   "mapPose": {
+    "lat": 40.75798,
+    "lng": -73.979768,
+    "x": 1284.8,
+    "y": 2541.0,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": "1dc5f002a3e2f0d315876ce0c11eb416c2947126",
+   "heroPlace": "radio-city-music-hall",
+   "entries": [
+    {
+     "place": "pebble-bar",
+     "name": "Pebble Bar",
+     "label": "Pebble Bar",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 1,
+     "growth": 74,
+     "type": "Cocktail bar",
+     "subtitle": "Cocktail bar · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:18558",
+     "expanded": "549:20324",
+     "labelAt": [
+      -31.3,
+      8.4,
+      "right",
+      64
+     ]
+    },
+    {
+     "place": "the-grand-salon",
+     "name": "The Grand Salon",
+     "label": "The Grand Salon",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 51,
+     "type": "Baccarat hotel bar",
+     "subtitle": "Cocktail lounge · Baccarat Hotel",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:18719",
+     "expanded": "549:20458",
+     "labelAt": [
+      -15.3,
+      -32.1,
+      "right",
+      98
+     ]
+    },
+    {
+     "place": "radio-city-music-hall",
+     "name": "Radio City Music Hall",
+     "label": "Radio City",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 3,
+     "growth": 42,
+     "type": "Concert venue",
+     "subtitle": "Performance venue · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:18880",
+     "expanded": "549:20592",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      61
+     ]
+    },
+    {
+     "place": "the-lambs-club",
+     "name": "The Lambs Club",
+     "label": "The Lambs Club",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 36,
+     "type": "Cocktail lounge",
+     "subtitle": "Restaurant & bar · Midtown",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "513:18978",
+     "expanded": "549:20699",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      95
+     ]
+    }
+   ]
+  },
+  {
+   "id": "484:11375",
+   "map": "489:12811",
+   "slug": "midtown-coffee",
+   "nb": "midtown",
+   "cat": "coffee",
+   "title": "Coffee in Midtown",
+   "count": 4,
+   "mapPose": {
+    "lat": 40.75798,
+    "lng": -73.979768,
+    "x": 1284.8,
+    "y": 2541.0,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": null,
+   "heroPlace": null,
+   "entries": [
+    {
+     "place": "ralphs-coffee",
+     "name": "Ralph's Coffee",
+     "label": "Ralph's Coffee",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 1,
+     "growth": 79,
+     "type": "Coffee shop",
+     "subtitle": "Coffee truck · Rockefeller Center",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:19150",
+     "expanded": "549:20834",
+     "labelAt": [
+      -0.3,
+      -66.6,
+      "center",
+      86
+     ]
+    },
+    {
+     "place": "arabica",
+     "name": "Arabica",
+     "label": "Arabica",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 66,
+     "type": "Coffee shop",
+     "subtitle": "Coffee shop · Rockefeller Center",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:19311",
+     "expanded": "549:20968",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      51
+     ]
+    },
+    {
+     "place": "maman",
+     "name": "maman",
+     "label": "maman",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 3,
+     "growth": 52,
+     "type": "Café & bakery",
+     "subtitle": "Bakery café · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:19472",
+     "expanded": "549:21102",
+     "labelAt": [
+      1.2,
+      2.4,
+      "center",
+      50
+     ]
+    },
+    {
+     "place": "blue-bottle-coffee",
+     "name": "Blue Bottle Coffee",
+     "label": "Blue Bottle",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 33,
+     "type": "Coffee shop",
+     "subtitle": "Coffee shop · Rockefeller Center",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "513:19633",
+     "expanded": "549:21236",
+     "labelAt": [
+      12.7,
+      -13.1,
+      "left",
+      65
+     ]
+    }
+   ]
+  },
+  {
+   "id": "484:11537",
+   "map": "489:12963",
+   "slug": "midtown-shopping",
+   "nb": "midtown",
+   "cat": "shopping",
+   "title": "Shopping in Midtown",
+   "count": 5,
+   "mapPose": {
+    "lat": 40.75798,
+    "lng": -73.979768,
+    "x": 1284.8,
+    "y": 2541.0,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": null,
+   "heroPlace": null,
+   "entries": [
+    {
+     "place": "nintendo-new-york",
+     "name": "Nintendo New York",
+     "label": "Nintendo NY",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 1,
+     "growth": 112,
+     "type": "Game store",
+     "subtitle": "Video game store · Midtown",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:19807",
+     "expanded": "549:21371",
+     "labelAt": [
+      0.2,
+      2.4,
+      "center",
+      75
+     ]
+    },
+    {
+     "place": "lego-store",
+     "name": "LEGO Store",
+     "label": "LEGO Store",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 2,
+     "growth": 84,
+     "type": "Toy store",
+     "subtitle": "Toy store · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:19976",
+     "expanded": "549:21513",
+     "labelAt": [
+      -12.3,
+      -53.1,
+      "right",
+      68
+     ]
+    },
+    {
+     "place": "fao-schwarz",
+     "name": "FAO Schwarz",
+     "label": "FAO Schwarz",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 3,
+     "growth": 63,
+     "type": "Toy store",
+     "subtitle": "Toy store · Midtown",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:20145",
+     "expanded": "549:21655",
+     "labelAt": [
+      -12.3,
+      -53.1,
+      "right",
+      78
+     ]
+    },
+    {
+     "place": "uniqlo-fifth-avenue",
+     "name": "Uniqlo Fifth Avenue",
+     "label": "Uniqlo",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 41,
+     "type": "Clothing store",
+     "subtitle": "Clothing store · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:20314",
+     "expanded": "549:21797",
+     "labelAt": [
+      -14.3,
+      -32.1,
+      "right",
+      48
+     ]
+    },
+    {
+     "place": "saks-fifth-avenue",
+     "name": "Saks Fifth Avenue",
+     "label": "Saks",
+     "pinKind": "pin",
+     "labelSide": "above",
+     "rank": 5,
+     "growth": 27,
+     "type": "Department store",
+     "subtitle": "Department store · Midtown",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "513:20483",
+     "expanded": "549:21939",
+     "labelAt": [
+      -11.3,
+      -53.1,
+      "right",
+      49
+     ]
+    }
+   ]
+  },
+  {
+   "id": "484:11699",
+   "map": "489:13115",
+   "slug": "midtown-culture",
+   "nb": "midtown",
+   "cat": "culture",
+   "title": "Culture in Midtown",
+   "count": 5,
+   "mapPose": {
+    "lat": 40.75798,
+    "lng": -73.979768,
+    "x": 1284.8,
+    "y": 2541.0,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": "1dc5f002a3e2f0d315876ce0c11eb416c2947126",
+   "heroPlace": "radio-city-music-hall",
+   "entries": [
+    {
+     "place": "the-museum-of-modern-art",
+     "name": "The Museum of Modern Art",
+     "label": "The Museum of Modern Art",
+     "pinKind": "label",
+     "labelSide": "above",
+     "rank": 1,
+     "growth": 68,
+     "type": "Art museum",
+     "subtitle": "Art museum · Midtown",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:20673",
+     "expanded": "549:22082"
+    },
+    {
+     "place": "top-of-the-rock",
+     "name": "Top of the Rock",
+     "label": "Top of the Rock",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 2,
+     "growth": 57,
+     "type": "Observation deck",
+     "subtitle": "Observation deck · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:20837",
+     "expanded": "549:22219",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      92
+     ]
+    },
+    {
+     "place": "radio-city-music-hall",
+     "name": "Radio City Music Hall",
+     "label": "Radio City",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 3,
+     "growth": 42,
+     "type": "Performance venue",
+     "subtitle": "Performance venue · Midtown",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:20996",
+     "expanded": "549:22351",
+     "labelAt": [
+      15.7,
+      -32.1,
+      "left",
+      61
+     ]
+    },
+    {
+     "place": "the-paley-center-for-media",
+     "name": "The Paley Center for Media",
+     "label": "Paley Center",
+     "pinKind": "pin",
+     "labelSide": "below",
+     "rank": 4,
+     "growth": 39,
+     "type": "Museum",
+     "subtitle": "Media museum · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:21094",
+     "expanded": "549:22458",
+     "labelAt": [
+      -15.3,
+      -32.1,
+      "right",
+      75
+     ]
+    },
+    {
+     "place": "st-patricks-cathedral",
+     "name": "St. Patrick's Cathedral",
+     "label": "St. Patrick's",
+     "pinKind": "label",
+     "labelSide": "above",
+     "rank": 5,
+     "growth": 33,
+     "type": "Cathedral",
+     "subtitle": "Cathedral · Midtown",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "513:21253",
+     "expanded": "549:22590"
+    }
+   ]
+  }
+ ],
+ "all": [
+  {
+   "id": "twin:list/tribeca/all",
+   "map": "twin:map/tribeca/all",
+   "nb": "tribeca",
+   "title": "Places in Tribeca",
+   "count": 21,
+   "figma": {
+    "map": "447:7313",
+    "list": "327:8",
+    "card": "327:23",
+    "fullList": "684:19468"
+   },
+   "mapPose": {
+    "lat": 40.718436,
+    "lng": -74.008178,
+    "x": -1111.6,
+    "y": -1831.5,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": "8d727fc12e418d03c8b2a62a90380625e9378ed5",
+   "heroPlace": "tinys-and-the-bar-upstairs",
+   "entries": [
+    {
+     "place": "the-django",
+     "name": "The Django",
+     "label": "The Django",
+     "cat": "nightlife",
+     "rank": 1,
+     "growth": 212,
+     "type": "Jazz club",
+     "subtitle": "Jazz club · The Roxy Hotel",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:12166",
+     "expanded": "548:16220",
+     "at": [
+      40.7191975,
+      -74.0051153
+     ],
+     "labelAt": [
+      24.5,
+      1.0,
+      "center",
+      57
+     ],
+     "appleName": {
+      "lines": [
+       "The Django"
+      ],
+      "box": [
+       -84.0,
+       -11.0,
+       72,
+       15
+      ],
+      "color": "#B12E7A"
+     },
+     "valueOnly": true,
+     "labelBox": [
+      332,
+      394,
+      57,
+      17
+     ]
+    },
+    {
+     "place": "rigor-hill-market",
+     "name": "Rigor Hill Market",
+     "label": "Rigor Hill",
+     "cat": "coffee",
+     "rank": 2,
+     "growth": 210,
+     "type": "Café",
+     "subtitle": "Café · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:12871",
+     "expanded": "548:16846",
+     "at": [
+      40.7192044,
+      -74.0063109
+     ],
+     "labelAt": [
+      0.0,
+      6.4,
+      "center",
+      58
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      254.3,
+      399,
+      58,
+      31
+     ]
+    },
+    {
+     "place": "tinys-and-the-bar-upstairs",
+     "name": "Tiny's & The Bar Upstairs",
+     "label": "Tiny's",
+     "cat": "food",
+     "rank": 3,
+     "growth": 172,
+     "type": "American restaurant",
+     "subtitle": "American restaurant · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:11676",
+     "expanded": "548:15668",
+     "at": [
+      40.716643,
+      -74.0082393
+     ],
+     "labelAt": [
+      10.0,
+      1.0,
+      "center",
+      56
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      180.3,
+      541.6,
+      56,
+      31
+     ]
+    },
+    {
+     "place": "bubbys",
+     "name": "Bubby's",
+     "label": "Bubby's",
+     "cat": "food",
+     "rank": 4,
+     "growth": 150,
+     "type": "Pancakes & brunch",
+     "subtitle": "Pancakes & brunch · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:11774",
+     "expanded": "548:15771",
+     "at": [
+      40.7196198,
+      -74.0084207
+     ],
+     "labelAt": [
+      25.0,
+      1.0,
+      "center",
+      58
+     ],
+     "appleName": {
+      "lines": [
+       "Bubby’s"
+      ],
+      "box": [
+       -67.3,
+       -13.6,
+       53,
+       13
+      ],
+      "color": "#A83A04"
+     },
+     "valueOnly": true,
+     "labelBox": [
+      186.3,
+      369.6,
+      58,
+      17
+     ]
+    },
+    {
+     "place": "ghostbusters-firehouse",
+     "name": "Ghostbusters Firehouse",
+     "label": "Ghostbusters Firehouse",
+     "cat": "culture",
+     "rank": 5,
+     "growth": 118,
+     "type": "Landmark",
+     "subtitle": "Landmark · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:14124",
+     "expanded": "548:17888",
+     "at": [
+      40.719464,
+      -74.0065378
+     ],
+     "labelAt": [
+      0.0,
+      -66.6,
+      "center",
+      142
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      202.3,
+      311,
+      142,
+      31
+     ]
+    },
+    {
+     "place": "smith-and-mills",
+     "name": "Smith & Mills",
+     "label": "Smith & Mills",
+     "cat": "nightlife",
+     "rank": 6,
+     "growth": 96,
+     "type": "Cocktail bar",
+     "subtitle": "Cocktail bar · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:12433",
+     "expanded": "548:16465",
+     "at": [
+      40.7200178,
+      -74.0088926
+     ],
+     "labelAt": [
+      -14.0,
+      -66.6,
+      "left",
+      77
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      155.5,
+      279,
+      77,
+      31
+     ]
+    },
+    {
+     "place": "locanda-verde",
+     "name": "Locanda Verde",
+     "label": "Locanda Verde",
+     "cat": "food",
+     "rank": 7,
+     "growth": 92,
+     "type": "Italian restaurant",
+     "subtitle": "Italian restaurant · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:11872",
+     "expanded": "548:15891",
+     "at": [
+      40.7198447,
+      -74.0099408
+     ],
+     "labelAt": [
+      14.0,
+      -66.6,
+      "right",
+      88
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      49.3,
+      289,
+      88,
+      31
+     ]
+    },
+    {
+     "place": "shinola",
+     "name": "Shinola",
+     "label": "Shinola",
+     "cat": "shopping",
+     "rank": 8,
+     "growth": 76,
+     "type": "Watches & leather goods",
+     "subtitle": "Watches & leather goods · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:13465",
+     "expanded": "548:17352",
+     "at": [
+      40.7192044,
+      -74.0093963
+     ],
+     "labelAt": [
+      -15.3,
+      -24.0,
+      "right",
+      49
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      83,
+      368.6,
+      49,
+      31
+     ]
+    },
+    {
+     "place": "new-york-academy-of-art",
+     "name": "New York Academy of Art",
+     "label": "NY Academy of Art",
+     "cat": "culture",
+     "rank": 9,
+     "growth": 66,
+     "type": "Art school & gallery",
+     "subtitle": "Art school · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:14285",
+     "expanded": "548:18022",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "puffys-tavern",
+     "name": "Puffy's Tavern",
+     "label": "Puffy's Tavern",
+     "cat": "nightlife",
+     "rank": 10,
+     "growth": 64,
+     "type": "Dive bar",
+     "subtitle": "Bar · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:12597",
+     "expanded": "548:16602",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "laughing-man-coffee",
+     "name": "Laughing Man Coffee",
+     "label": "Laughing Man",
+     "cat": "coffee",
+     "rank": 11,
+     "growth": 64,
+     "type": "Coffee shop",
+     "subtitle": "Coffee shop · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:12969",
+     "expanded": "548:16949",
+     "at": [
+      40.7170584,
+      -74.0096005
+     ],
+     "labelAt": [
+      14.0,
+      -66.6,
+      "right",
+      83
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      69.3,
+      450,
+      83,
+      31
+     ]
+    },
+    {
+     "place": "the-odeon",
+     "name": "The Odeon",
+     "label": "The Odeon",
+     "cat": "food",
+     "rank": 12,
+     "growth": 64,
+     "type": "French bistro",
+     "subtitle": "French bistro · Tribeca",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "509:12068",
+     "expanded": "548:16113",
+     "at": [
+      40.7169546,
+      -74.0080124
+     ],
+     "labelAt": [
+      15.3,
+      -35.8,
+      "left",
+      65
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      223.6,
+      486.8,
+      65,
+      31
+     ]
+    },
+    {
+     "place": "two-hands",
+     "name": "Two Hands",
+     "label": "Two Hands",
+     "cat": "coffee",
+     "rank": 13,
+     "growth": 57,
+     "type": "Café",
+     "subtitle": "Café · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:13131",
+     "expanded": "548:17083",
+     "at": [
+      40.7178199,
+      -74.0047001
+     ],
+     "labelAt": [
+      0.0,
+      1.0,
+      "center",
+      66
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      321.3,
+      473.6,
+      66,
+      31
+     ]
+    },
+    {
+     "place": "balloon-saloon",
+     "name": "Balloon Saloon",
+     "label": "Balloon Saloon",
+     "cat": "shopping",
+     "rank": 14,
+     "growth": 52,
+     "type": "Toy & party store",
+     "subtitle": "Party store · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:13626",
+     "expanded": "548:17486",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "apexart",
+     "name": "apexart",
+     "label": "apexart",
+     "cat": "culture",
+     "rank": 15,
+     "growth": 49,
+     "type": "Art gallery",
+     "subtitle": "Art gallery · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:14446",
+     "expanded": "548:18156",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "the-mysterious-bookshop",
+     "name": "The Mysterious Bookshop",
+     "label": "Mysterious Bookshop",
+     "cat": "shopping",
+     "rank": 16,
+     "growth": 47,
+     "type": "Bookstore",
+     "subtitle": "Bookstore · Tribeca",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "509:13788",
+     "expanded": "548:17620",
+     "at": [
+      40.7146355,
+      -74.0088064
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "frenchette",
+     "name": "Frenchette",
+     "label": "Frenchette",
+     "cat": "food",
+     "rank": 17,
+     "growth": 46,
+     "type": "French restaurant",
+     "subtitle": "French restaurant · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:11970",
+     "expanded": "548:16002",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "kaffe-1668-south",
+     "name": "Kaffe 1668 South",
+     "label": "Kaffe 1668",
+     "cat": "coffee",
+     "rank": 18,
+     "growth": 41,
+     "type": "Coffee shop",
+     "subtitle": "Coffee shop · Tribeca",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "509:13293",
+     "expanded": "548:17217",
+     "at": [
+      40.714947,
+      -74.0108482
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "56-leonard",
+     "name": "56 Leonard",
+     "label": "56 Leonard",
+     "cat": "culture",
+     "rank": 19,
+     "growth": 38,
+     "type": "Architecture",
+     "subtitle": "Landmark · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:14607",
+     "expanded": "548:18290",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "philip-williams-posters",
+     "name": "Philip Williams Posters",
+     "label": "Philip Williams",
+     "cat": "shopping",
+     "rank": 20,
+     "growth": 31,
+     "type": "Vintage posters",
+     "subtitle": "Vintage posters · Tribeca",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "509:13950",
+     "expanded": "548:17754",
+     "at": [
+      40.7150335,
+      -74.0081939
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "walkers",
+     "name": "Walker's",
+     "label": "Walker's",
+     "cat": "nightlife",
+     "rank": 21,
+     "growth": 28,
+     "type": "Neighborhood pub",
+     "subtitle": "Neighborhood pub · Tribeca",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "509:12761",
+     "expanded": "548:16739",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    }
+   ]
+  },
+  {
+   "id": "twin:list/les/all",
+   "map": "twin:map/les/all",
+   "nb": "les",
+   "title": "Places in Lower East Side",
+   "count": 22,
+   "figma": {
+    "map": "447:7595",
+    "list": "327:34",
+    "card": "327:32",
+    "fullList": "684:19885"
+   },
+   "mapPose": {
+    "lat": 40.716455,
+    "lng": -73.98841,
+    "x": 555.9,
+    "y": -2050.6,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": "3f27ae7d8405f09d4167fff03b6d8d2ec047bf57",
+   "heroPlace": "has-snack-bar",
+   "entries": [
+    {
+     "place": "has-snack-bar",
+     "name": "Ha's Snack Bar",
+     "label": "Ha's Snack Bar",
+     "cat": "food",
+     "rank": 1,
+     "growth": 164,
+     "type": "Snack bar",
+     "subtitle": "Snack bar · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:12963",
+     "expanded": "549:16626",
+     "at": [
+      40.7182272,
+      -73.9923054
+     ],
+     "labelAt": [
+      -14.0,
+      -66.6,
+      "left",
+      89
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      15.3,
+      268,
+      89,
+      31
+     ]
+    },
+    {
+     "place": "scarrs-pizza",
+     "name": "Scarr's Pizza",
+     "label": "Scarr's Pizza",
+     "cat": "food",
+     "rank": 2,
+     "growth": 128,
+     "type": "Pizzeria",
+     "subtitle": "Pizzeria · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:13061",
+     "expanded": "549:16729",
+     "at": [
+      40.7156658,
+      -73.9914206
+     ],
+     "labelAt": [
+      0.0,
+      -66.6,
+      "center",
+      78
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      29.3,
+      416,
+      78,
+      31
+     ]
+    },
+    {
+     "place": "the-back-room",
+     "name": "The Back Room",
+     "label": "The Back Room",
+     "cat": "nightlife",
+     "rank": 3,
+     "growth": 124,
+     "type": "Speakeasy",
+     "subtitle": "Speakeasy · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:13532",
+     "expanded": "549:17189",
+     "at": [
+      40.7186651,
+      -73.9870828
+     ],
+     "labelAt": [
+      -15.3,
+      -35.6,
+      "right",
+      92
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      152.2,
+      273.7,
+      92,
+      31
+     ]
+    },
+    {
+     "place": "tenement-museum",
+     "name": "Tenement Museum",
+     "label": "Tenement Museum",
+     "cat": "culture",
+     "rank": 4,
+     "growth": 97,
+     "type": "History museum",
+     "subtitle": "History museum · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:15716",
+     "expanded": "549:19048",
+     "at": [
+      40.7186132,
+      -73.9901683
+     ],
+     "labelAt": [
+      -31.0,
+      -1.3,
+      "center",
+      49
+     ],
+     "appleName": {
+      "lines": [
+       "Tenement Museum"
+      ],
+      "box": [
+       -123.5,
+       -16.3,
+       117,
+       14
+      ],
+      "color": "#B12E7A"
+     },
+     "valueOnly": true,
+     "labelBox": [
+      68,
+      311,
+      49,
+      17
+     ]
+    },
+    {
+     "place": "dimes",
+     "name": "Dimes",
+     "label": "Dimes",
+     "cat": "food",
+     "rank": 5,
+     "growth": 96,
+     "type": "Café & restaurant",
+     "subtitle": "Restaurant · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:13159",
+     "expanded": "549:16836",
+     "at": [
+      40.7145582,
+      -73.9906039
+     ],
+     "labelAt": [
+      4.0,
+      1.0,
+      "right",
+      51
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      57.3,
+      547.6,
+      51,
+      31
+     ]
+    },
+    {
+     "place": "pianos",
+     "name": "Pianos",
+     "label": "Pianos",
+     "cat": "nightlife",
+     "rank": 6,
+     "growth": 96,
+     "type": "Live music bar",
+     "subtitle": "Music venue · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:13702",
+     "expanded": "549:17331",
+     "at": [
+      40.720915,
+      -73.9878088
+     ],
+     "labelAt": [
+      -15.3,
+      -35.8,
+      "right",
+      51
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      161.2,
+      143.5,
+      51,
+      31
+     ]
+    },
+    {
+     "place": "cafe-grumpy",
+     "name": "Café Grumpy",
+     "label": "Café Grumpy",
+     "cat": "coffee",
+     "rank": 7,
+     "growth": 83,
+     "type": "Coffee shop",
+     "subtitle": "Coffee shop · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:14400",
+     "expanded": "549:17900",
+     "at": [
+      40.7147762,
+      -73.9900208
+     ],
+     "labelAt": [
+      -14.0,
+      -66.6,
+      "left",
+      78
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      116,
+      467.4,
+      78,
+      31
+     ]
+    },
+    {
+     "place": "icp-museum",
+     "name": "ICP Museum",
+     "label": "ICP Museum",
+     "cat": "culture",
+     "rank": 8,
+     "growth": 81,
+     "type": "Photography museum",
+     "subtitle": "Photography museum · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:15886",
+     "expanded": "549:19190",
+     "at": [
+      40.7181632,
+      -73.9879676
+     ],
+     "labelAt": [
+      -14.0,
+      4.0,
+      "left",
+      74
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      206.5,
+      342.3,
+      74,
+      31
+     ]
+    },
+    {
+     "place": "perrotin",
+     "name": "Perrotin",
+     "label": "Perrotin",
+     "cat": "culture",
+     "rank": 9,
+     "growth": 74,
+     "type": "Art gallery",
+     "subtitle": "Art gallery · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:16056",
+     "expanded": "549:19332",
+     "at": [
+      40.7193574,
+      -73.9896011
+     ],
+     "labelAt": [
+      15.3,
+      -29.8,
+      "left",
+      49
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      163.8,
+      239.5,
+      49,
+      31
+     ]
+    },
+    {
+     "place": "top-hat",
+     "name": "Top Hat",
+     "label": "Top Hat",
+     "cat": "shopping",
+     "rank": 10,
+     "growth": 72,
+     "type": "Gift shop",
+     "subtitle": "Gift shop · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:14996",
+     "expanded": "549:18407",
+     "at": [
+      40.7180594,
+      -73.9898053
+     ],
+     "labelAt": [
+      4.0,
+      1.0,
+      "right",
+      49
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      94.5,
+      345.3,
+      49,
+      31
+     ]
+    },
+    {
+     "place": "mercury-lounge",
+     "name": "Mercury Lounge",
+     "label": "Mercury Lounge",
+     "cat": "nightlife",
+     "rank": 11,
+     "growth": 71,
+     "type": "Music venue",
+     "subtitle": "Music venue · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:13871",
+     "expanded": "549:17473",
+     "at": [
+      40.7219881,
+      -73.9868105
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "supermoon-bakehouse",
+     "name": "Supermoon Bakehouse",
+     "label": "Supermoon",
+     "cat": "food",
+     "rank": 12,
+     "growth": 67,
+     "type": "Bakery",
+     "subtitle": "Bakery · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:13328",
+     "expanded": "549:16978",
+     "at": [
+      40.7198541,
+      -73.9873142
+     ],
+     "labelAt": [
+      -4.0,
+      1.0,
+      "left",
+      68
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      245.3,
+      241.6,
+      68,
+      31
+     ]
+    },
+    {
+     "place": "kopitiam",
+     "name": "Kopitiam",
+     "label": "Kopitiam",
+     "cat": "coffee",
+     "rank": 13,
+     "growth": 61,
+     "type": "Malaysian café",
+     "subtitle": "Malaysian café · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:14663",
+     "expanded": "549:18138",
+     "at": [
+      40.7138832,
+      -73.9890611
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "reformation",
+     "name": "Reformation",
+     "label": "Reformation",
+     "cat": "shopping",
+     "rank": 14,
+     "growth": 61,
+     "type": "Clothing store",
+     "subtitle": "Clothing store · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:15166",
+     "expanded": "549:18549",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "beauty-and-essex",
+     "name": "Beauty & Essex",
+     "label": "Beauty & Essex",
+     "cat": "nightlife",
+     "rank": 15,
+     "growth": 58,
+     "type": "Lounge & restaurant",
+     "subtitle": "Restaurant & lounge · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:14040",
+     "expanded": "549:17615",
+     "at": [
+      40.7204131,
+      -73.9872643
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "assembly-new-york",
+     "name": "Assembly New York",
+     "label": "Assembly",
+     "cat": "shopping",
+     "rank": 16,
+     "growth": 53,
+     "type": "Boutique",
+     "subtitle": "Clothing store · Lower East Side",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "512:15335",
+     "expanded": "549:18691",
+     "at": [
+      40.7212958,
+      -73.987718
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "angel-orensanz-foundation",
+     "name": "Angel Orensanz Foundation",
+     "label": "Angel Orensanz",
+     "cat": "culture",
+     "rank": 17,
+     "growth": 52,
+     "type": "Arts center",
+     "subtitle": "Arts center · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:16226",
+     "expanded": "549:19474",
+     "at": [
+      40.7211227,
+      -73.9859257
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "economy-candy",
+     "name": "Economy Candy",
+     "label": "Economy Candy",
+     "cat": "shopping",
+     "rank": 18,
+     "growth": 44,
+     "type": "Candy shop",
+     "subtitle": "Candy shop · Lower East Side",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "512:15504",
+     "expanded": "549:18833",
+     "at": [
+      40.7198593,
+      -73.9879449
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "the-ten-bells",
+     "name": "The Ten Bells",
+     "label": "The Ten Bells",
+     "cat": "nightlife",
+     "rank": 19,
+     "growth": 44,
+     "type": "Wine bar",
+     "subtitle": "Wine bar · Lower East Side",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "512:14209",
+     "expanded": "549:17757",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "round-k",
+     "name": "Round K",
+     "label": "Round K",
+     "cat": "coffee",
+     "rank": 20,
+     "growth": 38,
+     "type": "Coffee shop",
+     "subtitle": "Café · Lower East Side",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "512:14825",
+     "expanded": "549:18272",
+     "at": [
+      40.7151397,
+      -73.9917677
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "the-clemente",
+     "name": "The Clemente",
+     "label": "The Clemente",
+     "cat": "culture",
+     "rank": 21,
+     "growth": 36,
+     "type": "Cultural center",
+     "subtitle": "Cultural center · Lower East Side",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "512:16395",
+     "expanded": "549:19616",
+     "at": [
+      40.7189939,
+      -73.9855174
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "essex-market",
+     "name": "Essex Market",
+     "label": "Essex Market",
+     "cat": "food",
+     "rank": 22,
+     "growth": 32,
+     "type": "Food hall",
+     "subtitle": "Food hall · Lower East Side",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "512:13430",
+     "expanded": "549:17082",
+     "at": [
+      40.7180196,
+      -73.9884032
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    }
+   ]
+  },
+  {
+   "id": "twin:list/midtown/all",
+   "map": "twin:map/midtown/all",
+   "nb": "midtown",
+   "title": "Places in Midtown",
+   "count": 22,
+   "figma": {
+    "map": "447:7871",
+    "list": "327:44",
+    "card": "327:42",
+    "fullList": "684:20339"
+   },
+   "mapPose": {
+    "lat": 40.75798,
+    "lng": -73.979768,
+    "x": 1284.8,
+    "y": 2541.0,
+    "zoom": 15.92,
+    "pitch": 0,
+    "heading": 0
+   },
+   "hero": "1b469a548f1c156d455a8ae30bd5d7d6d9a1e98a",
+   "heroPlace": "adels-famous-halal-food",
+   "entries": [
+    {
+     "place": "adels-famous-halal-food",
+     "name": "Adel's Famous Halal Food",
+     "label": "Adel's",
+     "cat": "food",
+     "rank": 1,
+     "growth": 176,
+     "type": "Halal cart",
+     "subtitle": "Halal cart · Midtown",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:18100",
+     "expanded": "549:19866",
+     "at": [
+      40.7592668,
+      -73.9812803
+     ],
+     "labelAt": [
+      -15.3,
+      -35.8,
+      "right",
+      57
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      62,
+      326.8,
+      57,
+      31
+     ]
+    },
+    {
+     "place": "nintendo-new-york",
+     "name": "Nintendo New York",
+     "label": "Nintendo NY",
+     "cat": "shopping",
+     "rank": 2,
+     "growth": 112,
+     "type": "Game store",
+     "subtitle": "Video game store · Midtown",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:19807",
+     "expanded": "549:21371",
+     "at": [
+      40.7583847,
+      -73.9788996
+     ],
+     "labelAt": [
+      -1.3,
+      1.0,
+      "left",
+      75
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      238,
+      414.6,
+      75,
+      31
+     ]
+    },
+    {
+     "place": "burger-joint",
+     "name": "Burger Joint",
+     "label": "Burger Joint",
+     "cat": "food",
+     "rank": 3,
+     "growth": 94,
+     "type": "Burger spot",
+     "subtitle": "Burger spot · Midtown",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "411:6183",
+     "expanded": "twin:card/burger-joint/expanded",
+     "at": [
+      40.7640752,
+      -73.9793531
+     ],
+     "labelAt": [
+      0.0,
+      1.0,
+      "center",
+      73
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      182.8,
+      85.6,
+      73,
+      31
+     ]
+    },
+    {
+     "place": "lego-store",
+     "name": "LEGO Store",
+     "label": "LEGO",
+     "cat": "shopping",
+     "rank": 4,
+     "growth": 84,
+     "type": "Toy store",
+     "subtitle": "Toy store · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:19976",
+     "expanded": "549:21513",
+     "at": [
+      40.7590766,
+      -73.9773805
+     ],
+     "labelAt": [
+      -41.3,
+      -64.6,
+      "left",
+      51
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      265,
+      309,
+      51,
+      31
+     ]
+    },
+    {
+     "place": "la-grande-boucherie",
+     "name": "La Grande Boucherie",
+     "label": "La Grande Boucherie",
+     "cat": "food",
+     "rank": 5,
+     "growth": 83,
+     "type": "French brasserie",
+     "subtitle": "French brasserie · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:18198",
+     "expanded": "549:19969",
+     "at": [
+      40.7625185,
+      -73.9809856
+     ],
+     "labelAt": [
+      4.0,
+      1.0,
+      "right",
+      123
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      28.3,
+      175.6,
+      123,
+      31
+     ]
+    },
+    {
+     "place": "ralphs-coffee",
+     "name": "Ralph's Coffee",
+     "label": "Ralph's Coffee",
+     "cat": "coffee",
+     "rank": 6,
+     "growth": 79,
+     "type": "Coffee shop",
+     "subtitle": "Coffee truck · Rockefeller Center",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:19150",
+     "expanded": "549:20834",
+     "at": [
+      40.7587134,
+      -73.9776979
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "pebble-bar",
+     "name": "Pebble Bar",
+     "label": "Pebble Bar",
+     "cat": "nightlife",
+     "rank": 7,
+     "growth": 74,
+     "type": "Cocktail bar",
+     "subtitle": "Cocktail bar · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:18558",
+     "expanded": "549:20324",
+     "at": [
+      40.7586615,
+      -73.9798519
+     ],
+     "labelAt": [
+      -31.3,
+      8.4,
+      "right",
+      64
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      102,
+      406,
+      64,
+      31
+     ]
+    },
+    {
+     "place": "the-museum-of-modern-art",
+     "name": "The Museum of Modern Art",
+     "label": "The Museum of Modern Art",
+     "cat": "culture",
+     "rank": 8,
+     "growth": 68,
+     "type": "Art museum",
+     "subtitle": "Art museum · Midtown",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:20673",
+     "expanded": "549:22082",
+     "at": [
+      40.7611279,
+      -73.9769565
+     ],
+     "labelAt": [
+      11.0,
+      1.0,
+      "center",
+      51
+     ],
+     "appleName": {
+      "lines": [
+       "The Museum of",
+       "Modern Art"
+      ],
+      "box": [
+       -25.0,
+       -25.0,
+       72,
+       25
+      ],
+      "color": "#B12E7A"
+     },
+     "valueOnly": true,
+     "labelBox": [
+      310.5,
+      256,
+      51,
+      17
+     ]
+    },
+    {
+     "place": "arabica",
+     "name": "Arabica",
+     "label": "Arabica",
+     "cat": "coffee",
+     "rank": 9,
+     "growth": 66,
+     "type": "Coffee shop",
+     "subtitle": "Coffee shop · Rockefeller Center",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:19311",
+     "expanded": "549:20968",
+     "at": [
+      40.7596128,
+      -73.9806001
+     ],
+     "labelAt": [
+      14.0,
+      -66.6,
+      "right",
+      51
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      127.3,
+      276,
+      51,
+      31
+     ]
+    },
+    {
+     "place": "fao-schwarz",
+     "name": "FAO Schwarz",
+     "label": "FAO Schwarz",
+     "cat": "shopping",
+     "rank": 10,
+     "growth": 63,
+     "type": "Toy store",
+     "subtitle": "Toy store · Midtown",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:20145",
+     "expanded": "549:21655",
+     "at": [
+      40.7589036,
+      -73.9791944
+     ],
+     "labelAt": [
+      -5.0,
+      -66.6,
+      "center",
+      78
+     ],
+     "appleName": null,
+     "valueOnly": false,
+     "labelBox": [
+      182.3,
+      317,
+      78,
+      31
+     ]
+    },
+    {
+     "place": "magnolia-bakery",
+     "name": "Magnolia Bakery",
+     "label": "Magnolia Bakery",
+     "cat": "food",
+     "rank": 11,
+     "growth": 58,
+     "type": "Bakery",
+     "subtitle": "Bakery · Midtown",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:18359",
+     "expanded": "549:20102",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "top-of-the-rock",
+     "name": "Top of the Rock",
+     "label": "Top of the Rock",
+     "cat": "culture",
+     "rank": 12,
+     "growth": 57,
+     "type": "Observation deck",
+     "subtitle": "Observation deck · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:20837",
+     "expanded": "549:22219",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "maman",
+     "name": "maman",
+     "label": "maman",
+     "cat": "coffee",
+     "rank": 13,
+     "growth": 52,
+     "type": "Café & bakery",
+     "subtitle": "Bakery café · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:19472",
+     "expanded": "549:21102",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "the-grand-salon",
+     "name": "The Grand Salon",
+     "label": "The Grand Salon",
+     "cat": "nightlife",
+     "rank": 14,
+     "growth": 51,
+     "type": "Baccarat hotel bar",
+     "subtitle": "Cocktail lounge · Baccarat Hotel",
+     "sources": [
+      "TikTok",
+      "Instagram"
+     ],
+     "card": "513:18719",
+     "expanded": "549:20458",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "radio-city-music-hall",
+     "name": "Radio City Music Hall",
+     "label": "Radio City",
+     "cat": "nightlife",
+     "rank": 15,
+     "growth": 42,
+     "type": "Concert venue",
+     "subtitle": "Performance venue · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:18880",
+     "expanded": "549:20592",
+     "at": [
+      40.7600798,
+      -73.9798519
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "uniqlo-fifth-avenue",
+     "name": "Uniqlo Fifth Avenue",
+     "label": "Uniqlo",
+     "cat": "shopping",
+     "rank": 16,
+     "growth": 41,
+     "type": "Clothing store",
+     "subtitle": "Clothing store · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:20314",
+     "expanded": "549:21797",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "the-paley-center-for-media",
+     "name": "The Paley Center for Media",
+     "label": "Paley Center",
+     "cat": "culture",
+     "rank": 17,
+     "growth": 39,
+     "type": "Museum",
+     "subtitle": "Media museum · Midtown",
+     "sources": [
+      "Instagram",
+      "TikTok"
+     ],
+     "card": "513:21094",
+     "expanded": "549:22458",
+     "at": [
+      40.76091,
+      -73.9776072
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "the-lambs-club",
+     "name": "The Lambs Club",
+     "label": "The Lambs Club",
+     "cat": "nightlife",
+     "rank": 18,
+     "growth": 36,
+     "type": "Cocktail lounge",
+     "subtitle": "Restaurant & bar · Midtown",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "513:18978",
+     "expanded": "549:20699",
+     "at": [
+      40.7566205,
+      -73.9839331
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "blue-bottle-coffee",
+     "name": "Blue Bottle Coffee",
+     "label": "Blue Bottle",
+     "cat": "coffee",
+     "rank": 19,
+     "growth": 33,
+     "type": "Coffee shop",
+     "subtitle": "Coffee shop · Rockefeller Center",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "513:19633",
+     "expanded": "549:21236",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "st-patricks-cathedral",
+     "name": "St. Patrick's Cathedral",
+     "label": "St. Patrick's",
+     "cat": "culture",
+     "rank": 20,
+     "growth": 33,
+     "type": "Cathedral",
+     "subtitle": "Cathedral · Midtown",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "513:21253",
+     "expanded": "549:22590",
+     "at": [
+      40.7588344,
+      -73.9763149
+     ],
+     "labelAt": null,
+     "appleName": {
+      "lines": [
+       "St. Patrick’s",
+       "Cathedral"
+      ],
+      "box": [
+       -34.3,
+       44.4,
+       53,
+       32
+      ],
+      "color": "#696350"
+     },
+     "valueOnly": false
+    },
+    {
+     "place": "the-modern",
+     "name": "The Modern",
+     "label": "The Modern",
+     "cat": "food",
+     "rank": 21,
+     "growth": 29,
+     "type": "Contemporary American",
+     "subtitle": "Contemporary American · Midtown",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "513:18457",
+     "expanded": "549:20213",
+     "at": null,
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    },
+    {
+     "place": "saks-fifth-avenue",
+     "name": "Saks Fifth Avenue",
+     "label": "Saks",
+     "cat": "shopping",
+     "rank": 22,
+     "growth": 27,
+     "type": "Department store",
+     "subtitle": "Department store · Midtown",
+     "sources": [
+      "Google",
+      "Instagram"
+     ],
+     "card": "513:20483",
+     "expanded": "549:21939",
+     "at": [
+      40.7581253,
+      -73.976927
+     ],
+     "labelAt": null,
+     "appleName": null,
+     "valueOnly": false
+    }
+   ]
+  }
+ ],
+ "search": {
+  "nightlife": {
+   "turnside": [
+    {
+     "kind": "map",
+     "title": "Trending nightlife",
+     "detail": "↑ 91% in Tribeca",
+     "to": "469:7988"
+    },
+    {
+     "kind": "list",
+     "title": "Nightlife in Tribeca",
+     "detail": "5 places trending",
+     "to": "471:8458"
+    }
+   ],
+   "places": [
+    "tinys-and-the-bar-upstairs",
+    "the-django",
+    "puffys-tavern"
+   ]
+  }
+ }
+}
